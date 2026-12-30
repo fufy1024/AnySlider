@@ -37,11 +37,80 @@ python -m pip install -e .
 
 ```bash
 export WAN_MODEL_ROOT="${WAN_MODEL_ROOT:-/mnt/bn/fufengy-lf/huggingface_models/Wan2.2-TI2V-5B}"
-export WAN22_MODEL_BASE="$WAN_MODEL_ROOT"
+export WAN22_MODEL_BASE="${WAN22_MODEL_BASE:-$WAN_MODEL_ROOT}"
+export WAN13B_MODEL_BASE="${WAN13B_MODEL_BASE:-/mnt/bn/fufengy-lf/huggingface_models/Wan2.1-T2V-1.3B}"
+export WAN14B_MODEL_BASE="${WAN14B_MODEL_BASE:-/mnt/bn/fufengy-lf/huggingface_models/Wan2.1-T2V-14B}"
 export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+
+# Wan2.2 模型有的发布包使用 .pth.3，有的使用 .pth；启动器会自动选择存在的文件。
+if [[ -s "$WAN22_MODEL_BASE/models_t5_umt5-xxl-enc-bf16.pth.3" ]]; then
+  export WAN22_T5_PATH="$WAN22_MODEL_BASE/models_t5_umt5-xxl-enc-bf16.pth.3"
+else
+  export WAN22_T5_PATH="$WAN22_MODEL_BASE/models_t5_umt5-xxl-enc-bf16.pth"
+fi
 ```
 
-该目录需要包含 3 个 DiT shard、UMT5 encoder、`Wan2.2_VAE.pth` 和 `google/umt5-xxl/`。5B 必须使用 Wan2.2 的 48-channel VAE。
+该目录需要包含 3 个 DiT shard、UMT5 encoder、`Wan2.2_VAE.pth` 和 `google/umt5-xxl/`。5B 必须使用 Wan2.2 的 48-channel VAE。三套 Wan 基模和评分模型的完整清单见下一节。
+
+### 1.1 模型与外部资源清单
+
+训练和推理时只需要选择与目标模型对应的一套 Wan 基模；1.3B、5B、14B 不需要同时加载。运行 evaluation 时，再额外加载 CLIP/PickScore 等评分模型。
+
+#### Wan 训练/推理基模
+
+| 用途 | 环境变量 | 必需文件 | 说明 |
+|---|---|---|---|
+| Wan2.1-T2V-1.3B | `WAN13B_MODEL_BASE` | `diffusion_pytorch_model.safetensors`、`models_t5_umt5-xxl-enc-bf16.pth`、`Wan2.1_VAE.pth`、`google/umt5-xxl/` | 832×480；VAE 必须是同一 Wan2.1 版本 |
+| Wan2.2-TI2V-5B | `WAN22_MODEL_BASE` | `diffusion_pytorch_model-00001-of-00003.safetensors` 至 `00003`、`models_t5_umt5-xxl-enc-bf16.pth` 或 `.pth.3`、`Wan2.2_VAE.pth`、`google/umt5-xxl/` | 1280×704；必须使用 48-channel `Wan2.2_VAE.pth` |
+| Wan2.1-T2V-14B | `WAN14B_MODEL_BASE` | `diffusion_pytorch_model-00001-of-00006.safetensors` 至 `00006`、`models_t5_umt5-xxl-enc-bf16.pth`、`Wan2.1_VAE.pth`、`google/umt5-xxl/` | 832×480；VAE 必须是同一 Wan2.1 版本 |
+
+默认本地路径为：
+
+```text
+/mnt/bn/fufengy-lf/huggingface_models/Wan2.1-T2V-1.3B/
+/mnt/bn/fufengy-lf/huggingface_models/Wan2.2-TI2V-5B/
+/mnt/bn/fufengy-lf/huggingface_models/Wan2.1-T2V-14B/
+```
+
+5B 的 T5 encoder 路径在命令中使用 `$WAN22_T5_PATH`，不要手写不存在的 `.pth.3`；训练启动器会在 `.pth.3` 和 `.pth` 之间自动选择。`Wan2.1_VAE.pth` 与 `Wan2.2_VAE.pth` 不能混用。训练采用同一套基模计算 loss，不需要额外的 teacher DiT、image encoder、motion controller、VACE 或 audio encoder。
+
+#### 训练输出 checkpoint
+
+训练得到的 `epoch-*.safetensors` 是 AnySlider 的属性控制 adapter/embedding 权重，不是完整 Wan 基模。推理时必须同时提供：
+
+1. 与训练一致的 Wan DiT shard；
+2. 与训练一致的 T5 encoder、tokenizer 和 VAE；
+3. 训练输出的 `epoch-*.safetensors`。
+
+例如 5B 编辑模型：
+
+```text
+models/train_attribute_lora_multi-1216/<run-name>/epoch-100.safetensors
+```
+
+#### Evaluation 评分模型
+
+| 指标/用途 | 默认路径 | 是否必需 |
+|---|---|---|
+| CLIP 图像-文本/属性控制指标 | `/mnt/bn/fufengy-lf/huggingface_models/clip-vit-base-patch32` | 必需，除非不运行 evaluation |
+| PickScore 模型 | `/mnt/bn/fufengy-lf/huggingface_models/PickScore_v1` | 默认必需；可用 `--skip-pickscore` 跳过 |
+| PickScore processor/tokenizer | `/mnt/bn/fufengy-lf/huggingface_models/CLIP-ViT-H-14-laion2B-s32B-b79K` | 计算 PickScore 时必需 |
+| ViCLIP checkpoint | `/mnt/bn/fufengy-lf/huggingface_models/ViCLIP/ViClip-InternVid-10M-FLT.pth` | 可选；不使用时加 `--skip-viclip` |
+| ViCLIP BPE vocabulary | 由 `openai-clip` 包提供的 `bpe_simple_vocab_16e6.txt.gz` | 计算 ViCLIP 时必需 |
+| LPIPS backbone | `/mnt/bn/fufengy-lf/huggingface_models/alexnet-owt-7be5be79.pth`（文件名固定） | 编辑评分必需；运行时由 `lpips.LPIPS(net="alex")` 从 Torch cache 读取 |
+
+当前机器已检查到以上 Wan/CLIP/PickScore/ViCLIP 目录和文件。LPIPS 权重不是通过 `--lpips-model` 传入，而是由 `lpips` 在初始化 AlexNet 时从 Torch cache 读取；如果使用离线环境，必须提前把 `alexnet-owt-7be5be79.pth` 放入 Torch cache。
+
+推荐统一设置评分模型路径：
+
+```bash
+export CLIP_MODEL="${CLIP_MODEL:-/mnt/bn/fufengy-lf/huggingface_models/clip-vit-base-patch32}"
+export PICKSCORE_MODEL="${PICKSCORE_MODEL:-/mnt/bn/fufengy-lf/huggingface_models/PickScore_v1}"
+export PICKSCORE_PROCESSOR="${PICKSCORE_PROCESSOR:-/mnt/bn/fufengy-lf/huggingface_models/CLIP-ViT-H-14-laion2B-s32B-b79K}"
+export VICLIP_CHECKPOINT="${VICLIP_CHECKPOINT:-/mnt/bn/fufengy-lf/huggingface_models/ViCLIP/ViClip-InternVid-10M-FLT.pth}"
+```
+
+Edit-benchmark 另外需要 `AnySlider-Bench/` 中的原始视频、`multi_edit_benchmark_200_v2v_cases.yaml`、`evaluation/resources/guidance/` 中的 guidance 文件；这些是数据/协议资源，不是神经网络模型。
 
 ## 2. 训练
 
@@ -157,7 +226,7 @@ python -m torch.distributed.run --standalone --nproc_per_node=8 --master_port=29
   --dit_paths "$WAN_MODEL_ROOT/diffusion_pytorch_model-00001-of-00003.safetensors" \
               "$WAN_MODEL_ROOT/diffusion_pytorch_model-00002-of-00003.safetensors" \
               "$WAN_MODEL_ROOT/diffusion_pytorch_model-00003-of-00003.safetensors" \
-  --text_encoder_path "$WAN_MODEL_ROOT/models_t5_umt5-xxl-enc-bf16.pth.3" \
+  --text_encoder_path "$WAN22_T5_PATH" \
   --vae_path "$WAN_MODEL_ROOT/Wan2.2_VAE.pth" \
   --tokenizer_path "$WAN_MODEL_ROOT/google/umt5-xxl" \
   --overwrite
@@ -199,7 +268,7 @@ python -m torch.distributed.run --standalone --nproc_per_node=8 --master_port=29
     "$WAN_MODEL_ROOT/diffusion_pytorch_model-00001-of-00003.safetensors" \
     "$WAN_MODEL_ROOT/diffusion_pytorch_model-00002-of-00003.safetensors" \
     "$WAN_MODEL_ROOT/diffusion_pytorch_model-00003-of-00003.safetensors" \
-  --text_encoder_path "$WAN_MODEL_ROOT/models_t5_umt5-xxl-enc-bf16.pth.3" \
+  --text_encoder_path "$WAN22_T5_PATH" \
   --vae_path "$WAN_MODEL_ROOT/Wan2.2_VAE.pth" \
   --overwrite
 ```
@@ -229,6 +298,9 @@ python evaluation/evaluate.py \
   --resource-root "$PWD/evaluation/resources" \
   --out-dir "$PWD/evaluation_results/generation_run" \
   --model-scales -4 -2 0 1 2 3 \
+  --clip-model "$CLIP_MODEL" \
+  --pickscore-model "$PICKSCORE_MODEL" \
+  --pickscore-processor "$PICKSCORE_PROCESSOR" \
   --skip-viclip
 ```
 
@@ -247,9 +319,9 @@ python evaluation/evaluate.py \
   --guidance-mode manifest \
   --quality-prompt edit \
   --model-scales -4 -2 0 1 2 3 4 \
-  --clip-model /mnt/bn/fufengy-lf/huggingface_models/clip-vit-base-patch32 \
-  --pickscore-model /mnt/bn/fufengy-lf/huggingface_models/PickScore_v1 \
-  --pickscore-processor /mnt/bn/fufengy-lf/huggingface_models/CLIP-ViT-H-14-laion2B-s32B-b79K \
+  --clip-model "$CLIP_MODEL" \
+  --pickscore-model "$PICKSCORE_MODEL" \
+  --pickscore-processor "$PICKSCORE_PROCESSOR" \
   --skip-viclip
 ```
 
@@ -271,9 +343,9 @@ python evaluation/evaluate.py \
   --guidance-mode manifest \
   --quality-prompt edit \
   --model-scales -4 -2 0 1 2 3 4 \
-  --clip-model /mnt/bn/fufengy-lf/huggingface_models/clip-vit-base-patch32 \
-  --pickscore-model /mnt/bn/fufengy-lf/huggingface_models/PickScore_v1 \
-  --pickscore-processor /mnt/bn/fufengy-lf/huggingface_models/CLIP-ViT-H-14-laion2B-s32B-b79K \
+  --clip-model "$CLIP_MODEL" \
+  --pickscore-model "$PICKSCORE_MODEL" \
+  --pickscore-processor "$PICKSCORE_PROCESSOR" \
   --skip-viclip
 ```
 
