@@ -1,0 +1,37 @@
+{
+  "dataset": "multi-best-tokendial-edit",
+  "sources": {
+    "multi-best-1023": {
+      "attribute_configs": 31,
+      "prompt_cases": 58,
+      "original_source_video_cases": 0,
+      "source_video_policy": "generate_with_wan"
+    },
+    "multi-tokendial-1201": {
+      "attribute_configs": 56,
+      "prompt_cases": 448,
+      "original_source_video_cases": 0,
+      "source_video_policy": "generate_with_wan"
+    },
+    "multi-edit-benchmark-1208": {
+      "attribute_configs": 40,
+      "prompt_cases": 260,
+      "original_source_video_cases": 260,
+      "source_video_policy": "retain_original_and_reuse_wan_cache"
+    }
+  },
+  "totals": {
+    "attribute_configs": 127,
+    "prompt_cases": 766,
+    "original_source_video_cases": 260,
+    "wan_generated_source_video_cases_needed": 506
+  },
+  "wan_generation": {
+    "model": "Wan2.1-T2V-1.3B",
+    "height": 480,
+    "width": 832,
+    "num_frames": 41,
+    "num_inference_steps": 50,
+    "note": "Training loaders may resize these clips for other Wan backbones."
+  }
+}

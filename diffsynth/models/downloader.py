@@ -1,4 +1,8 @@
 from huggingface_hub import hf_hub_download
+import subprocess
+import sys
+subprocess.check_call([sys.executable, '-m', 'pip', 'install', 'modelscope==1.32.0'])
+
 from modelscope import snapshot_download
 import os, shutil
 from typing_extensions import Literal, TypeAlias

@@ -373,7 +373,7 @@ class DiffusionTrainingModule(torch.nn.Module):
             model.to(*args, **kwargs)
         return self
         
-        
+    # 原版本   
     def trainable_modules(self):
         trainable_modules = filter(lambda p: p.requires_grad, self.parameters())
         return trainable_modules
@@ -452,14 +452,14 @@ class DiffusionTrainingModule(torch.nn.Module):
         # Scheduler
         pipe.scheduler.set_timesteps(1000, training=True)
         
-        # Freeze untrainable models
+        # Freeze untrainable models， 冻结不可训练模型
         pipe.freeze_except([] if trainable_models is None else trainable_models.split(","))
         
-        # Enable FP8 if pipeline supports
+        # Enable FP8 if pipeline supports， 启用FP8训练（如果支持）
         if enable_fp8_training and hasattr(pipe, "_enable_fp8_lora_training"):
             pipe._enable_fp8_lora_training(torch.float8_e4m3fn)
         
-        # Add LoRA to the base models
+        # Add LoRA to the base models， 添加LoRA到基础模型
         if lora_base_model is not None:
             model = self.add_lora_to_model(
                 getattr(pipe, lora_base_model),
@@ -467,7 +467,7 @@ class DiffusionTrainingModule(torch.nn.Module):
                 lora_rank=lora_rank,
                 upcast_dtype=pipe.torch_dtype,
             )
-            if lora_checkpoint is not None:
+            if lora_checkpoint is not None: # 加载LoRA检查点（如果提供）
                 state_dict = load_state_dict(lora_checkpoint)
                 state_dict = self.mapping_lora_state_dict(state_dict)
                 load_result = model.load_state_dict(state_dict, strict=False)
@@ -483,6 +483,8 @@ class ModelLogger:
         self.remove_prefix_in_ckpt = remove_prefix_in_ckpt
         self.state_dict_converter = state_dict_converter
         self.num_steps = 0
+        if self.output_path:
+            os.makedirs(self.output_path, exist_ok=True)
 
 
     def on_step_end(self, accelerator, model, save_steps=None):
@@ -500,6 +502,29 @@ class ModelLogger:
             os.makedirs(self.output_path, exist_ok=True)
             path = os.path.join(self.output_path, f"epoch-{epoch_id}.safetensors")
             accelerator.save(state_dict, path, safe_serialization=True)
+
+    def save_checkpoint(self, accelerator,model, epoch_id=None, path='', save_steps=None):
+        raw_model = accelerator.unwrap_model(model)
+        os.makedirs(self.output_path, exist_ok=True)
+        
+        if save_steps is not None and self.num_steps % save_steps != 0:
+            path = os.path.join(self.output_path, f"step-{self.num_steps}-delta.pt")
+        elif epoch_id is not None:
+            path = os.path.join(self.output_path, f"epoch-{epoch_id}-delta.pt")
+        if path == '':
+            return
+        path_parent = os.path.dirname(path)
+        if path_parent:
+            os.makedirs(path_parent, exist_ok=True)
+        # 这样不会改变原始模型的设备位置
+        embedding_delta_state_dict = raw_model.pipe.text_encoder.embedding_delta.state_dict()
+        # 创建一个在CPU上的状态字典副本
+        cpu_state_dict = {k: v.cpu() for k, v in embedding_delta_state_dict.items()}
+        
+        torch.save({
+            'delta': cpu_state_dict,
+        }, path)
+        print(f'Saved checkpoint to {path}.')
 
 
     def on_training_end(self, accelerator, model, save_steps=None):
@@ -527,8 +552,8 @@ def launch_training_task(
     num_workers: int = 8,
     save_steps: int = None,
     num_epochs: int = 1,
-    gradient_accumulation_steps: int = 1,
-    find_unused_parameters: bool = False,
+    gradient_accumulation_steps: int = 1, # 梯度累积步数，默认为1
+    find_unused_parameters: bool = False, # 分布式训练中是否查找未使用的参数
     args = None,
 ):
     if args is not None:
@@ -539,30 +564,84 @@ def launch_training_task(
         num_epochs = args.num_epochs
         gradient_accumulation_steps = args.gradient_accumulation_steps
         find_unused_parameters = args.find_unused_parameters
-    
+
+    print('model.trainable_modules()',model.trainable_modules())
+    #quit()
+
+    trainable_params_info = []
+    print("可训练参数详情：")
+    print("-" * 80)
+    for name, param in model.named_parameters():
+            if param.requires_grad:
+                param_info = {
+                    "name": name,
+                    "shape": param.shape,
+                    "numel": param.numel()
+                }
+                trainable_params_info.append(param_info)
+                print(f"名称: {name}")
+                print(f"  形状: {param.shape}")
+                print(f"  参数数量: {param.numel()}")
+                print("-" * 80)
+
+    # 统计总参数数量
+    total_params = sum(info["numel"] for info in trainable_params_info)
+    print(f"可训练参数总数: {total_params}")
+    print(f"可训练参数组数量: {len(trainable_params_info)}")
+
+    trainable_params = [p for p in model.parameters() if p.requires_grad]
+    print('trainable_params',trainable_params)
+    print("Num trainable params:", sum(p.numel() for p in trainable_params))
+
     optimizer = torch.optim.AdamW(model.trainable_modules(), lr=learning_rate, weight_decay=weight_decay)
     scheduler = torch.optim.lr_scheduler.ConstantLR(optimizer)
-    dataloader = torch.utils.data.DataLoader(dataset, shuffle=True, collate_fn=lambda x: x[0], num_workers=num_workers)
+
+    # 对于PromptCombinationDataset，不使用多进程加载
+    if hasattr(dataset, 'combinations'):  # 识别自定义数据集
+        dataloader = torch.utils.data.DataLoader(
+            dataset, 
+            shuffle=True, 
+            collate_fn=lambda x: x[0], 
+            num_workers=0  # 禁用多进程
+        )
+    else:
+        dataloader = torch.utils.data.DataLoader(dataset, shuffle=True, collate_fn=lambda x: x[0], num_workers=num_workers)
     accelerator = Accelerator(
         gradient_accumulation_steps=gradient_accumulation_steps,
         kwargs_handlers=[DistributedDataParallelKwargs(find_unused_parameters=find_unused_parameters)],
     )
     model, optimizer, dataloader, scheduler = accelerator.prepare(model, optimizer, dataloader, scheduler)
     
+
+    step = 0  # 保持原训练循环的 batch step 语义
     for epoch_id in range(num_epochs):
-        for data in tqdm(dataloader):
+        for batch_id, data in enumerate(tqdm(dataloader)): #data: 包含['video', 'prompt'],len(data['video'])= 帧数，每一项为Image，类似 <PIL.Image.Image image mode=RGB size=832x480 at 0x7F5C22786350>，'prompt' 为str, 文本描述
+            print('data in epoch', data.keys(),data)
             with accelerator.accumulate(model):
                 optimizer.zero_grad()
-                if dataset.load_from_cache:
+                #if dataset.load_from_cache:
+                if hasattr(dataset, 'load_from_cache') and dataset.load_from_cache:
                     loss = model({}, inputs=data)
                 else:
                     loss = model(data)
+                # model_logger.save_checkpoint(accelerator, model, epoch_id=epoch_id, path='', save_steps=None)
+                # quit()
                 accelerator.backward(loss)
                 optimizer.step()
                 model_logger.on_step_end(accelerator, model, save_steps)
+         
+
                 scheduler.step()
+                # test
+                #model_logger.save_checkpoint(accelerator, model, epoch_id=epoch_id, path='', save_steps=None)
+               
+                if step % 1000 == 0:
+                    accelerator.print(f"step {step}: loss = {loss.item()}")
+                step += 1
         if save_steps is None:
-            model_logger.on_epoch_end(accelerator, model, epoch_id)
+            #model_logger.on_epoch_end(accelerator, model, epoch_id) # 每个epoch结束后保存模型
+            model_logger.save_checkpoint(accelerator, model, epoch_id=epoch_id, path='', save_steps=None)
+        
     model_logger.on_training_end(accelerator, model, save_steps)
 
 
@@ -625,69 +704,3 @@ def wan_parser():
 
 
 
-def flux_parser():
-    parser = argparse.ArgumentParser(description="Simple example of a training script.")
-    parser.add_argument("--dataset_base_path", type=str, default="", required=True, help="Base path of the dataset.")
-    parser.add_argument("--dataset_metadata_path", type=str, default=None, help="Path to the metadata file of the dataset.")
-    parser.add_argument("--max_pixels", type=int, default=1024*1024, help="Maximum number of pixels per frame, used for dynamic resolution..")
-    parser.add_argument("--height", type=int, default=None, help="Height of images. Leave `height` and `width` empty to enable dynamic resolution.")
-    parser.add_argument("--width", type=int, default=None, help="Width of images. Leave `height` and `width` empty to enable dynamic resolution.")
-    parser.add_argument("--data_file_keys", type=str, default="image", help="Data file keys in the metadata. Comma-separated.")
-    parser.add_argument("--dataset_repeat", type=int, default=1, help="Number of times to repeat the dataset per epoch.")
-    parser.add_argument("--model_paths", type=str, default=None, help="Paths to load models. In JSON format.")
-    parser.add_argument("--model_id_with_origin_paths", type=str, default=None, help="Model ID with origin paths, e.g., Wan-AI/Wan2.1-T2V-1.3B:diffusion_pytorch_model*.safetensors. Comma-separated.")
-    parser.add_argument("--learning_rate", type=float, default=1e-4, help="Learning rate.")
-    parser.add_argument("--num_epochs", type=int, default=1, help="Number of epochs.")
-    parser.add_argument("--output_path", type=str, default="./models", help="Output save path.")
-    parser.add_argument("--remove_prefix_in_ckpt", type=str, default="pipe.dit.", help="Remove prefix in ckpt.")
-    parser.add_argument("--trainable_models", type=str, default=None, help="Models to train, e.g., dit, vae, text_encoder.")
-    parser.add_argument("--lora_base_model", type=str, default=None, help="Which model LoRA is added to.")
-    parser.add_argument("--lora_target_modules", type=str, default="q,k,v,o,ffn.0,ffn.2", help="Which layers LoRA is added to.")
-    parser.add_argument("--lora_rank", type=int, default=32, help="Rank of LoRA.")
-    parser.add_argument("--lora_checkpoint", type=str, default=None, help="Path to the LoRA checkpoint. If provided, LoRA will be loaded from this checkpoint.")
-    parser.add_argument("--extra_inputs", default=None, help="Additional model inputs, comma-separated.")
-    parser.add_argument("--align_to_opensource_format", default=False, action="store_true", help="Whether to align the lora format to opensource format. Only for DiT's LoRA.")
-    parser.add_argument("--use_gradient_checkpointing", default=False, action="store_true", help="Whether to use gradient checkpointing.")
-    parser.add_argument("--use_gradient_checkpointing_offload", default=False, action="store_true", help="Whether to offload gradient checkpointing to CPU memory.")
-    parser.add_argument("--gradient_accumulation_steps", type=int, default=1, help="Gradient accumulation steps.")
-    parser.add_argument("--find_unused_parameters", default=False, action="store_true", help="Whether to find unused parameters in DDP.")
-    parser.add_argument("--save_steps", type=int, default=None, help="Number of checkpoint saving invervals. If None, checkpoints will be saved every epoch.")
-    parser.add_argument("--dataset_num_workers", type=int, default=0, help="Number of workers for data loading.")
-    parser.add_argument("--weight_decay", type=float, default=0.01, help="Weight decay.")
-    return parser
-
-
-
-def qwen_image_parser():
-    parser = argparse.ArgumentParser(description="Simple example of a training script.")
-    parser.add_argument("--dataset_base_path", type=str, default="", required=True, help="Base path of the dataset.")
-    parser.add_argument("--dataset_metadata_path", type=str, default=None, help="Path to the metadata file of the dataset.")
-    parser.add_argument("--max_pixels", type=int, default=1024*1024, help="Maximum number of pixels per frame, used for dynamic resolution..")
-    parser.add_argument("--height", type=int, default=None, help="Height of images. Leave `height` and `width` empty to enable dynamic resolution.")
-    parser.add_argument("--width", type=int, default=None, help="Width of images. Leave `height` and `width` empty to enable dynamic resolution.")
-    parser.add_argument("--data_file_keys", type=str, default="image", help="Data file keys in the metadata. Comma-separated.")
-    parser.add_argument("--dataset_repeat", type=int, default=1, help="Number of times to repeat the dataset per epoch.")
-    parser.add_argument("--model_paths", type=str, default=None, help="Paths to load models. In JSON format.")
-    parser.add_argument("--model_id_with_origin_paths", type=str, default=None, help="Model ID with origin paths, e.g., Wan-AI/Wan2.1-T2V-1.3B:diffusion_pytorch_model*.safetensors. Comma-separated.")
-    parser.add_argument("--tokenizer_path", type=str, default=None, help="Paths to tokenizer.")
-    parser.add_argument("--learning_rate", type=float, default=1e-4, help="Learning rate.")
-    parser.add_argument("--num_epochs", type=int, default=1, help="Number of epochs.")
-    parser.add_argument("--output_path", type=str, default="./models", help="Output save path.")
-    parser.add_argument("--remove_prefix_in_ckpt", type=str, default="pipe.dit.", help="Remove prefix in ckpt.")
-    parser.add_argument("--trainable_models", type=str, default=None, help="Models to train, e.g., dit, vae, text_encoder.")
-    parser.add_argument("--lora_base_model", type=str, default=None, help="Which model LoRA is added to.")
-    parser.add_argument("--lora_target_modules", type=str, default="q,k,v,o,ffn.0,ffn.2", help="Which layers LoRA is added to.")
-    parser.add_argument("--lora_rank", type=int, default=32, help="Rank of LoRA.")
-    parser.add_argument("--lora_checkpoint", type=str, default=None, help="Path to the LoRA checkpoint. If provided, LoRA will be loaded from this checkpoint.")
-    parser.add_argument("--extra_inputs", default=None, help="Additional model inputs, comma-separated.")
-    parser.add_argument("--use_gradient_checkpointing", default=False, action="store_true", help="Whether to use gradient checkpointing.")
-    parser.add_argument("--use_gradient_checkpointing_offload", default=False, action="store_true", help="Whether to offload gradient checkpointing to CPU memory.")
-    parser.add_argument("--gradient_accumulation_steps", type=int, default=1, help="Gradient accumulation steps.")
-    parser.add_argument("--find_unused_parameters", default=False, action="store_true", help="Whether to find unused parameters in DDP.")
-    parser.add_argument("--save_steps", type=int, default=None, help="Number of checkpoint saving invervals. If None, checkpoints will be saved every epoch.")
-    parser.add_argument("--dataset_num_workers", type=int, default=0, help="Number of workers for data loading.")
-    parser.add_argument("--weight_decay", type=float, default=0.01, help="Weight decay.")
-    parser.add_argument("--processor_path", type=str, default=None, help="Path to the processor. If provided, the processor will be used for image editing.")
-    parser.add_argument("--enable_fp8_training", default=False, action="store_true", help="Whether to enable FP8 training. Only available for LoRA training on a single GPU.")
-    parser.add_argument("--task", type=str, default="sft", required=False, help="Task type.")
-    return parser

@@ -1,0 +1,31 @@
+{
+  "dataset": "multi-edit-benchmark-1208",
+  "concepts": 8,
+  "attributes_per_concept": 5,
+  "attributes": 40,
+  "source_videos": 40,
+  "prompt_cases": 200,
+  "intensities": [
+    -4,
+    -2,
+    0,
+    2,
+    4
+  ],
+  "minimum_source_frames": 39,
+  "recommended_training_num_frames": 37,
+  "sources_below_41_frames": {
+    "cars_priority/F0015_0015_car_shadow.mp4": 40,
+    "water_waves_priority/S0074_short_0074.mp4": 39
+  },
+  "concept_video_counts": {
+    "person": 5,
+    "flower": 5,
+    "mammal": 5,
+    "bird": 5,
+    "car": 5,
+    "weather": 5,
+    "fire": 5,
+    "waves": 5
+  }
+}

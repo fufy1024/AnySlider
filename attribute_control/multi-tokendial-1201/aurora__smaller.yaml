@@ -1,0 +1,111 @@
+# Generated from TokenDial public evaluation prompts and guidance.
+# Every prompt triple preserves the full scene context and changes only the guidance phrase.
+tag: tokendial-1201/aurora/smaller
+source: evaluation/guidance/aurora/smaller.json
+source_prompt_file: evaluation/prompts/aurora.txt
+category: aurora
+attribute_name: smaller
+attributes:
+- small aurora
+- very small aurora
+- tiny aurora
+- little aurora
+negative_attributes:
+- large aurora
+- very large aurora
+- big aurora
+- huge aurora
+construction: eight_public_scenes_with_verbatim_guidance_attributes
+prompts:
+- prompt_target: Aurora glowing across a night sky, soft bands of light over dark horizon, 4K
+  prompt_positive: 'Aurora glowing across a night sky, soft bands of light over dark horizon, 4K. The scene clearly exhibits the attribute: small
+    aurora.'
+  prompt_negative: 'Aurora glowing across a night sky, soft bands of light over dark horizon, 4K. The scene clearly exhibits the attribute: large
+    aurora.'
+  pattern_target: aurora
+  edit_attribite: small aurora
+  edit_attribute: small aurora
+  edit_attribute_negative: large aurora
+  source_prompt_index: 0
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Aurora lights moving gently above snowy landscape, night sky scene, cinematic 4K
+  prompt_positive: 'Aurora lights moving gently above snowy landscape, night sky scene, cinematic 4K. The scene clearly exhibits the attribute:
+    very small aurora.'
+  prompt_negative: 'Aurora lights moving gently above snowy landscape, night sky scene, cinematic 4K. The scene clearly exhibits the attribute:
+    very large aurora.'
+  pattern_target: aurora
+  edit_attribite: very small aurora
+  edit_attribute: very small aurora
+  edit_attribute_negative: very large aurora
+  source_prompt_index: 1
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Aurora over a quiet mountain ridge, glowing arcs in the sky, HD
+  prompt_positive: 'Aurora over a quiet mountain ridge, glowing arcs in the sky, HD. The scene clearly exhibits the attribute: tiny aurora.'
+  prompt_negative: 'Aurora over a quiet mountain ridge, glowing arcs in the sky, HD. The scene clearly exhibits the attribute: big aurora.'
+  pattern_target: aurora
+  edit_attribite: tiny aurora
+  edit_attribute: tiny aurora
+  edit_attribute_negative: big aurora
+  source_prompt_index: 2
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Slow-moving aurora ribbons across starry sky, wide shot, 4K capture
+  prompt_positive: 'Slow-moving aurora ribbons across starry sky, wide shot, 4K capture. The scene clearly exhibits the attribute: little aurora.'
+  prompt_negative: 'Slow-moving aurora ribbons across starry sky, wide shot, 4K capture. The scene clearly exhibits the attribute: huge aurora.'
+  pattern_target: aurora
+  edit_attribite: little aurora
+  edit_attribute: little aurora
+  edit_attribute_negative: huge aurora
+  source_prompt_index: 3
+  source_positive_index: 3
+  source_negative_index: 3
+- prompt_target: Aurora stretching from left to right above a dark forest silhouette, cinematic HD
+  prompt_positive: 'Aurora stretching from left to right above a dark forest silhouette, cinematic HD. The scene clearly exhibits the attribute:
+    small aurora.'
+  prompt_negative: 'Aurora stretching from left to right above a dark forest silhouette, cinematic HD. The scene clearly exhibits the attribute:
+    large aurora.'
+  pattern_target: aurora
+  edit_attribite: small aurora
+  edit_attribute: small aurora
+  edit_attribute_negative: large aurora
+  source_prompt_index: 4
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Aurora lights shimmering over a frozen lake, reflections on the surface, 4K
+  prompt_positive: 'Aurora lights shimmering over a frozen lake, reflections on the surface, 4K. The scene clearly exhibits the attribute: very
+    small aurora.'
+  prompt_negative: 'Aurora lights shimmering over a frozen lake, reflections on the surface, 4K. The scene clearly exhibits the attribute: very
+    large aurora.'
+  pattern_target: aurora
+  edit_attribite: very small aurora
+  edit_attribute: very small aurora
+  edit_attribute_negative: very large aurora
+  source_prompt_index: 5
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Aurora in the night sky with scattered stars, steady wide view, HD
+  prompt_positive: 'Aurora in the night sky with scattered stars, steady wide view, HD. The scene clearly exhibits the attribute: tiny aurora.'
+  prompt_negative: 'Aurora in the night sky with scattered stars, steady wide view, HD. The scene clearly exhibits the attribute: big aurora.'
+  pattern_target: aurora
+  edit_attribite: tiny aurora
+  edit_attribute: tiny aurora
+  edit_attribute_negative: big aurora
+  source_prompt_index: 6
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Aurora glowing above a calm horizon line, smooth light movement, cinematic 4K
+  prompt_positive: 'Aurora glowing above a calm horizon line, smooth light movement, cinematic 4K. The scene clearly exhibits the attribute: little
+    aurora.'
+  prompt_negative: 'Aurora glowing above a calm horizon line, smooth light movement, cinematic 4K. The scene clearly exhibits the attribute: huge
+    aurora.'
+  pattern_target: aurora
+  edit_attribite: little aurora
+  edit_attribute: little aurora
+  edit_attribute_negative: huge aurora
+  source_prompt_index: 7
+  source_positive_index: 3
+  source_negative_index: 3
+prefixes:
+- ''

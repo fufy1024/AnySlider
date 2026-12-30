@@ -1,0 +1,16 @@
+# Generated from FreeSliders benchmark prompts.
+# @package _global_
+
+tag: freesliders/dynamic/surfer
+attributes:
+- massive wave
+prompts:
+- prompt_target: A surfer riding a wave.
+  prompt_positive: A surfer riding a massive wave, the water engulfing him.
+  prompt_negative: A surfer riding a small wave, calm water.
+  pattern_target: surfer
+  edit_attribite: massive wave
+  edit_attribute: massive wave
+  edit_attribute_negative: small wave
+prefixes:
+- ''

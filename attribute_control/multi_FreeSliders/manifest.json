@@ -1,0 +1,184 @@
+{
+  "source": "/mnt/bn/fufengy-lf/emo_control/Free_Sliders/configs",
+  "static_count": 12,
+  "dynamic_count": 10,
+  "total_count": 22,
+  "configs": [
+    {
+      "kind": "static",
+      "tag": "mountain_hiking",
+      "attribute": "a lot of people",
+      "pattern_target": "mountaintop",
+      "split_config": "attribute_control/multi_FreeSliders_static/mountain_hiking.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/static__mountain_hiking.yaml"
+    },
+    {
+      "kind": "static",
+      "tag": "car_type",
+      "attribute": "shiny sports car",
+      "pattern_target": "car",
+      "split_config": "attribute_control/multi_FreeSliders_static/car_type.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/static__car_type.yaml"
+    },
+    {
+      "kind": "static",
+      "tag": "car_color",
+      "attribute": "white",
+      "pattern_target": "car",
+      "split_config": "attribute_control/multi_FreeSliders_static/car_color.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/static__car_color.yaml"
+    },
+    {
+      "kind": "static",
+      "tag": "mountain_type",
+      "attribute": "snow-capped",
+      "pattern_target": "mountain",
+      "split_config": "attribute_control/multi_FreeSliders_static/mountain_type.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/static__mountain_type.yaml"
+    },
+    {
+      "kind": "static",
+      "tag": "cup",
+      "attribute": "white milk",
+      "pattern_target": "cup",
+      "split_config": "attribute_control/multi_FreeSliders_static/cup.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/static__cup.yaml"
+    },
+    {
+      "kind": "static",
+      "tag": "tree",
+      "attribute": "green leafy",
+      "pattern_target": "tree",
+      "split_config": "attribute_control/multi_FreeSliders_static/tree.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/static__tree.yaml"
+    },
+    {
+      "kind": "static",
+      "tag": "cat_fat",
+      "attribute": "fat fluffy",
+      "pattern_target": "cat",
+      "split_config": "attribute_control/multi_FreeSliders_static/cat_fat.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/static__cat_fat.yaml"
+    },
+    {
+      "kind": "static",
+      "tag": "cat_color",
+      "attribute": "bright orange",
+      "pattern_target": "cat",
+      "split_config": "attribute_control/multi_FreeSliders_static/cat_color.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/static__cat_color.yaml"
+    },
+    {
+      "kind": "static",
+      "tag": "lighthouse_day",
+      "attribute": "daytime",
+      "pattern_target": "lighthouse",
+      "split_config": "attribute_control/multi_FreeSliders_static/lighthouse_day.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/static__lighthouse_day.yaml"
+    },
+    {
+      "kind": "static",
+      "tag": "lighthouse_water",
+      "attribute": "dark splashy water",
+      "pattern_target": "lighthouse",
+      "split_config": "attribute_control/multi_FreeSliders_static/lighthouse_water.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/static__lighthouse_water.yaml"
+    },
+    {
+      "kind": "static",
+      "tag": "dog_color",
+      "attribute": "white dog",
+      "pattern_target": "dog",
+      "split_config": "attribute_control/multi_FreeSliders_static/dog_color.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/static__dog_color.yaml"
+    },
+    {
+      "kind": "static",
+      "tag": "butterfly_colors",
+      "attribute": "blue and gold",
+      "pattern_target": "butterfly",
+      "split_config": "attribute_control/multi_FreeSliders_static/butterfly_colors.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/static__butterfly_colors.yaml"
+    },
+    {
+      "kind": "dynamic",
+      "tag": "sailboat",
+      "attribute": "stormy wavy ocean",
+      "pattern_target": "sailboat",
+      "split_config": "attribute_control/multi_FreeSliders_dynamic/sailboat.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/dynamic__sailboat.yaml"
+    },
+    {
+      "kind": "dynamic",
+      "tag": "river_waves",
+      "attribute": "rushing rapidly",
+      "pattern_target": "river",
+      "split_config": "attribute_control/multi_FreeSliders_dynamic/river_waves.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/dynamic__river_waves.yaml"
+    },
+    {
+      "kind": "dynamic",
+      "tag": "butterfly_wings",
+      "attribute": "flapping its wings very fast",
+      "pattern_target": "butterfly",
+      "split_config": "attribute_control/multi_FreeSliders_dynamic/butterfly_wings.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/dynamic__butterfly_wings.yaml"
+    },
+    {
+      "kind": "dynamic",
+      "tag": "train",
+      "attribute": "high-speed",
+      "pattern_target": "train",
+      "split_config": "attribute_control/multi_FreeSliders_dynamic/train.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/dynamic__train.yaml"
+    },
+    {
+      "kind": "dynamic",
+      "tag": "dog_running",
+      "attribute": "sprinting excitedly",
+      "pattern_target": "dog",
+      "split_config": "attribute_control/multi_FreeSliders_dynamic/dog_running.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/dynamic__dog_running.yaml"
+    },
+    {
+      "kind": "dynamic",
+      "tag": "car_driving",
+      "attribute": "driving very fast",
+      "pattern_target": "car",
+      "split_config": "attribute_control/multi_FreeSliders_dynamic/car_driving.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/dynamic__car_driving.yaml"
+    },
+    {
+      "kind": "dynamic",
+      "tag": "golden_retriever",
+      "attribute": "jumping and wagging its tail",
+      "pattern_target": "golden retriever",
+      "split_config": "attribute_control/multi_FreeSliders_dynamic/golden_retriever.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/dynamic__golden_retriever.yaml"
+    },
+    {
+      "kind": "dynamic",
+      "tag": "silhouette",
+      "attribute": "jogging very fast",
+      "pattern_target": "person",
+      "split_config": "attribute_control/multi_FreeSliders_dynamic/silhouette.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/dynamic__silhouette.yaml"
+    },
+    {
+      "kind": "dynamic",
+      "tag": "surfer",
+      "attribute": "massive wave",
+      "pattern_target": "surfer",
+      "split_config": "attribute_control/multi_FreeSliders_dynamic/surfer.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/dynamic__surfer.yaml"
+    },
+    {
+      "kind": "dynamic",
+      "tag": "car_movement",
+      "attribute": "driving very fast",
+      "pattern_target": "car",
+      "split_config": "attribute_control/multi_FreeSliders_dynamic/car_movement.yaml",
+      "combined_config": "attribute_control/multi_FreeSliders/dynamic__car_movement.yaml"
+    }
+  ]
+}

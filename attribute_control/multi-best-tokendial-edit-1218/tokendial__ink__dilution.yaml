@@ -1,0 +1,116 @@
+# Generated from TokenDial public evaluation prompts and guidance.
+# Every prompt triple preserves the full scene context and changes only the guidance phrase.
+tag: tokendial-1201/ink/dilution
+source: evaluation/guidance/ink/dilution.json
+source_prompt_file: evaluation/prompts/ink.txt
+category: ink
+attribute_name: dilution
+attributes:
+- dilute ink
+- very dilute ink
+- extremely light ink wash
+- transparent ink
+negative_attributes:
+- thick ink
+- very thick ink
+- opaque ink
+construction: eight_public_scenes_with_verbatim_guidance_attributes
+prompts:
+- prompt_target: Inky plume blooming in clear water, branching tendrils and soft gradients, 4K
+  prompt_positive: 'Inky plume blooming in clear water, branching tendrils and soft gradients, 4K. The scene clearly exhibits the attribute: dilute
+    ink.'
+  prompt_negative: 'Inky plume blooming in clear water, branching tendrils and soft gradients, 4K. The scene clearly exhibits the attribute: thick
+    ink.'
+  pattern_target: ink
+  edit_attribite: dilute ink
+  edit_attribute: dilute ink
+  edit_attribute_negative: thick ink
+  source_prompt_index: 0
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Bold sumi-e brushstroke on textured rice paper, dry-brush edges and subtle fiber bleed, 4K
+  prompt_positive: 'Bold sumi-e brushstroke on textured rice paper, dry-brush edges and subtle fiber bleed, 4K. The scene clearly exhibits the
+    attribute: very dilute ink.'
+  prompt_negative: 'Bold sumi-e brushstroke on textured rice paper, dry-brush edges and subtle fiber bleed, 4K. The scene clearly exhibits the
+    attribute: very thick ink.'
+  pattern_target: ink
+  edit_attribite: very dilute ink
+  edit_attribute: very dilute ink
+  edit_attribute_negative: very thick ink
+  source_prompt_index: 1
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Fountain pen on cream notebook, glossy wet ink pooling then drying matte, macro HD
+  prompt_positive: 'Fountain pen on cream notebook, glossy wet ink pooling then drying matte, macro HD. The scene clearly exhibits the attribute:
+    extremely light ink wash.'
+  prompt_negative: 'Fountain pen on cream notebook, glossy wet ink pooling then drying matte, macro HD. The scene clearly exhibits the attribute:
+    opaque ink.'
+  pattern_target: ink
+  edit_attribite: extremely light ink wash
+  edit_attribute: extremely light ink wash
+  edit_attribute_negative: opaque ink
+  source_prompt_index: 2
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Cyan and magenta inks swirling in a glass tank, marbled interference patterns, cinematic 4K
+  prompt_positive: 'Cyan and magenta inks swirling in a glass tank, marbled interference patterns, cinematic 4K. The scene clearly exhibits the
+    attribute: transparent ink.'
+  prompt_negative: 'Cyan and magenta inks swirling in a glass tank, marbled interference patterns, cinematic 4K. The scene clearly exhibits the
+    attribute: thick ink.'
+  pattern_target: ink
+  edit_attribite: transparent ink
+  edit_attribute: transparent ink
+  edit_attribute_negative: thick ink
+  source_prompt_index: 3
+  source_positive_index: 3
+  source_negative_index: 0
+- prompt_target: Ink drop splattering on white canvas, radial cracks and micro droplets, macro HD
+  prompt_positive: 'Ink drop splattering on white canvas, radial cracks and micro droplets, macro HD. The scene clearly exhibits the attribute:
+    dilute ink.'
+  prompt_negative: 'Ink drop splattering on white canvas, radial cracks and micro droplets, macro HD. The scene clearly exhibits the attribute:
+    very thick ink.'
+  pattern_target: ink
+  edit_attribite: dilute ink
+  edit_attribute: dilute ink
+  edit_attribute_negative: very thick ink
+  source_prompt_index: 4
+  source_positive_index: 0
+  source_negative_index: 1
+- prompt_target: Mirrored Rorschach ink blot on folded paper, crisp symmetry and saturated blacks, HD
+  prompt_positive: 'Mirrored Rorschach ink blot on folded paper, crisp symmetry and saturated blacks, HD. The scene clearly exhibits the attribute:
+    very dilute ink.'
+  prompt_negative: 'Mirrored Rorschach ink blot on folded paper, crisp symmetry and saturated blacks, HD. The scene clearly exhibits the attribute:
+    opaque ink.'
+  pattern_target: ink
+  edit_attribite: very dilute ink
+  edit_attribute: very dilute ink
+  edit_attribute_negative: opaque ink
+  source_prompt_index: 5
+  source_positive_index: 1
+  source_negative_index: 2
+- prompt_target: Diluted black ink wash over pale watercolor sky, feathered edges and gentle tonal transitions, 4K
+  prompt_positive: 'Diluted black ink wash over pale watercolor sky, feathered edges and gentle tonal transitions, 4K. The scene clearly exhibits
+    the attribute: extremely light ink wash.'
+  prompt_negative: 'Diluted black ink wash over pale watercolor sky, feathered edges and gentle tonal transitions, 4K. The scene clearly exhibits
+    the attribute: thick ink.'
+  pattern_target: ink
+  edit_attribite: extremely light ink wash
+  edit_attribute: extremely light ink wash
+  edit_attribute_negative: thick ink
+  source_prompt_index: 6
+  source_positive_index: 2
+  source_negative_index: 0
+- prompt_target: Colored ink swirling in clear water, branching plumes and soft gradients, 4K
+  prompt_positive: 'Colored ink swirling in clear water, branching plumes and soft gradients, 4K. The scene clearly exhibits the attribute: transparent
+    ink.'
+  prompt_negative: 'Colored ink swirling in clear water, branching plumes and soft gradients, 4K. The scene clearly exhibits the attribute: very
+    thick ink.'
+  pattern_target: ink
+  edit_attribite: transparent ink
+  edit_attribute: transparent ink
+  edit_attribute_negative: very thick ink
+  source_prompt_index: 7
+  source_positive_index: 3
+  source_negative_index: 1
+prefixes:
+- ''

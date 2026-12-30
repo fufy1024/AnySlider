@@ -3,7 +3,9 @@ import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-
+import sys
+sys.path.append('/mnt/bn/fufengy-lf/codes/DiffSynth-Studio-T2V')
+from attribute_control.base import EmbeddingDelta
 
 def fp16_clamp(x):
     if x.dtype == torch.float16 and torch.isinf(x).any():
@@ -242,9 +244,21 @@ class WanTextEncoder(torch.nn.Module):
         # initialize weights
         self.apply(init_weights)
 
-    def forward(self, ids, mask=None):
-        x = self.token_embedding(ids)
+
+
+
+    def forward(self, ids, mask=None, token_delta_mask=None, delta_alpha=1.0):
+        # ids/mask: [bs, seq_len] = [1, 512] 
+        x = self.token_embedding(ids) # ids: [bs, seq_len] = [1, 512] => x: [bs, seq_len, dim] = [1, 512, 4096]
         x = self.dropout(x)
+
+        # 应用 embedding delta（如果启用）
+        #print('--============--'*20, self.use_embedding_delta, self.embedding_delta, token_delta_mask)
+        if self.use_embedding_delta and self.embedding_delta is not None and token_delta_mask is not None:
+            #print('------ pro')
+            x = self.embedding_delta.apply(x, token_delta_mask, delta_alpha)
+        
+
         e = self.pos_embedding(x.size(1),
                                x.size(1)) if self.shared_pos else None
         for block in self.blocks:

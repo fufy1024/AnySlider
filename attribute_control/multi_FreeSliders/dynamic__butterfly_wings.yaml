@@ -1,0 +1,16 @@
+# Generated from FreeSliders benchmark prompts.
+# @package _global_
+
+tag: freesliders/dynamic/butterfly_wings
+attributes:
+- flapping its wings very fast
+prompts:
+- prompt_target: A butterfly on a leaf.
+  prompt_positive: A butterfly flapping its wings very fast.
+  prompt_negative: A butterfly standing on a leaf not moving.
+  pattern_target: butterfly
+  edit_attribite: flapping its wings very fast
+  edit_attribute: flapping its wings very fast
+  edit_attribute_negative: not moving
+prefixes:
+- ''

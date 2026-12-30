@@ -1,3 +1,4 @@
+setuptools<81
 torch>=2.0.0
 torchvision
 transformers
@@ -13,3 +14,4 @@ pynvml
 pandas
 accelerate
 peft
+omegaconf==2.3.1

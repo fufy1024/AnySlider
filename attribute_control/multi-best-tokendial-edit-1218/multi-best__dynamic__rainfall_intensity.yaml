@@ -1,0 +1,35 @@
+# Extracted from attribute_control/multi-attribute-codex-1023/dynamic__rainfall_intensity.yaml
+tag: codex-1023/dynamic/rainfall_intensity
+source: Free_Sliders/configs/showcase_attributes/dynamic__rainfall_intensity.yaml
+category: dynamic
+attributes:
+- a heavy downpour lashes the scene
+prompts:
+- prompt_target: A yellow taxi waits on an empty street while steady rain falls, fixed clean composition.
+  prompt_positive: A yellow taxi waits on an empty street while a heavy downpour lashes the scene, fixed clean composition.
+  prompt_negative: A yellow taxi waits on an empty street while a light drizzle falls, fixed clean composition.
+  pattern_target: yellow taxi
+  edit_attribite: a heavy downpour lashes the scene
+  edit_attribute: a heavy downpour lashes the scene
+  edit_attribute_negative: a light drizzle falls
+- prompt_target: A woman with a red umbrella walks across a quiet square while steady rain falls, uncluttered full-body view.
+  prompt_positive: A woman with a red umbrella walks across a quiet square while a heavy downpour lashes the scene, uncluttered
+    full-body view.
+  prompt_negative: A woman with a red umbrella walks across a quiet square while a light drizzle falls, uncluttered full-body
+    view.
+  pattern_target: woman with a red umbrella
+  edit_attribite: a heavy downpour lashes the scene
+  edit_attribute: a heavy downpour lashes the scene
+  edit_attribute_negative: a light drizzle falls
+- prompt_target: A green tram moves through a tree-lined avenue while steady rain falls, soft gray daylight and sparse traffic,
+    cinematic wide frame.
+  prompt_positive: A green tram moves through a tree-lined avenue while a heavy downpour lashes the scene, soft gray daylight
+    and sparse traffic, cinematic wide frame.
+  prompt_negative: A green tram moves through a tree-lined avenue while a light drizzle falls, soft gray daylight and sparse
+    traffic, cinematic wide frame.
+  pattern_target: green tram
+  edit_attribite: a heavy downpour lashes the scene
+  edit_attribute: a heavy downpour lashes the scene
+  edit_attribute_negative: a light drizzle falls
+prefixes:
+- ''

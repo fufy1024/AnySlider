@@ -1,0 +1,26 @@
+# Extracted from attribute_control/multi-attribute-codex-1023/abstract__emotional_tone.yaml
+tag: codex-1023/abstract/emotional_tone
+source: Free_Sliders/configs/showcase_attributes/abstract__emotional_tone.yaml
+category: abstract
+attributes:
+- cheerful and uplifting
+prompts:
+- prompt_target: A small cafe on a quiet street; the scene feels calm and emotionally neutral, uncluttered composition.
+  prompt_positive: A small cafe on a quiet street; the scene feels cheerful and uplifting, uncluttered composition.
+  prompt_negative: A small cafe on a quiet street; the scene feels melancholic and gloomy, uncluttered composition.
+  pattern_target: small cafe
+  edit_attribite: cheerful and uplifting
+  edit_attribute: cheerful and uplifting
+  edit_attribute_negative: melancholic and gloomy
+- prompt_target: A red bicycle beside a tree-lined canal at dusk; the scene feels calm and emotionally neutral, with soft
+    reflections and balanced cinematic light.
+  prompt_positive: A red bicycle beside a tree-lined canal at dusk; the scene feels cheerful and uplifting, with soft reflections
+    and balanced cinematic light.
+  prompt_negative: A red bicycle beside a tree-lined canal at dusk; the scene feels melancholic and gloomy, with soft reflections
+    and balanced cinematic light.
+  pattern_target: red bicycle
+  edit_attribite: cheerful and uplifting
+  edit_attribute: cheerful and uplifting
+  edit_attribute_negative: melancholic and gloomy
+prefixes:
+- ''

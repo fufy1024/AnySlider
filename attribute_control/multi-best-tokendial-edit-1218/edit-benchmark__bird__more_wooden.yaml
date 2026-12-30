@@ -1,0 +1,124 @@
+tag: edit-benchmark-1208/bird/more_wooden
+source: AnySlider-Bench/instructions.md
+category: bird
+category_zh: 禽类
+attribute_name: more_wooden
+attribute_label: More wooden
+attribute_label_zh: 更木质化
+attributes:
+- the bird looks carved from wood with deep grain across its body
+mild_positive_attributes:
+- the bird has a slightly wooden surface with faint wood grain
+mild_negative_attributes:
+- the bird has a slightly more feathered surface with softer feather edges
+negative_attributes:
+- the bird has a fully feathered surface with soft individual feathers
+intensities:
+- -4
+- -2
+- 0
+- 2
+- 4
+construction: real_video_cross_product_with_five_level_descriptive_prompts
+prompts:
+- source_video_id: F0046_0046_blackswan
+  source_video: AnySlider-Bench/tv2v-priority-originals/birds_priority/F0046_0046_blackswan.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/birds_priority/F0046_0046_blackswan.mp4
+  source_video_sha256: d1bacc588e30744464b332ce8b3e8e60ccd28ab61cb70bfb23b067cf5404f297
+  source_video_frames: 50
+  caption_source: representative_frame_at_0.5s
+  prompt_context: A black swan swims across a narrow pond bordered by dense green plants.
+  prompt_negative: A black swan swims across a narrow pond bordered by dense green plants, while the bird has a fully feathered surface with soft individual feathers.
+  prompt_negative_mild: A black swan swims across a narrow pond bordered by dense green plants, while the bird has a slightly more feathered surface with softer feather
+    edges.
+  prompt_target: A black swan swims across a narrow pond bordered by dense green plants.
+  prompt_positive_mild: A black swan swims across a narrow pond bordered by dense green plants, while the bird has a slightly wooden surface with faint wood grain.
+  prompt_positive: A black swan swims across a narrow pond bordered by dense green plants, while the bird looks carved from wood with deep grain across its body.
+  pattern_target: bird
+  edit_attribite: the bird looks carved from wood with deep grain across its body
+  edit_attribute: the bird looks carved from wood with deep grain across its body
+  edit_attribute_positive_mild: the bird has a slightly wooden surface with faint wood grain
+  edit_attribute_negative_mild: the bird has a slightly more feathered surface with softer feather edges
+  edit_attribute_negative: the bird has a fully feathered surface with soft individual feathers
+  source_prompt_index: 0
+- source_video_id: F0071_0071_mallard_water
+  source_video: AnySlider-Bench/tv2v-priority-originals/birds_priority/F0071_0071_mallard_water.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/birds_priority/F0071_0071_mallard_water.mp4
+  source_video_sha256: e4a282a38fd3725a92ffb1b9a90b9020b2b083fbdf1709c7edd9c7b61e19cbf2
+  source_video_frames: 80
+  caption_source: representative_frame_at_0.5s
+  prompt_context: A mallard duck swims through reflective water and leaves ripples behind it.
+  prompt_negative: A mallard duck swims through reflective water and leaves ripples behind it, while the bird has a fully feathered surface with soft individual feathers.
+  prompt_negative_mild: A mallard duck swims through reflective water and leaves ripples behind it, while the bird has a slightly more feathered surface with softer
+    feather edges.
+  prompt_target: A mallard duck swims through reflective water and leaves ripples behind it.
+  prompt_positive_mild: A mallard duck swims through reflective water and leaves ripples behind it, while the bird has a slightly wooden surface with faint wood grain.
+  prompt_positive: A mallard duck swims through reflective water and leaves ripples behind it, while the bird looks carved from wood with deep grain across its body.
+  pattern_target: bird
+  edit_attribite: the bird looks carved from wood with deep grain across its body
+  edit_attribute: the bird looks carved from wood with deep grain across its body
+  edit_attribute_positive_mild: the bird has a slightly wooden surface with faint wood grain
+  edit_attribute_negative_mild: the bird has a slightly more feathered surface with softer feather edges
+  edit_attribute_negative: the bird has a fully feathered surface with soft individual feathers
+  source_prompt_index: 1
+- source_video_id: F0095_0095_A_crow
+  source_video: AnySlider-Bench/tv2v-priority-originals/birds_priority/F0095_0095_A_crow.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/birds_priority/F0095_0095_A_crow.mp4
+  source_video_sha256: e17c8c141e423b5119ed310446f2ef82963b7a0f38200c0c4eb6242dba07581d
+  source_video_frames: 81
+  caption_source: representative_frame_at_0.5s
+  prompt_context: A crow perches on a tree branch surrounded by green foliage.
+  prompt_negative: A crow perches on a tree branch surrounded by green foliage, while the bird has a fully feathered surface with soft individual feathers.
+  prompt_negative_mild: A crow perches on a tree branch surrounded by green foliage, while the bird has a slightly more feathered surface with softer feather edges.
+  prompt_target: A crow perches on a tree branch surrounded by green foliage.
+  prompt_positive_mild: A crow perches on a tree branch surrounded by green foliage, while the bird has a slightly wooden surface with faint wood grain.
+  prompt_positive: A crow perches on a tree branch surrounded by green foliage, while the bird looks carved from wood with deep grain across its body.
+  pattern_target: bird
+  edit_attribite: the bird looks carved from wood with deep grain across its body
+  edit_attribute: the bird looks carved from wood with deep grain across its body
+  edit_attribute_positive_mild: the bird has a slightly wooden surface with faint wood grain
+  edit_attribute_negative_mild: the bird has a slightly more feathered surface with softer feather edges
+  edit_attribute_negative: the bird has a fully feathered surface with soft individual feathers
+  source_prompt_index: 2
+- source_video_id: L0046_long_0046
+  source_video: AnySlider-Bench/tv2v-priority-originals/birds_priority/L0046_long_0046.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/birds_priority/L0046_long_0046.mp4
+  source_video_sha256: e9a37cb73f34cb80510cb9837e018568f036ba1b1870c5ab906c40217210d7b8
+  source_video_frames: 133
+  caption_source: representative_frame_at_0.5s
+  prompt_context: A small shorebird searches for food among pebbles near the waterline.
+  prompt_negative: A small shorebird searches for food among pebbles near the waterline, while the bird has a fully feathered surface with soft individual feathers.
+  prompt_negative_mild: A small shorebird searches for food among pebbles near the waterline, while the bird has a slightly more feathered surface with softer feather
+    edges.
+  prompt_target: A small shorebird searches for food among pebbles near the waterline.
+  prompt_positive_mild: A small shorebird searches for food among pebbles near the waterline, while the bird has a slightly wooden surface with faint wood grain.
+  prompt_positive: A small shorebird searches for food among pebbles near the waterline, while the bird looks carved from wood with deep grain across its body.
+  pattern_target: bird
+  edit_attribite: the bird looks carved from wood with deep grain across its body
+  edit_attribute: the bird looks carved from wood with deep grain across its body
+  edit_attribute_positive_mild: the bird has a slightly wooden surface with faint wood grain
+  edit_attribute_negative_mild: the bird has a slightly more feathered surface with softer feather edges
+  edit_attribute_negative: the bird has a fully feathered surface with soft individual feathers
+  source_prompt_index: 3
+- source_video_id: S0039_short_0039
+  source_video: AnySlider-Bench/tv2v-priority-originals/birds_priority/S0039_short_0039.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/birds_priority/S0039_short_0039.mp4
+  source_video_sha256: 0fbf299f34dd7c394e53f564b7fb7e65da37bd172426233af14fdab2e1755d18
+  source_video_frames: 70
+  caption_source: representative_frame_at_0.5s
+  prompt_context: A shorebird searches for food on wet sand beside shallow seawater.
+  prompt_negative: A shorebird searches for food on wet sand beside shallow seawater, while the bird has a fully feathered surface with soft individual feathers.
+  prompt_negative_mild: A shorebird searches for food on wet sand beside shallow seawater, while the bird has a slightly more feathered surface with softer feather
+    edges.
+  prompt_target: A shorebird searches for food on wet sand beside shallow seawater.
+  prompt_positive_mild: A shorebird searches for food on wet sand beside shallow seawater, while the bird has a slightly wooden surface with faint wood grain.
+  prompt_positive: A shorebird searches for food on wet sand beside shallow seawater, while the bird looks carved from wood with deep grain across its body.
+  pattern_target: bird
+  edit_attribite: the bird looks carved from wood with deep grain across its body
+  edit_attribute: the bird looks carved from wood with deep grain across its body
+  edit_attribute_positive_mild: the bird has a slightly wooden surface with faint wood grain
+  edit_attribute_negative_mild: the bird has a slightly more feathered surface with softer feather edges
+  edit_attribute_negative: the bird has a fully feathered surface with soft individual feathers
+  source_prompt_index: 4
+prefixes:
+- ''

@@ -1,0 +1,28 @@
+tag: multi-best-1023/focused/animal_solid_color
+source: user-requested realistic solid-color and price augmentation
+category: focused_augmentation
+attributes:
+- solid pure-white coat
+prompts:
+- prompt_target: An adult horse with a solid light-gray coat stands in a clean paddock, with even natural coloring and no markings.
+  prompt_positive: An adult horse with a solid pure-white coat stands in a clean paddock, with even natural coloring and no markings.
+  prompt_negative: An adult horse with a solid natural wood-brown coat stands in a clean paddock, with even natural coloring
+    and no markings.
+  pattern_target: adult horse
+  target_span: adult horse
+  edit_attribite: solid pure-white coat
+  edit_attribute: solid pure-white coat
+  edit_attribute_negative: solid natural wood-brown coat
+- prompt_target: A domestic rabbit with a solid light-gray coat sits on short green grass, with even natural coloring and no
+    markings.
+  prompt_positive: A domestic rabbit with a solid pure-white coat sits on short green grass, with even natural coloring and no
+    markings.
+  prompt_negative: A domestic rabbit with a solid natural wood-brown coat sits on short green grass, with even natural coloring
+    and no markings.
+  pattern_target: domestic rabbit
+  target_span: domestic rabbit
+  edit_attribite: solid pure-white coat
+  edit_attribute: solid pure-white coat
+  edit_attribute_negative: solid natural wood-brown coat
+prefixes:
+- ''

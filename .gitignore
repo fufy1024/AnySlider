@@ -1,0 +1,36 @@
+# AnySlider benchmark is maintained and uploaded separately as a Dataset.
+AnySlider-Bench/
+anyslider/
+
+# Local model checkpoints and downloaded weights.
+models/
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.bin
+
+# Generated videos, evaluation outputs, and experiment artifacts.
+results/
+evaluation_results/
+runs/
+wandb/
+
+# Python cache and local build artifacts.
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+
+# Local environment files, logs, and temporary files.
+.env*
+*.log
+*.tmp
+*.swp
+
+# Local IDE and OS files.
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

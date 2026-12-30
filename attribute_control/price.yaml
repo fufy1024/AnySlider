@@ -1,0 +1,31 @@
+# @package _global_
+
+tag: 'people/price'
+
+prompts:
+- prompt_target: 'car'
+  prompt_positive: 'expensive car'
+  prompt_negative: 'cheap car'
+  pattern_target: 'car'
+- prompt_target: 'truck'
+  prompt_positive: 'expensive truck'
+  prompt_negative: 'cheap truck'
+  pattern_target: 'truck'
+- prompt_target: 'SUV'
+  prompt_positive: 'expensive SUV'
+  prompt_negative: 'cheap SUV'
+  pattern_target: 'SUV'
+- prompt_target: 'SUV'
+  prompt_positive: 'very expensive SUV'
+  prompt_negative: 'very cheap SUV'
+  pattern_target: 'SUV'
+- prompt_target: 'car'
+  prompt_positive: 'very expensive car'
+  prompt_negative: 'very cheap car'
+  pattern_target: 'car'
+- prompt_target: 'truck'
+  prompt_positive: 'very expensive truck'
+  prompt_negative: 'very cheap truck'
+  pattern_target: 'truck'
+
+prefixes: ${combinations:'{,a photo of,a portrait of,a painting of} a {,beautiful} {comfortable, fast, basic}'}

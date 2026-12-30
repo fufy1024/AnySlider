@@ -1,0 +1,16 @@
+# Generated from FreeSliders benchmark prompts.
+# @package _global_
+
+tag: freesliders/static/cat_color
+attributes:
+- bright orange
+prompts:
+- prompt_target: A cat sitting on a windowsill licking its paws.
+  prompt_positive: A very bright orange cat sitting on a windowsill licking its paws.
+  prompt_negative: A very dark gray cat sitting on a windowsill licking its paws.
+  pattern_target: cat
+  edit_attribite: bright orange
+  edit_attribute: bright orange
+  edit_attribute_negative: dark gray
+prefixes:
+- ''

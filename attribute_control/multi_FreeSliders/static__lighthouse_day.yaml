@@ -1,0 +1,16 @@
+# Generated from FreeSliders benchmark prompts.
+# @package _global_
+
+tag: freesliders/static/lighthouse_day
+attributes:
+- daytime
+prompts:
+- prompt_target: Waves splashing on a lighthouse in the sea.
+  prompt_positive: Waves splashing on a lighthouse in the sea, during the daytime, sunny.
+  prompt_negative: Waves splashing on a lighthouse in the sea, during nighttime, full moon.
+  pattern_target: lighthouse
+  edit_attribite: daytime
+  edit_attribute: daytime
+  edit_attribute_negative: nighttime
+prefixes:
+- ''

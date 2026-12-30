@@ -1,8 +1,8 @@
 import torch, torchvision, imageio, os, json, pandas
 import imageio.v3 as iio
 from PIL import Image
-
-
+#import pyarrow.parquet as pq
+import pandas as pd
 
 class DataProcessingPipeline:
     def __init__(self, operators=None):
@@ -79,6 +79,7 @@ class ImageCropAndResize(DataProcessingOperator):
         self.width_division_factor = width_division_factor
 
     def crop_and_resize(self, image, target_height, target_width):
+        #print('---'*90)
         width, height = image.size
         scale = max(target_width / width, target_height / height)
         image = torchvision.transforms.functional.resize(
@@ -126,19 +127,26 @@ class LoadVideo(DataProcessingOperator):
         num_frames = self.num_frames
         if int(reader.count_frames()) < num_frames:
             num_frames = int(reader.count_frames())
-            while num_frames > 1 and num_frames % self.time_division_factor != self.time_division_remainder:
+            while num_frames > 1 and num_frames % self.time_division_factor != self.time_division_remainder: # self.time_division_factor = 4, self.time_division_remainder = 1
                 num_frames -= 1
         return num_frames
         
     def __call__(self, data: str):
-        reader = imageio.get_reader(data)
+        reader = imageio.get_reader(data) # data 为video 路径， 例 'data/example_video_dataset/video1.mp4'
         num_frames = self.get_num_frames(reader)
         frames = []
         for frame_id in range(num_frames):
-            frame = reader.get_data(frame_id)
+            # +++
+            # if frame_id>= 1: #==num_frames-1:
+            #     frame_id = int(reader.count_frames()) -1
+
+            frame = reader.get_data(frame_id) # [H, W, 3], 0~255
             frame = Image.fromarray(frame)
             frame = self.frame_processor(frame)
             frames.append(frame)
+            frame.save(f'try/gt_frame_{frame_id}.png')
+        #print(f'load video {data} with {num_frames} frames',frames[0], self.time_division_factor,self.time_division_remainder)
+        #quit()
         reader.close()
         return frames
 
@@ -188,10 +196,10 @@ class RouteByExtensionName(DataProcessingOperator):
     def __init__(self, operator_map):
         self.operator_map = operator_map
         
-    def __call__(self, data: str):
+    def __call__(self, data: str): # 仅针对 image/gif/video
         file_ext_name = data.split(".")[-1].lower()
-        for ext_names, operator in self.operator_map:
-            if ext_names is None or file_ext_name in ext_names:
+        for ext_names, operator in self.operator_map: # 三种处理器
+            if ext_names is None or file_ext_name in ext_names: # 根据输入后缀确定处理器
                 return operator(data)
         raise ValueError(f"Unsupported file: {data}")
 
@@ -278,7 +286,7 @@ class UnifiedDataset(torch.utils.data.Dataset):
                     frame_processor=ImageCropAndResize(height, width, max_pixels, height_division_factor, width_division_factor),
                 )),
             ])),
-        ])
+        ]) # RouteByExtensionName 后定义三种处理器，分布针对 image，gif，video
         
     def search_for_cached_data_files(self, path):
         for file_name in os.listdir(path):
@@ -307,19 +315,161 @@ class UnifiedDataset(torch.utils.data.Dataset):
             metadata = pandas.read_csv(metadata_path)
             self.data = [metadata.iloc[i].to_dict() for i in range(len(metadata))]
 
-    def __getitem__(self, data_id):
-        if self.load_from_cache:
+    def __getitem__(self, data_id): # 数据迭代源模块
+        if self.load_from_cache: # False
             data = self.cached_data[data_id % len(self.cached_data)]
             data = self.cached_data_operator(data)
         else:
             data = self.data[data_id % len(self.data)].copy()
             for key in self.data_file_keys:
                 if key in data:
-                    if key in self.special_operator_map:
+                    if key in self.special_operator_map: # {}
                         data[key] = self.special_operator_map[key]
                     elif key in self.data_file_keys:
                         data[key] = self.main_data_operator(data[key])
-        return data
+        return data 
+
+    def __len__(self):
+        if self.load_from_cache:
+            return len(self.cached_data) * self.repeat
+        else:
+            return len(self.data) * self.repeat
+        
+    def check_data_equal(self, data1, data2):
+        # Debug only
+        if len(data1) != len(data2):
+            return False
+        for k in data1:
+            if data1[k] != data2[k]:
+                return False
+        return True
+
+
+
+
+
+class UnifiedDataset_my(torch.utils.data.Dataset):
+    def __init__(
+        self,
+        base_path=None, metadata_path=None,
+        repeat=1,
+        data_file_keys=tuple(),
+        main_data_operator=lambda x: x,
+        frame_processor=lambda x: x,
+        special_operator_map=None,
+    ):
+        self.base_path = base_path
+        self.metadata_path = metadata_path
+        self.repeat = repeat
+        self.data_file_keys = data_file_keys
+        self.main_data_operator = main_data_operator
+        self.frame_processor = frame_processor
+        self.cached_data_operator = LoadTorchPickle()
+        self.special_operator_map = {} if special_operator_map is None else special_operator_map
+        self.data = []
+        self.cached_data = []
+        self.load_from_cache = metadata_path is None
+        self.load_metadata(metadata_path)
+
+
+    
+    @staticmethod
+    def default_image_operator(
+        base_path="",
+        max_pixels=1920*1080, height=None, width=None,
+        height_division_factor=16, width_division_factor=16,
+    ):
+        return RouteByType(operator_map=[
+            (str, ToAbsolutePath(base_path) >> LoadImage() >> ImageCropAndResize(height, width, max_pixels, height_division_factor, width_division_factor)),
+            (list, SequencialProcess(ToAbsolutePath(base_path) >> LoadImage() >> ImageCropAndResize(height, width, max_pixels, height_division_factor, width_division_factor))),
+        ])
+    
+    
+    @staticmethod
+    def default_video_frame_process(
+        base_path="",
+        max_pixels=1920*1080, height=None, width=None,
+        height_division_factor=16, width_division_factor=16,
+        num_frames=81, time_division_factor=4, time_division_remainder=1,
+    ):
+        return  ImageCropAndResize(height, width, max_pixels, height_division_factor, width_division_factor)
+
+    
+    @staticmethod
+    def default_video_operator(
+        base_path="",
+        max_pixels=1920*1080, height=None, width=None,
+        height_division_factor=16, width_division_factor=16,
+        num_frames=81, time_division_factor=4, time_division_remainder=1,
+    ):
+        return  ImageCropAndResize(height, width, max_pixels, height_division_factor, width_division_factor)
+
+        return RouteByType(operator_map=[
+            (str, ToAbsolutePath(base_path) >> RouteByExtensionName(operator_map=[
+                (("jpg", "jpeg", "png", "webp"), LoadImage() >> ImageCropAndResize(height, width, max_pixels, height_division_factor, width_division_factor) >> ToList()),
+                (("gif",), LoadGIF(
+                    num_frames, time_division_factor, time_division_remainder,
+                    frame_processor=ImageCropAndResize(height, width, max_pixels, height_division_factor, width_division_factor),
+                )),
+                (("mp4", "avi", "mov", "wmv", "mkv", "flv", "webm"), LoadVideo(
+                    num_frames, time_division_factor, time_division_remainder,
+                    frame_processor=ImageCropAndResize(height, width, max_pixels, height_division_factor, width_division_factor),
+                )),
+            ])),
+        ]) # RouteByExtensionName 后定义三种处理器，分布针对 image，gif，video
+        
+    def search_for_cached_data_files(self, path):
+        for file_name in os.listdir(path):
+            subpath = os.path.join(path, file_name)
+            if os.path.isdir(subpath):
+                self.search_for_cached_data_files(subpath)
+            elif subpath.endswith(".pth"):
+                self.cached_data.append(subpath)
+    
+    def load_metadata(self, metadata_path):
+        if metadata_path is None:
+            print("No metadata_path. Searching for cached data files.")
+            self.search_for_cached_data_files(self.base_path)
+            print(f"{len(self.cached_data)} cached data files found.")
+        elif metadata_path.endswith(".json"):
+            with open(metadata_path, "r") as f:
+                metadata = json.load(f)
+            self.data = metadata
+        elif metadata_path.endswith(".jsonl"):
+            metadata = []
+            with open(metadata_path, 'r') as f:
+                for line in f:
+                    metadata.append(json.loads(line.strip()))
+            self.data = metadata
+        elif metadata_path.endswith(".parquet"):
+            metadata = pd.read_parquet(metadata_path)
+            self.data = metadata.to_dict(orient="records")
+        else:
+            metadata = pandas.read_csv(metadata_path)
+            self.data = [metadata.iloc[i].to_dict() for i in range(len(metadata))]
+            #例子 self.data: [{'video': 'video1.mp4', 'prompt': 'from sunset to night, a small town, light, house, river'}, {'video': 'video2.mp4', 'prompt': 'a cat gradually change to a dog.'}]
+
+
+    def __getitem__(self, data_id): # 数据迭代源模块
+        if self.load_from_cache: # False
+            data = self.cached_data[data_id % len(self.cached_data)]
+            data = self.cached_data_operator(data)
+        else:
+            data = self.data[data_id % len(self.data)]
+            if isinstance(data, dict):    
+                data = self.data[data_id % len(self.data)].copy()
+                for key in self.data_file_keys:
+                    if key in data:
+                        if key in self.special_operator_map: # {}
+                            data[key] = self.special_operator_map[key]
+                        elif key in self.data_file_keys:
+                            data[key] = self.main_data_operator(data[key])
+            else:
+                raise TypeError(
+                    "UnifiedDataset_my expects mapping records for local datasets; "
+                    "remote metadata records are not supported."
+                )
+        return data 
 
     def __len__(self):
         if self.load_from_cache:

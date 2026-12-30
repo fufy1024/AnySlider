@@ -1,0 +1,17 @@
+# Extracted from attribute_control/multi-attribute-codex-1023/abstract__detail_complexity.yaml
+tag: codex-1023/abstract/detail_complexity
+source: Free_Sliders/configs/showcase_attributes/abstract__detail_complexity.yaml
+category: abstract
+attributes:
+- extremely intricate fine detail
+prompts:
+- prompt_target: A black tree silhouette on a pale background is shown with balanced moderate detail, clean centered composition.
+  prompt_positive: A black tree silhouette on a pale background is shown with extremely intricate fine detail, clean centered
+    composition.
+  prompt_negative: A black tree silhouette on a pale background is shown with minimal simplified detail, clean centered composition.
+  pattern_target: black tree silhouette
+  edit_attribite: extremely intricate fine detail
+  edit_attribute: extremely intricate fine detail
+  edit_attribute_negative: minimal simplified detail
+prefixes:
+- ''

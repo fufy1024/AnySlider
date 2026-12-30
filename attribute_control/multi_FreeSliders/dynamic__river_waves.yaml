@@ -1,0 +1,16 @@
+# Generated from FreeSliders benchmark prompts.
+# @package _global_
+
+tag: freesliders/dynamic/river_waves
+attributes:
+- rushing rapidly
+prompts:
+- prompt_target: A river flowing through the valley.
+  prompt_positive: A river rushing rapidly through the valley, with very big waves.
+  prompt_negative: A river gently trickling through the valley, with very calm flat water.
+  pattern_target: river
+  edit_attribite: rushing rapidly
+  edit_attribute: rushing rapidly
+  edit_attribute_negative: gently trickling
+prefixes:
+- ''

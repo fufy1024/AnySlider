@@ -1,0 +1,16 @@
+# Generated from FreeSliders benchmark prompts.
+# @package _global_
+
+tag: freesliders/dynamic/car_movement
+attributes:
+- driving very fast
+prompts:
+- prompt_target: A car driving on the street.
+  prompt_positive: A car driving very fast and speeding on the street.
+  prompt_negative: A car driving very slowly, almost not moving on the street.
+  pattern_target: car
+  edit_attribite: driving very fast
+  edit_attribute: driving very fast
+  edit_attribute_negative: driving very slowly
+prefixes:
+- ''

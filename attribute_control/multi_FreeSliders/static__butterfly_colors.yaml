@@ -1,0 +1,16 @@
+# Generated from FreeSliders benchmark prompts.
+# @package _global_
+
+tag: freesliders/static/butterfly_colors
+attributes:
+- blue and gold
+prompts:
+- prompt_target: A butterfly landing on a leaf.
+  prompt_positive: A blue and gold butterfly landing on a leaf.
+  prompt_negative: A red and white butterfly landing on a leaf.
+  pattern_target: butterfly
+  edit_attribite: blue and gold
+  edit_attribute: blue and gold
+  edit_attribute_negative: red and white
+prefixes:
+- ''

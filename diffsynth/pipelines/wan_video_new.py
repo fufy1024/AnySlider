@@ -25,7 +25,7 @@ from ..schedulers.flow_match import FlowMatchScheduler
 from ..prompters import WanPrompter
 from ..vram_management import enable_vram_management, AutoWrappedModule, AutoWrappedLinear, WanAutoCastLayerNorm
 from ..lora import GeneralLoRALoader
-
+import copy
 
 
 class WanVideoPipeline(BasePipeline):
@@ -51,20 +51,20 @@ class WanVideoPipeline(BasePipeline):
         self.units = [
             WanVideoUnit_ShapeChecker(),
             WanVideoUnit_NoiseInitializer(),
-            WanVideoUnit_PromptEmbedder(),
-            WanVideoUnit_S2V(),
+            WanVideoUnit_PromptEmbedder(), # 文本编码
+            WanVideoUnit_S2V(), # Speech/Audio-to-Video
             WanVideoUnit_InputVideoEmbedder(),
-            WanVideoUnit_ImageEmbedderVAE(),
-            WanVideoUnit_ImageEmbedderCLIP(),
-            WanVideoUnit_ImageEmbedderFused(),
-            WanVideoUnit_FunControl(),
-            WanVideoUnit_FunReference(),
-            WanVideoUnit_FunCameraControl(),
-            WanVideoUnit_SpeedControl(),
-            WanVideoUnit_VACE(),
-            WanVideoUnit_UnifiedSequenceParallel(),
-            WanVideoUnit_TeaCache(),
-            WanVideoUnit_CfgMerger(),
+            WanVideoUnit_ImageEmbedderVAE(), # 图像→VAE 潜空间的嵌入器。把参考图/起始帧编码成与视频 VAE 兼容的潜向量，保持外观与纹理一致性；是图像条件的“像素域→潜域”入口
+            WanVideoUnit_ImageEmbedderCLIP(), # 图像→CLIP 语义/外观特征的嵌入器。用于身份/风格/构图等高级语义一致性，和 VAE 潜向量是互补的信号源。
+            WanVideoUnit_ImageEmbedderFused(), # 把上面 VAE 潜向量与 CLIP 视觉特征融合成统一的条件表征，供主生成器使用
+            WanVideoUnit_FunControl(), # Wan-Fun Control 条件控制模块。支持 Canny 线稿、深度、OpenPose、MLSD 边框 等多种控制，以及轨迹点等运动约束，用来明确地“驱动”视频中的结构与运动。
+            WanVideoUnit_FunReference(), # Fun 系列里的“参考/角色一致性”支路。用一张或多张参考图注入角色外观/服饰/风格，让生成视频在受 Fun 控制运动的同时保持主体一致
+            WanVideoUnit_FunCameraControl(), # Fun-Camera 镜头控制模块。支持 Pan/Zoom 等镜头运动的显式代码（Camera Control Codes），把预设或轨迹化的镜头运动与内容生成对齐
+            WanVideoUnit_SpeedControl(), # 速度控制器。调节生成的“时间步/运动节奏/帧率相关”参数，让运动更快/更慢，或在不同采样设置下保持期望的动作速度。
+            WanVideoUnit_VACE(), # VACE：Video All-in-one Creation & Editing，R2V（参考→视频）/V2V（视频编辑）/MV2V（遮罩编辑） 等任务统一到一套模型与接口（VCU）里，允许把文本、图片、视频、掩膜等条件自由组合，做“一体化生成+编辑”
+            WanVideoUnit_UnifiedSequenceParallel(), # 统一序列并行（USP）支持。把序列维度（视频的时间长度）切分到多卡并行，以更好地支撑长序列/高分辨率推理与训练
+            WanVideoUnit_TeaCache(), # TeaCache 加速模块。基于“时间步嵌入感知缓存”的训练-免配置（training-free）加速，在不改模型的情况下复用部分时间步的特征，显著缩短推理时间
+            WanVideoUnit_CfgMerger(), #多路条件的 CFG（Classifier-Free Guidance） 合并器。把文本、图像、控制信号等“有条件/无条件”分支按权重在每个采样步做线性组合，统一成给采样器的指导梯度（有些实现还会对不同条件分配独立的 CFG 比例或时间步调度）。
         ]
         self.post_units = [
             WanVideoPostUnit_S2V(),
@@ -81,17 +81,80 @@ class WanVideoPipeline(BasePipeline):
     def training_loss(self, **inputs):
         max_timestep_boundary = int(inputs.get("max_timestep_boundary", 1) * self.scheduler.num_train_timesteps)
         min_timestep_boundary = int(inputs.get("min_timestep_boundary", 0) * self.scheduler.num_train_timesteps)
-        timestep_id = torch.randint(min_timestep_boundary, max_timestep_boundary, (1,))
+        timestep_id = torch.randint(min_timestep_boundary, max_timestep_boundary, (1,)) # 在这个范围内随机选择一个时间步ID
         timestep = self.scheduler.timesteps[timestep_id].to(dtype=self.torch_dtype, device=self.device)
         
-        inputs["latents"] = self.scheduler.add_noise(inputs["input_latents"], inputs["noise"], timestep)
-        training_target = self.scheduler.training_target(inputs["input_latents"], inputs["noise"], timestep)
+        inputs["latents"] = self.scheduler.add_noise(inputs["input_latents"], inputs["noise"], timestep) # 加噪 latent
+        training_target = self.scheduler.training_target(inputs["input_latents"], inputs["noise"], timestep) # target，一般为v_t ：（x_t - x_0) = inputs["noise"] -  inputs["input_latents"]
         
         noise_pred = self.model_fn(**inputs, timestep=timestep)
         
         loss = torch.nn.functional.mse_loss(noise_pred.float(), training_target.float())
         loss = loss * self.scheduler.training_weight(timestep)
         return loss
+    
+    def training_loss_delta(self, inputs_target, inputs_positive, inputs_negative, **models):
+        with torch.no_grad():
+            inputs_target.update(models)
+            inputs_positive.update(models)
+            inputs_negative.update(models)
+            max_timestep_boundary = int(inputs_target.get("max_timestep_boundary", 1) * self.scheduler.num_train_timesteps)
+            min_timestep_boundary = int(inputs_target.get("min_timestep_boundary", 0) * self.scheduler.num_train_timesteps)
+            timestep_id = torch.randint(min_timestep_boundary, max_timestep_boundary, (1,)) # 在这个范围内随机选择一个时间步ID
+            timestep = self.scheduler.timesteps[timestep_id].to(dtype=self.torch_dtype, device=self.device)
+
+            # 1. 生成x_0，即初始的inputs["input_latents"]
+            #print('inputs',inputs)
+            inputs_target["input_latents"] = self.sample(inputs=inputs_target) # [1, 16, 7, 60, 104] = [Bs, C, T, H, W]
+            #print('inputs["input_latents"]',inputs_target["input_latents"].shape) 
+
+            # 2. 计算 加噪的latent x_t
+            x_t = self.scheduler.add_noise(inputs_target["input_latents"], inputs_target["noise"], timestep) 
+            inputs_positive["latents"] = x_t
+            inputs_negative["latents"] = x_t
+            inputs_target["latents"] = x_t
+
+            # 3. 计算正提示词、目标提示词和负提示词的噪声预测 eps_p、eps_t 和 eps_n， 此处对应vt_p, vt_t, vt_n
+            noise_pred_target = self.model_fn(**inputs_target, timestep=timestep)
+            noise_pred_positive = self.model_fn(**inputs_positive, timestep=timestep)
+            noise_pred_negative = self.model_fn(**inputs_negative, timestep=timestep)
+
+            # 4. 计算scale 等参数: scale: [4,1], 并获取vt_target: [scale_batch_size, C, T, H, W]
+            scale = (((torch.rand((self.scale_batch_size, self.batch_size), device=inputs_target["latents"].device) > .5).float() * 2 - 1) if self.randomize_scale_sign else False) * ((self.scale_max - self.scale_min) * torch.rand((self.scale_batch_size, self.batch_size), device=inputs_target["latents"].device) + self.scale_min) # 随意生成等式3 中的lamda值，即对应调制的scale， [4, 1]
+            scale_cpu = scale.cpu()
+            vt_target = noise_pred_target + scale.view(self.scale_batch_size, self.batch_size, 1, 1, 1) * (noise_pred_positive - noise_pred_negative) # 对应等式4 中的第一项，即 监督项
+
+        # 对 embedding 进行scale 调制
+        # context = inputs_target['context']
+
+        # print('self.text_encoder.token_delta_mask',self.text_encoder.token_delta_mask)
+        # print('self.text_encoder.token_delta_mask',self.text_encoder.token_delta_mask.shape)
+
+        # context_
+        assert self.text_encoder.token_delta_mask is not None, "请先调用 WanPrompter 生成 token_delta_mask"
+        context_all = []
+        for i_s in range(self.scale_batch_size):
+            for i_p, emb in enumerate([inputs_target['context']]): #emb:[1,512,4096]
+                context = self.text_encoder.embedding_delta.apply(emb,self.text_encoder.token_delta_mask , scale_cpu[i_s, i_p])
+                context_all.append(context)
+                #print('context',context.shape)
+        #         [delta.apply(emb, get_mask_regex(emb.prompt, batch['pattern_target'][i_p]), scale_cpu[i_s, i_p]) for i_p, emb in enumerate(prompts_embedded['prompt_target']) for i_s in range(scale_batch_size)], #对应等式3的调制
+        context_all = torch.cat(context_all, dim=0)
+        inputs_target['context'] = context_all # [scale_batch_size, 512, 4096]
+
+        #print('scale',scale.shape, vt_target.shape, inputs_target['context'].shape,context_all.shape)
+
+        noise_pred_target_delta = self.model_fn(**inputs_target, timestep=timestep) # [scale_batch_size, C, T, H, W]
+        
+
+        loss = torch.nn.functional.mse_loss(noise_pred_target_delta.float(), vt_target.float().detach())
+        loss = loss * self.scheduler.training_weight(timestep)
+
+        #print('noise_pred_target',noise_pred_target_delta.shape,vt_target.shape) #
+        #print('loss',loss.item())
+
+        return loss
+
 
 
     def enable_vram_management(self, num_persistent_param_in_dit=None, vram_limit=None, vram_buffer=0.5):
@@ -316,7 +379,7 @@ class WanVideoPipeline(BasePipeline):
         torch_dtype: torch.dtype = torch.bfloat16,
         device: Union[str, torch.device] = "cuda",
         model_configs: list[ModelConfig] = [],
-        tokenizer_config: ModelConfig = ModelConfig(model_id="Wan-AI/Wan2.1-T2V-1.3B", origin_file_pattern="google/*"),
+        tokenizer_config: ModelConfig = ModelConfig(model_id="Wan-AI/Wan2.1-T2V-1.3B", origin_file_pattern="/mnt/bn/fufengy-lf/Wan2.2-TI2V-5B/google/*"), # NOTE 
         audio_processor_config: ModelConfig = None,
         redirect_common_files: bool = True,
         use_usp=False,
@@ -342,7 +405,9 @@ class WanVideoPipeline(BasePipeline):
         # Download and load models
         model_manager = ModelManager()
         for model_config in model_configs:
+            print('model_config',model_config)
             model_config.download_if_necessary(use_usp=use_usp)
+            print('model_config11',model_config)
             model_manager.load_model(
                 model_config.path,
                 device=model_config.offload_device or device,
@@ -350,7 +415,9 @@ class WanVideoPipeline(BasePipeline):
             )
         
         # Load models
+        #在下面命令前 pipe.text_encoder 为 None
         pipe.text_encoder = model_manager.fetch_model("wan_video_text_encoder")
+        print('pipe.text_encoder',pipe.text_encoder)
         dit = model_manager.fetch_model("wan_video_dit", index=2)
         if isinstance(dit, list):
             pipe.dit, pipe.dit2 = dit
@@ -446,6 +513,9 @@ class WanVideoPipeline(BasePipeline):
         tea_cache_model_id: Optional[str] = "",
         # progress_bar
         progress_bar_cmd=tqdm,
+        # Optional inference-only hook invoked immediately before every denoising
+        # model call. The hook may update inputs_posi/inputs_nega in place.
+        denoising_step_callback=None,
     ):
         # Scheduler
         self.scheduler.set_timesteps(num_inference_steps, denoising_strength=denoising_strength, shift=sigma_shift)
@@ -482,6 +552,14 @@ class WanVideoPipeline(BasePipeline):
         self.load_models_to_device(self.in_iteration_models)
         models = {name: getattr(self, name) for name in self.in_iteration_models}
         for progress_id, timestep in enumerate(progress_bar_cmd(self.scheduler.timesteps)):
+            if denoising_step_callback is not None:
+                denoising_step_callback(
+                    progress_id,
+                    len(self.scheduler.timesteps),
+                    inputs_shared,
+                    inputs_posi,
+                    inputs_nega,
+                )
             # Switch DiT if necessary
             if timestep.item() < switch_DiT_boundary * self.scheduler.num_train_timesteps and self.dit2 is not None and not models["dit"] is self.dit2:
                 self.load_models_to_device(self.in_iteration_models_2)
@@ -521,6 +599,98 @@ class WanVideoPipeline(BasePipeline):
         self.load_models_to_device([])
 
         return video
+    
+
+    @torch.no_grad()
+    def sample( 
+        self, 
+        inputs: Optional[dict] = None, 
+        denoising_strength: Optional[float] = 1.0, 
+        # Boundary 
+        switch_DiT_boundary: Optional[float] = 0.875, 
+        # Scheduler 
+        num_inference_steps: Optional[int] = 50, 
+        sigma_shift: Optional[float] = 5.0, 
+        # progress_bar 
+        progress_bar_cmd=tqdm, 
+    ):
+        # Scheduler 
+        scheduler_sample = copy.deepcopy(self.scheduler)
+        
+        # Use the copied scheduler
+        scheduler_sample.set_timesteps(num_inference_steps, denoising_strength=denoising_strength, shift=sigma_shift) 
+                
+        # 从inputs中提取inputs_shared, inputs_posi, inputs_nega
+        inputs_nega = inputs.pop("inputs_nega", {})
+        
+        # 将inputs中的内容分为inputs_shared和inputs_posi
+        # 首先创建inputs_shared，包含所有非文本提示相关的键
+        inputs_shared = {}
+        inputs_posi = {}
+        
+        # 根据forward_preprocess的输出结构，inputs包含inputs_shared和inputs_posi的所有内容
+        # 我们需要将它们分开，inputs_nega已经单独提取
+        for key, value in inputs.items():
+            # 简单规则：如果键与文本提示相关，放入inputs_posi，否则放入inputs_shared
+            # 可以根据实际情况调整这个规则
+            if key in ["prompt", "context", "tokenwise_mask"]:
+                inputs_posi[key] = value
+            else:
+                inputs_shared[key] = value
+
+        # Denoise 
+        # self.load_models_to_device(self.in_iteration_models) 
+        # models = {name: getattr(self, name) for name in self.in_iteration_models} 
+        for progress_id, timestep in enumerate(progress_bar_cmd(scheduler_sample.timesteps)): 
+            # Switch DiT if necessary 
+            # if timestep.item() < switch_DiT_boundary * self.scheduler.num_train_timesteps and self.dit2 is not None and not models["dit"] is self.dit2: 
+            #     self.load_models_to_device(self.in_iteration_models_2) 
+            #     models["dit"] = self.dit2 
+            #     models["vace"] = self.vace2 
+                
+            # Timestep 
+            timestep = timestep.unsqueeze(0).to(dtype=self.torch_dtype, device=self.device) 
+            
+            # Inference 
+
+            #noise_pred = self.model_fn(**inputs, timestep=timestep)
+
+            noise_pred_posi = self.model_fn(**inputs_shared, **inputs_posi, timestep=timestep) 
+            cfg_scale = inputs_shared.get("cfg_scale", 1.0)
+            cfg_merge = inputs_shared.get("cfg_merge", False)
+            
+            if cfg_scale != 1.0: 
+                if cfg_merge: 
+                    noise_pred_posi, noise_pred_nega = noise_pred_posi.chunk(2, dim=0) 
+                else: 
+                    #noise_pred_nega = self.model_fn(**models, **inputs_shared, **inputs_nega, timestep=timestep) 
+                    noise_pred_nega = self.model_fn(**inputs_shared, **inputs_nega, timestep=timestep) 
+                noise_pred = noise_pred_nega + cfg_scale * (noise_pred_posi - noise_pred_nega) 
+            else: 
+                noise_pred = noise_pred_posi 
+
+            # Scheduler 
+            inputs_shared["latents"] = scheduler_sample.step(noise_pred, scheduler_sample.timesteps[progress_id], inputs_shared["latents"][0])
+            
+            # 处理first_frame_latents（如果存在）
+            if "first_frame_latents" in inputs_shared: 
+                inputs_shared["latents"][:, :, 0:1] = inputs_shared["first_frame_latents"] 
+        
+        # VACE (TODO: remove it) 
+        if "vace_reference_image" in inputs_shared and inputs_shared["vace_reference_image"] is not None: 
+            vace_reference_image = inputs_shared["vace_reference_image"]
+            f = len(vace_reference_image) if isinstance(vace_reference_image, list) else 1 
+            inputs_shared["latents"] = inputs_shared["latents"][:, :, f:] 
+        
+        # post-denoising, pre-decoding processing logic 
+        for unit in self.post_units: 
+            inputs_shared, inputs_posi, inputs_nega = self.unit_runner(unit, self, inputs_shared, inputs_posi, inputs_nega) 
+        
+        # 返回生成的latents（x_0）而不是解码后的视频 
+        x_0 = inputs_shared["latents"] 
+        self.load_models_to_device([]) 
+
+        return x_0
 
 
 
@@ -590,6 +760,7 @@ class WanVideoUnit_PromptEmbedder(PipelineUnit):
     def process(self, pipe: WanVideoPipeline, prompt, positive) -> dict:
         pipe.load_models_to_device(self.onload_model_names)
         prompt_emb = pipe.prompter.encode_prompt(prompt, positive=positive, device=pipe.device)
+        #print('prompt------',prompt, type(prompt_emb))
         return {"context": prompt_emb}
 
 
@@ -1037,7 +1208,7 @@ class TeaCache:
         
         self.coefficients_dict = {
             "Wan2.1-T2V-1.3B": [-5.21862437e+04, 9.23041404e+03, -5.28275948e+02, 1.36987616e+01, -4.99875664e-02],
-            "Wan2.1-T2V-14B": [-3.03318725e+05, 4.90537029e+04, -2.65530556e+03, 5.87365115e+01, -3.15583525e-01],
+            "Wan2.2-TI2V-5B": [-3.03318725e+05, 4.90537029e+04, -2.65530556e+03, 5.87365115e+01, -3.15583525e-01],
             "Wan2.1-I2V-14B-480P": [2.57151496e+05, -3.54229917e+04,  1.40286849e+03, -1.35890334e+01, 1.32517977e-01],
             "Wan2.1-I2V-14B-720P": [ 8.10705460e+03,  2.13393892e+03, -3.72934672e+02,  1.66203073e+01, -4.17769401e-02],
         }
@@ -1130,7 +1301,7 @@ class TemporalTiler_BCTHW:
         return value
 
 
-
+# 核心代码模块：视频生成的前向传播过程
 def model_fn_wan_video(
     dit: WanModel,
     motion_controller: WanMotionControllerModel = None,
@@ -1159,7 +1330,9 @@ def model_fn_wan_video(
     fuse_vae_embedding_in_latents: bool = False,
     **kwargs,
 ):
-    if sliding_window_size is not None and sliding_window_stride is not None:
+    
+    # 滑动窗口处理长视频
+    if sliding_window_size is not None and sliding_window_stride is not None: # False
         model_kwargs = dict(
             dit=dit,
             motion_controller=motion_controller,
@@ -1183,9 +1356,9 @@ def model_fn_wan_video(
             model_kwargs=model_kwargs,
             tensor_names=["latents", "y"],
             batch_size=2 if cfg_merge else 1
-        )
+        ) # 使用TemporalTiler_BCTHW进行分块处理
     # wan2.2 s2v
-    if audio_embeds is not None:
+    if audio_embeds is not None: #speech to video # False
         return model_fn_wans2v(
             dit=dit,
             latents=latents,
@@ -1200,71 +1373,77 @@ def model_fn_wan_video(
             use_unified_sequence_parallel=use_unified_sequence_parallel,
         )
 
-    if use_unified_sequence_parallel:
+    if use_unified_sequence_parallel: # 统一序列并行处理 # False
         import torch.distributed as dist
         from xfuser.core.distributed import (get_sequence_parallel_rank,
                                             get_sequence_parallel_world_size,
                                             get_sp_group)
 
     # Timestep
-    if dit.seperated_timestep and fuse_vae_embedding_in_latents:
+    # latents: [1,c,t,h,w]
+    if dit.seperated_timestep and fuse_vae_embedding_in_latents: # 分离时间步且融合VAE嵌入, True
         timestep = torch.concat([
             torch.zeros((1, latents.shape[3] * latents.shape[4] // 4), dtype=latents.dtype, device=latents.device),
             torch.ones((latents.shape[2] - 1, latents.shape[3] * latents.shape[4] // 4), dtype=latents.dtype, device=latents.device) * timestep
-        ]).flatten()
-        t = dit.time_embedding(sinusoidal_embedding_1d(dit.freq_dim, timestep).unsqueeze(0))
-        if use_unified_sequence_parallel and dist.is_initialized() and dist.get_world_size() > 1:
+        ]).flatten() #timestep:[D_t = t*h*w/4]; 第一部分为全零张量，[1, w×h÷4]，对应视频序列的第一帧，第二部分为[timestep]的张量，对应其余帧
+        t = dit.time_embedding(sinusoidal_embedding_1d(dit.freq_dim, timestep).unsqueeze(0)) #[1, D_t, dim] 使用 sinusoidal_embedding_1d() 生成时间步的正弦位置编码， time_embedding() 方法将位置编码转换为高维嵌入向量
+        if use_unified_sequence_parallel and dist.is_initialized() and dist.get_world_size() > 1: # 检查是否启用了统一序列并行 且分布式训练已初始化，并且进程数量大于1, False
             t_chunks = torch.chunk(t, get_sequence_parallel_world_size(), dim=1)
-            t_chunks = [torch.nn.functional.pad(chunk, (0, 0, 0, t_chunks[0].shape[1]-chunk.shape[1]), value=0) for chunk in t_chunks]
+            t_chunks = [torch.nn.functional.pad(chunk, (0, 0, 0, t_chunks[0].shape[1]-chunk.shape[1]), value=0) for chunk in t_chunks] # 对每个分块进行填充，确保所有分块具有相同的形状
             t = t_chunks[get_sequence_parallel_rank()]
-        t_mod = dit.time_projection(t).unflatten(2, (6, dit.dim))
+        t_mod = dit.time_projection(t).unflatten(2, (6, dit.dim)) #[1, D_t, 6, dim], time_projection() 方法将嵌入投影到目标维度
     else:
         t = dit.time_embedding(sinusoidal_embedding_1d(dit.freq_dim, timestep))
         t_mod = dit.time_projection(t).unflatten(1, (6, dit.dim))
     
     # Motion Controller
-    if motion_bucket_id is not None and motion_controller is not None:
+    # 在 t_mod 上 添加 运动控制
+    if motion_bucket_id is not None and motion_controller is not None:  #False
         t_mod = t_mod + motion_controller(motion_bucket_id).unflatten(1, (6, dit.dim))
-    context = dit.text_embedding(context)
+    #print('text pro---------')
+    context = dit.text_embedding(context) # 文本嵌入处理：[1, 512, 4096] ->[1, 512, 3072]
+    #print('text pro+++++++++++')
 
     x = latents
-    # Merged cfg
+    # Merged cfg: 当前无cfg
     if x.shape[0] != context.shape[0]:
         x = torch.concat([x] * context.shape[0], dim=0)
     if timestep.shape[0] != context.shape[0]:
         timestep = torch.concat([timestep] * context.shape[0], dim=0)
 
     # Image Embedding
-    if y is not None and dit.require_vae_embedding:
+    if y is not None and dit.require_vae_embedding: # 如果提供了VAE嵌入(y)且模型需要VAE嵌入, False
         x = torch.cat([x, y], dim=1)
-    if clip_feature is not None and dit.require_clip_embedding:
+    if clip_feature is not None and dit.require_clip_embedding: #如果提供了CLIP特征(clip_feature)且模型需要CLIP嵌入, False
         clip_embdding = dit.img_emb(clip_feature)
-        context = torch.cat([clip_embdding, context], dim=1)
+        context = torch.cat([clip_embdding, context], dim=1) 
 
-    # Add camera control
-    x, (f, h, w) = dit.patchify(x, control_camera_latents_input)
+    #   进行patchify，h w 进一步下采样2倍 + Add camera control
+    # x: [1, c, t, h, w] -> [1, D_t = t * h//2 * w//2, dim = 3072 = c * 64]
+    x, (f, h, w) = dit.patchify(x, control_camera_latents_input) # control_camera_latents_input 通常是相机控制的条件向量/特征图，用于把“相机信息”（如视角/姿态/内参/变焦/相机运动轨迹等）注入到生成模型里
     
     # Reference image
-    if reference_latents is not None:
+    if reference_latents is not None: # 如果提供了参考图像潜在表示, False
         if len(reference_latents.shape) == 5:
             reference_latents = reference_latents[:, :, 0]
         reference_latents = dit.ref_conv(reference_latents).flatten(2).transpose(1, 2)
         x = torch.concat([reference_latents, x], dim=1)
         f += 1
     
+    # 生成3D位置编码
     freqs = torch.cat([
         dit.freqs[0][:f].view(f, 1, 1, -1).expand(f, h, w, -1),
         dit.freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
         dit.freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
+    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device) #[D_t, 1, 64]
     
     # TeaCache
-    if tea_cache is not None:
+    if tea_cache is not None: # 时间特征缓存(TeaCache)检查 # False
         tea_cache_update = tea_cache.check(dit, x, t_mod)
     else:
         tea_cache_update = False
         
-    if vace_context is not None:
+    if vace_context is not None: # 如果提供了VACE上下文(vace_context)， 调用VACE模型生成提示特征(vace_hints) # False
         vace_hints = vace(
             x, vace_context, context, t_mod, freqs,
             use_gradient_checkpointing=use_gradient_checkpointing,
@@ -1272,13 +1451,13 @@ def model_fn_wan_video(
         )
     
     # blocks
-    if use_unified_sequence_parallel:
+    if use_unified_sequence_parallel: # 实现模型的序列并行处理，主要用于处理长视频序列。
         if dist.is_initialized() and dist.get_world_size() > 1:
             chunks = torch.chunk(x, get_sequence_parallel_world_size(), dim=1)
             pad_shape = chunks[0].shape[1] - chunks[-1].shape[1]
             chunks = [torch.nn.functional.pad(chunk, (0, 0, 0, chunks[0].shape[1]-chunk.shape[1]), value=0) for chunk in chunks]
             x = chunks[get_sequence_parallel_rank()]
-    if tea_cache_update:
+    if tea_cache_update: # 是否使用 TeaCache 优化 , TeaCache通过缓存和重用中间计算结果来加速推理过程。
         x = tea_cache.update(x)
     else:
         def create_custom_forward(module):
@@ -1287,22 +1466,23 @@ def model_fn_wan_video(
             return custom_forward
         
         for block_id, block in enumerate(dit.blocks):
-            if use_gradient_checkpointing_offload:
-                with torch.autograd.graph.save_on_cpu():
+            #启用梯度检查点并将激活值卸载到CPU，最大程度节省GPU内存
+            if use_gradient_checkpointing_offload: # False
+                with torch.autograd.graph.save_on_cpu(): 
                     x = torch.utils.checkpoint.checkpoint(
                         create_custom_forward(block),
                         x, context, t_mod, freqs,
                         use_reentrant=False,
                     )
-            elif use_gradient_checkpointing:
+            elif use_gradient_checkpointing: # True
                 x = torch.utils.checkpoint.checkpoint(
                     create_custom_forward(block),
                     x, context, t_mod, freqs,
                     use_reentrant=False,
-                )
+                ) # 执行vit 中的block 处理
             else:
                 x = block(x, context, t_mod, freqs)
-            if vace_context is not None and block_id in vace.vace_layers_mapping:
+            if vace_context is not None and block_id in vace.vace_layers_mapping: # 将VACE（Visual-Audio-Conditioned Enhancement）提示信息融合到模型特征中。False
                 current_vace_hint = vace_hints[vace.vace_layers_mapping[block_id]]
                 if use_unified_sequence_parallel and dist.is_initialized() and dist.get_world_size() > 1:
                     current_vace_hint = torch.chunk(current_vace_hint, get_sequence_parallel_world_size(), dim=1)[get_sequence_parallel_rank()]
@@ -1311,14 +1491,14 @@ def model_fn_wan_video(
         if tea_cache is not None:
             tea_cache.store(x)
             
-    x = dit.head(x, t)
-    if use_unified_sequence_parallel:
+    x = dit.head(x, t) # 模型的head层处理特征。 x:[1, D_t, 192] -> [1, D_t, 192]
+    if use_unified_sequence_parallel: #false
         if dist.is_initialized() and dist.get_world_size() > 1:
             x = get_sp_group().all_gather(x, dim=1)
-            x = x[:, :-pad_shape] if pad_shape > 0 else x
+            x = x[:, :-pad_shape] if pad_shape > 0 else x # 在序列并行模式下，将各进程的计算结果聚合回完整的序列。
     # Remove reference latents
-    if reference_latents is not None:
-        x = x[:, reference_latents.shape[1]:]
+    if reference_latents is not None: #False
+        x = x[:, reference_latents.shape[1]:] # 如果输入中包含参考潜在表示（reference_latents），则在输出中移除这部分内容。
         f -= 1
     x = dit.unpatchify(x, (f, h, w))
     return x

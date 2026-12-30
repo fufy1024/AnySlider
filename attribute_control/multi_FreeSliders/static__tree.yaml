@@ -1,0 +1,16 @@
+# Generated from FreeSliders benchmark prompts.
+# @package _global_
+
+tag: freesliders/static/tree
+attributes:
+- green leafy
+prompts:
+- prompt_target: A tall tree in a windy park.
+  prompt_positive: A tall green leafy tree in a windy park, very green and with lots of leaves.
+  prompt_negative: A tall dry brown bare tree with in a windy park, no leaves on branches.
+  pattern_target: tree
+  edit_attribite: green leafy
+  edit_attribute: green leafy
+  edit_attribute_negative: dry brown bare
+prefixes:
+- ''

@@ -1,0 +1,16 @@
+# Generated from FreeSliders benchmark prompts.
+# @package _global_
+
+tag: freesliders/dynamic/train
+attributes:
+- high-speed
+prompts:
+- prompt_target: A train moving along the tracks.
+  prompt_positive: A high-speed train racing along the tracks, smoke coming out the chimney.
+  prompt_negative: A slow train moving steadily along the tracks, barely any movement.
+  pattern_target: train
+  edit_attribite: high-speed
+  edit_attribute: high-speed
+  edit_attribute_negative: slow
+prefixes:
+- ''

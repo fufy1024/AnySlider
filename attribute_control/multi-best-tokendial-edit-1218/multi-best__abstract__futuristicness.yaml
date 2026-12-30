@@ -1,0 +1,19 @@
+# Extracted from attribute_control/multi-attribute-codex-1023/abstract__futuristicness.yaml
+tag: codex-1023/abstract/futuristicness
+source: Free_Sliders/configs/showcase_attributes/abstract__futuristicness.yaml
+category: abstract
+attributes:
+- highly futuristic and science-fictional
+prompts:
+- prompt_target: A research aircraft inside a vast hangar is designed to look contemporary and modern, with layered gantries,
+    controlled work lights, and crisp cinematic perspective.
+  prompt_positive: A research aircraft inside a vast hangar is designed to look highly futuristic and science-fictional, with
+    layered gantries, controlled work lights, and crisp cinematic perspective.
+  prompt_negative: A research aircraft inside a vast hangar is designed to look historical and old-fashioned, with layered
+    gantries, controlled work lights, and crisp cinematic perspective.
+  pattern_target: research aircraft
+  edit_attribite: highly futuristic and science-fictional
+  edit_attribute: highly futuristic and science-fictional
+  edit_attribute_negative: historical and old-fashioned
+prefixes:
+- ''

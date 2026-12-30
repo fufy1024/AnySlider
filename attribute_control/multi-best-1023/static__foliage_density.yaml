@@ -1,0 +1,37 @@
+# Extracted from attribute_control/multi-attribute-codex-1023/static__foliage_density.yaml
+tag: codex-1023/static/foliage_density
+source: Free_Sliders/configs/showcase_attributes/static__foliage_density.yaml
+category: static
+attributes:
+- dense lush green foliage
+prompts:
+- prompt_target: A small maple tree with moderate green foliage grows beside a white wall, soft daylight and uncluttered frame.
+  prompt_positive: A small maple tree with dense lush green foliage grows beside a white wall, soft daylight and uncluttered
+    frame.
+  prompt_negative: A small maple tree with nearly bare branches grows beside a white wall, soft daylight and uncluttered frame.
+  pattern_target: small maple tree
+  edit_attribite: dense lush green foliage
+  edit_attribute: dense lush green foliage
+  edit_attribute_negative: nearly bare branches
+- prompt_target: A willow tree with moderate green foliage stands beside a still pond, with pale reeds and gentle morning
+    mist, balanced natural composition.
+  prompt_positive: A willow tree with dense lush green foliage stands beside a still pond, with pale reeds and gentle morning
+    mist, balanced natural composition.
+  prompt_negative: A willow tree with nearly bare branches stands beside a still pond, with pale reeds and gentle morning
+    mist, balanced natural composition.
+  pattern_target: willow tree
+  edit_attribite: dense lush green foliage
+  edit_attribute: dense lush green foliage
+  edit_attribute_negative: nearly bare branches
+- prompt_target: A towering cedar tree with moderate green foliage rises above a misty mountain trail, with layered cliffs,
+    cool dawn light, and restrained hikers in the distance, cinematic vertical frame.
+  prompt_positive: A towering cedar tree with dense lush green foliage rises above a misty mountain trail, with layered cliffs,
+    cool dawn light, and restrained hikers in the distance, cinematic vertical frame.
+  prompt_negative: A towering cedar tree with nearly bare branches rises above a misty mountain trail, with layered cliffs,
+    cool dawn light, and restrained hikers in the distance, cinematic vertical frame.
+  pattern_target: towering cedar tree
+  edit_attribite: dense lush green foliage
+  edit_attribute: dense lush green foliage
+  edit_attribute_negative: nearly bare branches
+prefixes:
+- ''

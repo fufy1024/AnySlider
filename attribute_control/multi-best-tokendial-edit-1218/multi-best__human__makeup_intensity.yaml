@@ -1,0 +1,16 @@
+# Extracted from attribute_control/multi-attribute-codex-1023/human__makeup_intensity.yaml
+tag: codex-1023/human/makeup_intensity
+source: Free_Sliders/configs/showcase_attributes/human__makeup_intensity.yaml
+category: human
+attributes:
+- bold dramatic makeup
+prompts:
+- prompt_target: An adult woman wears soft natural makeup against a clean gray studio background, centered beauty portrait.
+  prompt_positive: An adult woman wears bold dramatic makeup against a clean gray studio background, centered beauty portrait.
+  prompt_negative: An adult woman wears no visible makeup against a clean gray studio background, centered beauty portrait.
+  pattern_target: adult woman
+  edit_attribite: bold dramatic makeup
+  edit_attribute: bold dramatic makeup
+  edit_attribute_negative: no visible makeup
+prefixes:
+- ''

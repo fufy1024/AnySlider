@@ -4,6 +4,10 @@ from PIL import Image
 from einops import repeat, reduce
 from typing import Optional, Union
 from dataclasses import dataclass
+# import subprocess
+# import sys
+# subprocess.check_call([sys.executable, '-m', 'pip', 'install', 'modelscope==1.32.0'])
+
 from modelscope import snapshot_download
 import numpy as np
 from PIL import Image

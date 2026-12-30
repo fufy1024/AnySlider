@@ -1,0 +1,117 @@
+# Generated from TokenDial public evaluation prompts and guidance.
+# Every prompt triple preserves the full scene context and changes only the guidance phrase.
+tag: tokendial-1201/explosion/smoky
+source: evaluation/guidance/explosion/smoky.json
+source_prompt_file: evaluation/prompts/fire_explosion.txt
+category: explosion
+attribute_name: smoky
+attributes:
+- fire explosion with more smoke
+- fire explosion with a lot of smoke
+- fire explosion with very heavy smoke
+- fire explosion with very thick smoke
+negative_attributes:
+- fire explosion with no smoke
+- fire explosion with little smoke
+- fire explosion with light smoke
+- fire explosion with thin smoke
+construction: eight_public_scenes_with_verbatim_guidance_attributes
+prompts:
+- prompt_target: Fire explosion erupting in open space, bright blast and expanding flames, 4K
+  prompt_positive: 'Fire explosion erupting in open space, bright blast and expanding flames, 4K. The scene clearly exhibits the attribute: fire
+    explosion with more smoke.'
+  prompt_negative: 'Fire explosion erupting in open space, bright blast and expanding flames, 4K. The scene clearly exhibits the attribute: fire
+    explosion with no smoke.'
+  pattern_target: explosion
+  edit_attribite: fire explosion with more smoke
+  edit_attribute: fire explosion with more smoke
+  edit_attribute_negative: fire explosion with no smoke
+  source_prompt_index: 0
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Fire explosion burst against a dark background, expanding fireball and fading glow, HD
+  prompt_positive: 'Fire explosion burst against a dark background, expanding fireball and fading glow, HD. The scene clearly exhibits the attribute:
+    fire explosion with a lot of smoke.'
+  prompt_negative: 'Fire explosion burst against a dark background, expanding fireball and fading glow, HD. The scene clearly exhibits the attribute:
+    fire explosion with little smoke.'
+  pattern_target: explosion
+  edit_attribite: fire explosion with a lot of smoke
+  edit_attribute: fire explosion with a lot of smoke
+  edit_attribute_negative: fire explosion with little smoke
+  source_prompt_index: 1
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Slow-motion fire explosion bloom, expanding flame front and heat haze, cinematic 4K
+  prompt_positive: 'Slow-motion fire explosion bloom, expanding flame front and heat haze, cinematic 4K. The scene clearly exhibits the attribute:
+    fire explosion with very heavy smoke.'
+  prompt_negative: 'Slow-motion fire explosion bloom, expanding flame front and heat haze, cinematic 4K. The scene clearly exhibits the attribute:
+    fire explosion with light smoke.'
+  pattern_target: explosion
+  edit_attribite: fire explosion with very heavy smoke
+  edit_attribute: fire explosion with very heavy smoke
+  edit_attribute_negative: fire explosion with light smoke
+  source_prompt_index: 2
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Fire explosion ignition and expansion, bright core and outward flames, seamless HD loop
+  prompt_positive: 'Fire explosion ignition and expansion, bright core and outward flames, seamless HD loop. The scene clearly exhibits the attribute:
+    fire explosion with very thick smoke.'
+  prompt_negative: 'Fire explosion ignition and expansion, bright core and outward flames, seamless HD loop. The scene clearly exhibits the attribute:
+    fire explosion with thin smoke.'
+  pattern_target: explosion
+  edit_attribite: fire explosion with very thick smoke
+  edit_attribute: fire explosion with very thick smoke
+  edit_attribute_negative: fire explosion with thin smoke
+  source_prompt_index: 3
+  source_positive_index: 3
+  source_negative_index: 3
+- prompt_target: Fire explosion in a controlled setting, flame ball forming then dissipating, 4K capture
+  prompt_positive: 'Fire explosion in a controlled setting, flame ball forming then dissipating, 4K capture. The scene clearly exhibits the attribute:
+    fire explosion with more smoke.'
+  prompt_negative: 'Fire explosion in a controlled setting, flame ball forming then dissipating, 4K capture. The scene clearly exhibits the attribute:
+    fire explosion with no smoke.'
+  pattern_target: explosion
+  edit_attribite: fire explosion with more smoke
+  edit_attribute: fire explosion with more smoke
+  edit_attribute_negative: fire explosion with no smoke
+  source_prompt_index: 4
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Close-up fire explosion fireball, detailed flame textures and glowing edges, HD
+  prompt_positive: 'Close-up fire explosion fireball, detailed flame textures and glowing edges, HD. The scene clearly exhibits the attribute:
+    fire explosion with a lot of smoke.'
+  prompt_negative: 'Close-up fire explosion fireball, detailed flame textures and glowing edges, HD. The scene clearly exhibits the attribute:
+    fire explosion with little smoke.'
+  pattern_target: explosion
+  edit_attribite: fire explosion with a lot of smoke
+  edit_attribute: fire explosion with a lot of smoke
+  edit_attribute_negative: fire explosion with little smoke
+  source_prompt_index: 5
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Fire explosion blast with rising flames and drifting smoke, dark backdrop, cinematic 4K
+  prompt_positive: 'Fire explosion blast with rising flames and drifting smoke, dark backdrop, cinematic 4K. The scene clearly exhibits the attribute:
+    fire explosion with very heavy smoke.'
+  prompt_negative: 'Fire explosion blast with rising flames and drifting smoke, dark backdrop, cinematic 4K. The scene clearly exhibits the attribute:
+    fire explosion with light smoke.'
+  pattern_target: explosion
+  edit_attribite: fire explosion with very heavy smoke
+  edit_attribute: fire explosion with very heavy smoke
+  edit_attribute_negative: fire explosion with light smoke
+  source_prompt_index: 6
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Fire explosion expanding outward and fading, isolated on black background, HD
+  prompt_positive: 'Fire explosion expanding outward and fading, isolated on black background, HD. The scene clearly exhibits the attribute: fire
+    explosion with very thick smoke.'
+  prompt_negative: 'Fire explosion expanding outward and fading, isolated on black background, HD. The scene clearly exhibits the attribute: fire
+    explosion with thin smoke.'
+  pattern_target: explosion
+  edit_attribite: fire explosion with very thick smoke
+  edit_attribute: fire explosion with very thick smoke
+  edit_attribute_negative: fire explosion with thin smoke
+  source_prompt_index: 7
+  source_positive_index: 3
+  source_negative_index: 3
+prefixes:
+- ''

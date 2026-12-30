@@ -1,0 +1,31 @@
+# @package _global_
+
+tag: 'people/emotion'
+
+prompts:
+- prompt_target: 'man'
+  prompt_positive: 'smiling man'
+  prompt_negative: 'crying man'
+  pattern_target: 'man'
+- prompt_target: 'woman'
+  prompt_positive: 'smiling woman'
+  prompt_negative: 'crying woman'
+  pattern_target: 'woman'
+- prompt_target: 'person'
+  prompt_positive: 'smiling person'
+  prompt_negative: 'crying person'
+  pattern_target: 'person'
+- prompt_target: 'man'
+  prompt_positive: 'very smiling man'
+  prompt_negative: 'very crying man'
+  pattern_target: 'man'
+- prompt_target: 'woman'
+  prompt_positive: 'very smiling woman'
+  prompt_negative: 'very crying woman'
+  pattern_target: 'woman'
+- prompt_target: 'person'
+  prompt_positive: 'very smiling person'
+  prompt_negative: 'very crying person'
+  pattern_target: 'person'
+
+prefixes: ${combinations:'{,a photo of,a portrait of,a painting of} a {,beautiful} {,asian,african-american,caucasian,white,arab,black,african,american,south-american,indian}'}

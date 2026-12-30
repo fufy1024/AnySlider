@@ -1,0 +1,16 @@
+# Generated from FreeSliders benchmark prompts.
+# @package _global_
+
+tag: freesliders/static/car_color
+attributes:
+- white
+prompts:
+- prompt_target: A car cruising down the street.
+  prompt_positive: A white car cruising down the street.
+  prompt_negative: A black car cruising down the street.
+  pattern_target: car
+  edit_attribite: white
+  edit_attribute: white
+  edit_attribute_negative: black
+prefixes:
+- ''

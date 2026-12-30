@@ -1,0 +1,16 @@
+# Generated from FreeSliders benchmark prompts.
+# @package _global_
+
+tag: freesliders/dynamic/golden_retriever
+attributes:
+- jumping and wagging its tail
+prompts:
+- prompt_target: A golden retriever.
+  prompt_positive: A golden retriever jumping and wagging its tail.
+  prompt_negative: A golden retriever laying down tired.
+  pattern_target: golden retriever
+  edit_attribite: jumping and wagging its tail
+  edit_attribute: jumping and wagging its tail
+  edit_attribute_negative: laying down tired
+prefixes:
+- ''

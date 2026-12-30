@@ -1,0 +1,122 @@
+# Generated from TV2V-benchmark source videos and five-level instructions.
+# Every case binds one real source video to five context-aligned descriptive prompts.
+tag: edit-benchmark-1208/flower/more_open
+source: AnySlider-Bench/instructions.md
+category: flower
+category_zh: 花朵
+attribute_name: more_open
+attribute_label: More open
+attribute_label_zh: 花朵更盛开
+attributes:
+- the blossoms appear much more open
+mild_positive_attributes:
+- the blossoms appear slightly more open
+mild_negative_attributes:
+- the blossoms appear slightly more closed
+negative_attributes:
+- the blossoms appear much more tightly closed
+intensities:
+- -4
+- -2
+- 0
+- 2
+- 4
+construction: real_video_cross_product_with_five_level_descriptive_prompts
+prompts:
+- source_video_id: L0004_long_0004
+  source_video: AnySlider-Bench/tv2v-priority-originals/flowers_priority/L0004_long_0004.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/flowers_priority/L0004_long_0004.mp4
+  source_video_sha256: 2bb53b2b5c60df3ec8cd55a42afd9b53cdb365fa5f43d2af3b08e3afb7e3267e
+  source_video_frames: 252
+  caption_source: representative_frame_at_0.5s
+  prompt_context: An orchid on a curving green stem is isolated against a dark background.
+  prompt_negative: An orchid on a curving green stem is isolated against a dark background, while the blossoms appear much more tightly closed.
+  prompt_negative_mild: An orchid on a curving green stem is isolated against a dark background, while the blossoms appear slightly more closed.
+  prompt_target: An orchid on a curving green stem is isolated against a dark background.
+  prompt_positive_mild: An orchid on a curving green stem is isolated against a dark background, while the blossoms appear slightly more open.
+  prompt_positive: An orchid on a curving green stem is isolated against a dark background, while the blossoms appear much more open.
+  pattern_target: flower
+  edit_attribite: the blossoms appear much more open
+  edit_attribute: the blossoms appear much more open
+  edit_attribute_positive_mild: the blossoms appear slightly more open
+  edit_attribute_negative_mild: the blossoms appear slightly more closed
+  edit_attribute_negative: the blossoms appear much more tightly closed
+  source_prompt_index: 0
+- source_video_id: V0108_0108
+  source_video: AnySlider-Bench/tv2v-priority-originals/flowers_priority/V0108_0108.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/flowers_priority/V0108_0108.mp4
+  source_video_sha256: a3a83e2c99dfaf73519ce6385ed68a3c2e37f45a8c72d721bc51028950f6caf0
+  source_video_frames: 117
+  caption_source: representative_frame_at_0.5s
+  prompt_context: A hand holds a daisy-like flower above a sunlit lawn.
+  prompt_negative: A hand holds a daisy-like flower above a sunlit lawn, while the blossoms appear much more tightly closed.
+  prompt_negative_mild: A hand holds a daisy-like flower above a sunlit lawn, while the blossoms appear slightly more closed.
+  prompt_target: A hand holds a daisy-like flower above a sunlit lawn.
+  prompt_positive_mild: A hand holds a daisy-like flower above a sunlit lawn, while the blossoms appear slightly more open.
+  prompt_positive: A hand holds a daisy-like flower above a sunlit lawn, while the blossoms appear much more open.
+  pattern_target: flower
+  edit_attribite: the blossoms appear much more open
+  edit_attribute: the blossoms appear much more open
+  edit_attribute_positive_mild: the blossoms appear slightly more open
+  edit_attribute_negative_mild: the blossoms appear slightly more closed
+  edit_attribute_negative: the blossoms appear much more tightly closed
+  source_prompt_index: 1
+- source_video_id: V0123_0123
+  source_video: AnySlider-Bench/tv2v-priority-originals/flowers_priority/V0123_0123.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/flowers_priority/V0123_0123.mp4
+  source_video_sha256: 5ea1cf5c175b6c86655aec2478f27dfd733a048d4d3f57a3a16da2f0f384636c
+  source_video_frames: 152
+  caption_source: representative_frame_at_0.5s
+  prompt_context: A single flower rises on a slender stem against softly blurred greenery.
+  prompt_negative: A single flower rises on a slender stem against softly blurred greenery, while the blossoms appear much more tightly closed.
+  prompt_negative_mild: A single flower rises on a slender stem against softly blurred greenery, while the blossoms appear slightly more closed.
+  prompt_target: A single flower rises on a slender stem against softly blurred greenery.
+  prompt_positive_mild: A single flower rises on a slender stem against softly blurred greenery, while the blossoms appear slightly more open.
+  prompt_positive: A single flower rises on a slender stem against softly blurred greenery, while the blossoms appear much more open.
+  pattern_target: flower
+  edit_attribite: the blossoms appear much more open
+  edit_attribute: the blossoms appear much more open
+  edit_attribute_positive_mild: the blossoms appear slightly more open
+  edit_attribute_negative_mild: the blossoms appear slightly more closed
+  edit_attribute_negative: the blossoms appear much more tightly closed
+  source_prompt_index: 2
+- source_video_id: V0251_0251
+  source_video: AnySlider-Bench/tv2v-priority-originals/flowers_priority/V0251_0251.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/flowers_priority/V0251_0251.mp4
+  source_video_sha256: 3051389a4c3b599196e4e456907f9aa874bcf226a3257bc272daeea0c71ceb4f
+  source_video_frames: 152
+  caption_source: representative_frame_at_0.5s
+  prompt_context: Several blossoms fill a softly focused close-up with a bright natural background.
+  prompt_negative: Several blossoms fill a softly focused close-up with a bright natural background, while the blossoms appear much more tightly closed.
+  prompt_negative_mild: Several blossoms fill a softly focused close-up with a bright natural background, while the blossoms appear slightly more closed.
+  prompt_target: Several blossoms fill a softly focused close-up with a bright natural background.
+  prompt_positive_mild: Several blossoms fill a softly focused close-up with a bright natural background, while the blossoms appear slightly more open.
+  prompt_positive: Several blossoms fill a softly focused close-up with a bright natural background, while the blossoms appear much more open.
+  pattern_target: flower
+  edit_attribite: the blossoms appear much more open
+  edit_attribute: the blossoms appear much more open
+  edit_attribute_positive_mild: the blossoms appear slightly more open
+  edit_attribute_negative_mild: the blossoms appear slightly more closed
+  edit_attribute_negative: the blossoms appear much more tightly closed
+  source_prompt_index: 3
+- source_video_id: V0253_0253
+  source_video: AnySlider-Bench/tv2v-priority-originals/flowers_priority/V0253_0253.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/flowers_priority/V0253_0253.mp4
+  source_video_sha256: 111b32798ac07a9028afa70cdc590bccff66bdfd34883b345882f536a3fe249d
+  source_video_frames: 152
+  caption_source: representative_frame_at_0.5s
+  prompt_context: A flowering stalk grows among broad green leaves in a garden.
+  prompt_negative: A flowering stalk grows among broad green leaves in a garden, while the blossoms appear much more tightly closed.
+  prompt_negative_mild: A flowering stalk grows among broad green leaves in a garden, while the blossoms appear slightly more closed.
+  prompt_target: A flowering stalk grows among broad green leaves in a garden.
+  prompt_positive_mild: A flowering stalk grows among broad green leaves in a garden, while the blossoms appear slightly more open.
+  prompt_positive: A flowering stalk grows among broad green leaves in a garden, while the blossoms appear much more open.
+  pattern_target: flower
+  edit_attribite: the blossoms appear much more open
+  edit_attribute: the blossoms appear much more open
+  edit_attribute_positive_mild: the blossoms appear slightly more open
+  edit_attribute_negative_mild: the blossoms appear slightly more closed
+  edit_attribute_negative: the blossoms appear much more tightly closed
+  source_prompt_index: 4
+prefixes:
+- ''

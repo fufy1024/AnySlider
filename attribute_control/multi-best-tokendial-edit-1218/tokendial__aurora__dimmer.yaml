@@ -1,0 +1,114 @@
+# Generated from TokenDial public evaluation prompts and guidance.
+# Every prompt triple preserves the full scene context and changes only the guidance phrase.
+tag: tokendial-1201/aurora/dimmer
+source: evaluation/guidance/aurora/dimmer.json
+source_prompt_file: evaluation/prompts/aurora.txt
+category: aurora
+attribute_name: dimmer
+attributes:
+- very dim aurora
+- extremely dim aurora
+- very dark aurora
+- extremely dark aurora
+negative_attributes:
+- very bright aurora
+- extremely bright aurora
+- very luminous aurora
+- extremely luminous aurora
+construction: eight_public_scenes_with_verbatim_guidance_attributes
+prompts:
+- prompt_target: Aurora glowing across a night sky, soft bands of light over dark horizon, 4K
+  prompt_positive: 'Aurora glowing across a night sky, soft bands of light over dark horizon, 4K. The scene clearly exhibits the attribute: very
+    dim aurora.'
+  prompt_negative: 'Aurora glowing across a night sky, soft bands of light over dark horizon, 4K. The scene clearly exhibits the attribute: very
+    bright aurora.'
+  pattern_target: aurora
+  edit_attribite: very dim aurora
+  edit_attribute: very dim aurora
+  edit_attribute_negative: very bright aurora
+  source_prompt_index: 0
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Aurora lights moving gently above snowy landscape, night sky scene, cinematic 4K
+  prompt_positive: 'Aurora lights moving gently above snowy landscape, night sky scene, cinematic 4K. The scene clearly exhibits the attribute:
+    extremely dim aurora.'
+  prompt_negative: 'Aurora lights moving gently above snowy landscape, night sky scene, cinematic 4K. The scene clearly exhibits the attribute:
+    extremely bright aurora.'
+  pattern_target: aurora
+  edit_attribite: extremely dim aurora
+  edit_attribute: extremely dim aurora
+  edit_attribute_negative: extremely bright aurora
+  source_prompt_index: 1
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Aurora over a quiet mountain ridge, glowing arcs in the sky, HD
+  prompt_positive: 'Aurora over a quiet mountain ridge, glowing arcs in the sky, HD. The scene clearly exhibits the attribute: very dark aurora.'
+  prompt_negative: 'Aurora over a quiet mountain ridge, glowing arcs in the sky, HD. The scene clearly exhibits the attribute: very luminous aurora.'
+  pattern_target: aurora
+  edit_attribite: very dark aurora
+  edit_attribute: very dark aurora
+  edit_attribute_negative: very luminous aurora
+  source_prompt_index: 2
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Slow-moving aurora ribbons across starry sky, wide shot, 4K capture
+  prompt_positive: 'Slow-moving aurora ribbons across starry sky, wide shot, 4K capture. The scene clearly exhibits the attribute: extremely dark
+    aurora.'
+  prompt_negative: 'Slow-moving aurora ribbons across starry sky, wide shot, 4K capture. The scene clearly exhibits the attribute: extremely luminous
+    aurora.'
+  pattern_target: aurora
+  edit_attribite: extremely dark aurora
+  edit_attribute: extremely dark aurora
+  edit_attribute_negative: extremely luminous aurora
+  source_prompt_index: 3
+  source_positive_index: 3
+  source_negative_index: 3
+- prompt_target: Aurora stretching from left to right above a dark forest silhouette, cinematic HD
+  prompt_positive: 'Aurora stretching from left to right above a dark forest silhouette, cinematic HD. The scene clearly exhibits the attribute:
+    very dim aurora.'
+  prompt_negative: 'Aurora stretching from left to right above a dark forest silhouette, cinematic HD. The scene clearly exhibits the attribute:
+    very bright aurora.'
+  pattern_target: aurora
+  edit_attribite: very dim aurora
+  edit_attribute: very dim aurora
+  edit_attribute_negative: very bright aurora
+  source_prompt_index: 4
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Aurora lights shimmering over a frozen lake, reflections on the surface, 4K
+  prompt_positive: 'Aurora lights shimmering over a frozen lake, reflections on the surface, 4K. The scene clearly exhibits the attribute: extremely
+    dim aurora.'
+  prompt_negative: 'Aurora lights shimmering over a frozen lake, reflections on the surface, 4K. The scene clearly exhibits the attribute: extremely
+    bright aurora.'
+  pattern_target: aurora
+  edit_attribite: extremely dim aurora
+  edit_attribute: extremely dim aurora
+  edit_attribute_negative: extremely bright aurora
+  source_prompt_index: 5
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Aurora in the night sky with scattered stars, steady wide view, HD
+  prompt_positive: 'Aurora in the night sky with scattered stars, steady wide view, HD. The scene clearly exhibits the attribute: very dark aurora.'
+  prompt_negative: 'Aurora in the night sky with scattered stars, steady wide view, HD. The scene clearly exhibits the attribute: very luminous
+    aurora.'
+  pattern_target: aurora
+  edit_attribite: very dark aurora
+  edit_attribute: very dark aurora
+  edit_attribute_negative: very luminous aurora
+  source_prompt_index: 6
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Aurora glowing above a calm horizon line, smooth light movement, cinematic 4K
+  prompt_positive: 'Aurora glowing above a calm horizon line, smooth light movement, cinematic 4K. The scene clearly exhibits the attribute: extremely
+    dark aurora.'
+  prompt_negative: 'Aurora glowing above a calm horizon line, smooth light movement, cinematic 4K. The scene clearly exhibits the attribute: extremely
+    luminous aurora.'
+  pattern_target: aurora
+  edit_attribite: extremely dark aurora
+  edit_attribute: extremely dark aurora
+  edit_attribute_negative: extremely luminous aurora
+  source_prompt_index: 7
+  source_positive_index: 3
+  source_negative_index: 3
+prefixes:
+- ''

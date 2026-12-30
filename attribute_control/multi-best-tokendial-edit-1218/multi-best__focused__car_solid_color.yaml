@@ -1,0 +1,30 @@
+tag: multi-best-1023/focused/car_solid_color
+source: user-requested realistic solid-color and price augmentation
+category: focused_augmentation
+attributes:
+- realistic solid car color
+prompts:
+- prompt_target: A compact sedan with solid silver paint is parked in a clean outdoor lot, with no stripes, decals, or multicolor
+    panels.
+  prompt_positive: A compact sedan with solid deep-blue paint is parked in a clean outdoor lot, with no stripes, decals, or
+    multicolor panels.
+  prompt_negative: A compact sedan with solid bright-red paint is parked in a clean outdoor lot, with no stripes, decals, or
+    multicolor panels.
+  pattern_target: compact sedan
+  target_span: compact sedan
+  edit_attribite: solid deep-blue paint
+  edit_attribute: solid deep-blue paint
+  edit_attribute_negative: solid bright-red paint
+- prompt_target: A family hatchback with solid dark-gray paint is parked beside a plain concrete wall, with no stripes, decals,
+    or multicolor panels.
+  prompt_positive: A family hatchback with solid pure-white paint is parked beside a plain concrete wall, with no stripes, decals,
+    or multicolor panels.
+  prompt_negative: A family hatchback with solid pure-black paint is parked beside a plain concrete wall, with no stripes, decals,
+    or multicolor panels.
+  pattern_target: family hatchback
+  target_span: family hatchback
+  edit_attribite: solid pure-white paint
+  edit_attribute: solid pure-white paint
+  edit_attribute_negative: solid pure-black paint
+prefixes:
+- ''

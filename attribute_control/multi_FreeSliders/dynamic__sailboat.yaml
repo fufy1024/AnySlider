@@ -1,0 +1,16 @@
+# Generated from FreeSliders benchmark prompts.
+# @package _global_
+
+tag: freesliders/dynamic/sailboat
+attributes:
+- stormy wavy ocean
+prompts:
+- prompt_target: A white sailboat in the ocean.
+  prompt_positive: A white sailboat in the stormy wavy ocean.
+  prompt_negative: A white sailboat in the calm flat ocean.
+  pattern_target: sailboat
+  edit_attribite: stormy wavy ocean
+  edit_attribute: stormy wavy ocean
+  edit_attribute_negative: calm flat ocean
+prefixes:
+- ''
