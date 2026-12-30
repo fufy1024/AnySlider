@@ -59,7 +59,7 @@ def read_manifest(path: Path) -> dict:
 def case_name(manifest: dict, case_dir: Path, seed_dir: Path) -> str:
     tag = str(manifest.get("tag", "")).strip("/")
     parts = [part for part in tag.split("/") if part]
-    # edit-benchmark-1208/category/attribute/variant -> category_attribute_variant
+    # train-attribute/edit/category/attribute/variant -> category_attribute_variant
     if len(parts) >= 4 and parts[0].startswith("AnySlider-Bench"):
         name = "_".join(parts[1:])
     elif parts:

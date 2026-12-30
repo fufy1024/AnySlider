@@ -4,7 +4,7 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 model_base="${WAN13B_MODEL_BASE:-/mnt/bn/fufengy-lf/huggingface_models/Wan2.1-T2V-1.3B}"
 output_name="${1:-wan21-t2v-1.3b-attribute-generation}"
-attribute_configs="${ATTRIBUTE_CONFIGS_PATTERN:-${repo_root}/attribute_control/multi-tokendial-1201/*.yaml}"
+attribute_configs="${ATTRIBUTE_CONFIGS_PATTERN:-${repo_root}/attribute_control/train-attribute/*.yaml}"
 tokenizer_path="${TOKENIZER_PATH:-${model_base}/google/umt5-xxl}"
 
 if [[ "$(basename "${model_base}")" != "Wan2.1-T2V-1.3B" ]]; then

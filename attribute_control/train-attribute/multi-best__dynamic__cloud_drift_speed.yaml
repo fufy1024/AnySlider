@@ -1,0 +1,19 @@
+# Consolidated generation config: dynamic__cloud_drift_speed.yaml
+tag: train-attribute/generation/dynamic/cloud_drift_speed
+source: Free_Sliders/configs/showcase_attributes/dynamic__cloud_drift_speed.yaml
+category: dynamic
+attributes:
+- racing rapidly across the sky
+prompts:
+- prompt_target: Silver clouds are drifting steadily above a modern city skyline at blue hour, with calm water reflections
+    and balanced framing.
+  prompt_positive: Silver clouds are racing rapidly across the sky above a modern city skyline at blue hour, with calm water
+    reflections and balanced framing.
+  prompt_negative: Silver clouds are almost motionless above a modern city skyline at blue hour, with calm water reflections
+    and balanced framing.
+  pattern_target: modern city skyline
+  edit_attribite: racing rapidly across the sky
+  edit_attribute: racing rapidly across the sky
+  edit_attribute_negative: almost motionless
+prefixes:
+- ''

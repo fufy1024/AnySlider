@@ -12,7 +12,7 @@ if [[ "$(basename "${model_base}")" != "Wan2.2-TI2V-5B" ]]; then
   echo "Expected Wan2.2-TI2V-5B model directory, got: ${model_base}" >&2
   exit 1
 fi
-attribute_configs="${ATTRIBUTE_CONFIGS_PATTERN:-${repo_root}/attribute_control/multi-edit-benchmark-1208/*.yaml}"
+attribute_configs="${ATTRIBUTE_CONFIGS_PATTERN:-${repo_root}/attribute_control/train-attribute/*.yaml}"
 output_root="${OUTPUT_ROOT:-${repo_root}/models/train_attribute_lora_multi-1216}"
 run_root="${output_root}/${output_name}"
 generated_root="${EDIT_VIDEO_GENERATED_ROOT:-${run_root}/generated_source_videos}"
@@ -115,7 +115,7 @@ env -u LD_LIBRARY_PATH -u LD_PRELOAD \
     --num_processes "${nproc}" --multi_gpu \
     "${repo_root}/training/core/train_gen_edit.py" \
     --attribute_configs "${attribute_configs}" \
-    --dataset_base_path "${DATASET_BASE_PATH:-${repo_root}/data/example_video_dataset}" \
+    --dataset_base_path "${DATASET_BASE_PATH:-${repo_root}/attribute_control/train-attribute}" \
     --height "${height}" --width "${width}" --num_frames "${num_frames}" \
     --dataset_repeat "${DATASET_REPEAT:-1}" \
     --model_paths "${model_paths_json}" \

@@ -63,7 +63,7 @@ def convert(source: Path, resource_root: Path) -> dict:
         })
 
     return {
-        "tag": f"tokendial-1201/{concept}/{attribute_name}",
+        "tag": f"train-attribute/generation/{concept}/{attribute_name}",
         "source": str(source.relative_to(resource_root)),
         "source_prompt_file": str(prompt_file.relative_to(resource_root)),
         "category": concept,

@@ -15,7 +15,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = REPO_ROOT / "AnySlider-Bench" / "tv2v-priority-originals"
 PROMPT_TABLE = REPO_ROOT / "AnySlider-Bench" / "instructions.md"
-DEFAULT_OUTPUT = REPO_ROOT / "attribute_control" / "multi-edit benchmark"
+DEFAULT_OUTPUT = REPO_ROOT / "attribute_control" / "train-attribute" / "source_metadata" / "edit"
 
 
 # These captions were written after inspecting a representative frame at 0.5 s.
@@ -423,7 +423,7 @@ def write_readme(output: Path, counts: dict[str, int]) -> None:
         f"| {concept} | {CONCEPTS[concept]['label_zh']} | {counts[concept]} | 5 | {counts[concept] * 5} |"
         for concept in CONCEPTS
     )
-    text = f"""# multi-edit benchmark
+    text = f"""# train-attribute/edit
 
 Real-video attribute-control training prompts derived from TV2V-benchmark.
 
@@ -502,7 +502,7 @@ def main() -> None:
             validate_case(case)
             prompts.append(case)
             flat_cases.append({
-                "attribute_tag": f"edit benchmark/{concept}/{attribute['name']}",
+                "attribute_tag": f"train-attribute/edit/{concept}/{attribute['name']}",
                 "attribute_config": f"{concept}__{attribute['name']}.yaml",
                 "sample_index_within_tag": index,
                 **case,
@@ -510,13 +510,11 @@ def main() -> None:
 
         levels = finite_attribute_levels(attribute)
         payload = {
-            "tag": f"edit benchmark/{concept}/{attribute['name']}",
+            "tag": f"train-attribute/edit/{concept}/{attribute['name']}",
             "source": PROMPT_TABLE.relative_to(REPO_ROOT).as_posix(),
             "category": concept,
-            "category_zh": metadata["label_zh"],
             "attribute_name": attribute["name"],
             "attribute_label": attribute["label_en"],
-            "attribute_label_zh": attribute["label_zh"],
             "attributes": [levels[4]],
             "mild_positive_attributes": [levels[2]],
             "mild_negative_attributes": [levels[-2]],
@@ -557,7 +555,7 @@ def main() -> None:
             handle.write(json.dumps(case, ensure_ascii=False) + "\n")
 
     summary = {
-        "dataset": "multi-edit benchmark",
+        "dataset": "train-attribute/edit",
         "concepts": 8,
         "attributes_per_concept": 5,
         "attributes": len(ATTRIBUTES),

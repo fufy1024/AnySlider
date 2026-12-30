@@ -1,0 +1,116 @@
+# Generated from TokenDial public evaluation prompts and guidance.
+# Every prompt triple preserves the full scene context and changes only the guidance phrase.
+tag: train-attribute/generation/smoke/darker
+source: evaluation/guidance/smoke/darker.json
+source_prompt_file: evaluation/prompts/smoke.txt
+category: smoke
+attribute_name: darker
+attributes:
+- dark smoke
+- very dark smoke
+- smoke with darker color
+negative_attributes:
+- light smoke
+- very light smoke
+- smoke with lighter color
+- white smoke
+construction: eight_public_scenes_with_verbatim_guidance_attributes
+prompts:
+- prompt_target: Wispy gray smoke tendrils rising in morning light, soft curls dissipating against clear sky, 4K
+  prompt_positive: 'Wispy gray smoke tendrils rising in morning light, soft curls dissipating against clear sky, 4K. The scene clearly exhibits
+    the attribute: dark smoke.'
+  prompt_negative: 'Wispy gray smoke tendrils rising in morning light, soft curls dissipating against clear sky, 4K. The scene clearly exhibits
+    the attribute: light smoke.'
+  pattern_target: smoke
+  edit_attribite: dark smoke
+  edit_attribute: dark smoke
+  edit_attribute_negative: light smoke
+  source_prompt_index: 0
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Thick charcoal-hued smoke billowing from smoldering log pile, swirling eddies and rolling textures, cinematic HD loop
+  prompt_positive: 'Thick charcoal-hued smoke billowing from smoldering log pile, swirling eddies and rolling textures, cinematic HD loop. The
+    scene clearly exhibits the attribute: very dark smoke.'
+  prompt_negative: 'Thick charcoal-hued smoke billowing from smoldering log pile, swirling eddies and rolling textures, cinematic HD loop. The
+    scene clearly exhibits the attribute: very light smoke.'
+  pattern_target: smoke
+  edit_attribite: very dark smoke
+  edit_attribute: very dark smoke
+  edit_attribute_negative: very light smoke
+  source_prompt_index: 1
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Delicate blue-tinged smoke ribbon drifting from incense stick, gentle undulating patterns in serene indoor setting, 4K macro
+  prompt_positive: 'Delicate blue-tinged smoke ribbon drifting from incense stick, gentle undulating patterns in serene indoor setting, 4K macro.
+    The scene clearly exhibits the attribute: smoke with darker color.'
+  prompt_negative: 'Delicate blue-tinged smoke ribbon drifting from incense stick, gentle undulating patterns in serene indoor setting, 4K macro.
+    The scene clearly exhibits the attribute: smoke with lighter color.'
+  pattern_target: smoke
+  edit_attribite: smoke with darker color
+  edit_attribute: smoke with darker color
+  edit_attribute_negative: smoke with lighter color
+  source_prompt_index: 2
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Dramatic plume of white smoke erupting from chimney, turbulent roiling clouds stretching across cold winter air, 4K capture
+  prompt_positive: 'Dramatic plume of white smoke erupting from chimney, turbulent roiling clouds stretching across cold winter air, 4K capture.
+    The scene clearly exhibits the attribute: dark smoke.'
+  prompt_negative: 'Dramatic plume of white smoke erupting from chimney, turbulent roiling clouds stretching across cold winter air, 4K capture.
+    The scene clearly exhibits the attribute: white smoke.'
+  pattern_target: smoke
+  edit_attribite: dark smoke
+  edit_attribute: dark smoke
+  edit_attribute_negative: white smoke
+  source_prompt_index: 3
+  source_positive_index: 0
+  source_negative_index: 3
+- prompt_target: Low-angle view of campfire smoke, glowing embers below with light gray wisps weaving through pine-scented night air, HD
+  prompt_positive: 'Low-angle view of campfire smoke, glowing embers below with light gray wisps weaving through pine-scented night air, HD. The
+    scene clearly exhibits the attribute: very dark smoke.'
+  prompt_negative: 'Low-angle view of campfire smoke, glowing embers below with light gray wisps weaving through pine-scented night air, HD. The
+    scene clearly exhibits the attribute: light smoke.'
+  pattern_target: smoke
+  edit_attribite: very dark smoke
+  edit_attribute: very dark smoke
+  edit_attribute_negative: light smoke
+  source_prompt_index: 4
+  source_positive_index: 1
+  source_negative_index: 0
+- prompt_target: Backlit smoke swirl on black backdrop, intricate curls and overlapping layers, seamless 4K loop for compositing
+  prompt_positive: 'Backlit smoke swirl on black backdrop, intricate curls and overlapping layers, seamless 4K loop for compositing. The scene
+    clearly exhibits the attribute: smoke with darker color.'
+  prompt_negative: 'Backlit smoke swirl on black backdrop, intricate curls and overlapping layers, seamless 4K loop for compositing. The scene
+    clearly exhibits the attribute: very light smoke.'
+  pattern_target: smoke
+  edit_attribite: smoke with darker color
+  edit_attribute: smoke with darker color
+  edit_attribute_negative: very light smoke
+  source_prompt_index: 5
+  source_positive_index: 2
+  source_negative_index: 1
+- prompt_target: Slow-motion smoke ring expanding outward, ring edges dissolving into feathery trails, hypnotic visual in HD
+  prompt_positive: 'Slow-motion smoke ring expanding outward, ring edges dissolving into feathery trails, hypnotic visual in HD. The scene clearly
+    exhibits the attribute: dark smoke.'
+  prompt_negative: 'Slow-motion smoke ring expanding outward, ring edges dissolving into feathery trails, hypnotic visual in HD. The scene clearly
+    exhibits the attribute: smoke with lighter color.'
+  pattern_target: smoke
+  edit_attribite: dark smoke
+  edit_attribute: dark smoke
+  edit_attribute_negative: smoke with lighter color
+  source_prompt_index: 6
+  source_positive_index: 0
+  source_negative_index: 2
+- prompt_target: Moody cigar smoke rising in dim bar lighting, thick columns twisting and fading into shadowy background, cinematic 4K
+  prompt_positive: 'Moody cigar smoke rising in dim bar lighting, thick columns twisting and fading into shadowy background, cinematic 4K. The
+    scene clearly exhibits the attribute: very dark smoke.'
+  prompt_negative: 'Moody cigar smoke rising in dim bar lighting, thick columns twisting and fading into shadowy background, cinematic 4K. The
+    scene clearly exhibits the attribute: white smoke.'
+  pattern_target: smoke
+  edit_attribite: very dark smoke
+  edit_attribute: very dark smoke
+  edit_attribute_negative: white smoke
+  source_prompt_index: 7
+  source_positive_index: 1
+  source_negative_index: 3
+prefixes:
+- ''

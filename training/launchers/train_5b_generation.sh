@@ -43,7 +43,7 @@ if [[ ! -d "${tokenizer_path}" ]]; then
   exit 1
 fi
 
-attribute_configs="${ATTRIBUTE_CONFIGS_PATTERN:-${repo_root}/attribute_control/multi-tokendial-1201/*.yaml}"
+attribute_configs="${ATTRIBUTE_CONFIGS_PATTERN:-${repo_root}/attribute_control/train-attribute/*.yaml}"
 if ! compgen -G "${attribute_configs}" >/dev/null; then
   echo "No attribute YAML matched: ${attribute_configs}" >&2
   exit 1

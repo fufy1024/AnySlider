@@ -1,0 +1,39 @@
+# Consolidated generation config: dynamic__water_waviness.yaml
+tag: train-attribute/generation/dynamic/water_waviness
+source: Free_Sliders/configs/showcase_attributes/dynamic__water_waviness.yaml
+category: dynamic
+attributes:
+- violently churning with towering waves
+prompts:
+- prompt_target: A small wooden fishing boat moves across a sea that is gently rippling, with a distant horizon and warm golden-hour
+    light, stable cinematic framing.
+  prompt_positive: A small wooden fishing boat moves across a sea that is violently churning with towering waves, with a distant
+    horizon and warm golden-hour light, stable cinematic framing.
+  prompt_negative: A small wooden fishing boat moves across a sea that is perfectly calm and glassy, with a distant horizon
+    and warm golden-hour light, stable cinematic framing.
+  pattern_target: small wooden fishing boat
+  edit_attribite: violently churning with towering waves
+  edit_attribute: violently churning with towering waves
+  edit_attribute_negative: perfectly calm and glassy
+- prompt_target: A dark wooden pier extends into a lake that is gently rippling, surrounded by misty pine hills, balanced
+    composition and natural colors.
+  prompt_positive: A dark wooden pier extends into a lake that is violently churning with towering waves, surrounded by misty
+    pine hills, balanced composition and natural colors.
+  prompt_negative: A dark wooden pier extends into a lake that is perfectly calm and glassy, surrounded by misty pine hills,
+    balanced composition and natural colors.
+  pattern_target: dark wooden pier
+  edit_attribite: violently churning with towering waves
+  edit_attribute: violently churning with towering waves
+  edit_attribute_negative: perfectly calm and glassy
+- prompt_target: A white lighthouse overlooks water that is gently rippling, while seabirds circle above pale cliffs under
+    dramatic sunset light, wide symmetrical composition with restrained colors.
+  prompt_positive: A white lighthouse overlooks water that is violently churning with towering waves, while seabirds circle
+    above pale cliffs under dramatic sunset light, wide symmetrical composition with restrained colors.
+  prompt_negative: A white lighthouse overlooks water that is perfectly calm and glassy, while seabirds circle above pale
+    cliffs under dramatic sunset light, wide symmetrical composition with restrained colors.
+  pattern_target: white lighthouse
+  edit_attribite: violently churning with towering waves
+  edit_attribute: violently churning with towering waves
+  edit_attribute_negative: perfectly calm and glassy
+prefixes:
+- ''

@@ -1,0 +1,118 @@
+tag: train-attribute/edit/waves/foamier
+source: AnySlider-Bench/instructions.md
+category: waves
+attribute_name: foamier
+attribute_label: Foamier
+attributes:
+- the waves carry much more white foam
+mild_positive_attributes:
+- the waves carry slightly more white foam
+mild_negative_attributes:
+- the waves carry slightly less white foam
+negative_attributes:
+- the waves carry much less white foam
+intensities:
+- -4
+- -2
+- 0
+- 2
+- 4
+construction: real_video_cross_product_with_five_level_descriptive_prompts
+prompts:
+- source_video_id: L0009_long_0009
+  source_video: AnySlider-Bench/tv2v-priority-originals/water_waves_priority/L0009_long_0009.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/water_waves_priority/L0009_long_0009.mp4
+  source_video_sha256: d0d8067e3e383b9978d0c7f9e17824830608e75bafab10ff9e71171663b3e1fb
+  source_video_frames: 512
+  caption_source: representative_frame_at_0.5s
+  prompt_context: An ocean wave approaches a sandy shore in a side-on coastal view.
+  prompt_negative: An ocean wave approaches a sandy shore in a side-on coastal view, while the waves carry much less white foam.
+  prompt_negative_mild: An ocean wave approaches a sandy shore in a side-on coastal view, while the waves carry slightly less white foam.
+  prompt_target: An ocean wave approaches a sandy shore in a side-on coastal view.
+  prompt_positive_mild: An ocean wave approaches a sandy shore in a side-on coastal view, while the waves carry slightly more white foam.
+  prompt_positive: An ocean wave approaches a sandy shore in a side-on coastal view, while the waves carry much more white foam.
+  pattern_target: waves
+  edit_attribite: the waves carry much more white foam
+  edit_attribute: the waves carry much more white foam
+  edit_attribute_positive_mild: the waves carry slightly more white foam
+  edit_attribute_negative_mild: the waves carry slightly less white foam
+  edit_attribute_negative: the waves carry much less white foam
+  source_prompt_index: 0
+- source_video_id: L0010_long_0010
+  source_video: AnySlider-Bench/tv2v-priority-originals/water_waves_priority/L0010_long_0010.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/water_waves_priority/L0010_long_0010.mp4
+  source_video_sha256: 009b3ea6f1ec491841fc9496c2aebacf98f5e1759432b4043c85cf924376ae3e
+  source_video_frames: 977
+  caption_source: representative_frame_at_0.5s
+  prompt_context: Ocean waves approach a broad sandy beach beneath an open sky.
+  prompt_negative: Ocean waves approach a broad sandy beach beneath an open sky, while the waves carry much less white foam.
+  prompt_negative_mild: Ocean waves approach a broad sandy beach beneath an open sky, while the waves carry slightly less white foam.
+  prompt_target: Ocean waves approach a broad sandy beach beneath an open sky.
+  prompt_positive_mild: Ocean waves approach a broad sandy beach beneath an open sky, while the waves carry slightly more white foam.
+  prompt_positive: Ocean waves approach a broad sandy beach beneath an open sky, while the waves carry much more white foam.
+  pattern_target: waves
+  edit_attribite: the waves carry much more white foam
+  edit_attribute: the waves carry much more white foam
+  edit_attribute_positive_mild: the waves carry slightly more white foam
+  edit_attribute_negative_mild: the waves carry slightly less white foam
+  edit_attribute_negative: the waves carry much less white foam
+  source_prompt_index: 1
+- source_video_id: L0043_long_0043
+  source_video: AnySlider-Bench/tv2v-priority-originals/water_waves_priority/L0043_long_0043.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/water_waves_priority/L0043_long_0043.mp4
+  source_video_sha256: 1520cafe59d10dd046570c156fd6dd004425ebbc74c7cf0ce7406ca0c078d3f0
+  source_video_frames: 727
+  caption_source: representative_frame_at_0.5s
+  prompt_context: An aerial view looks down on ocean water meeting a rugged rocky coastline.
+  prompt_negative: An aerial view looks down on ocean water meeting a rugged rocky coastline, while the waves carry much less white foam.
+  prompt_negative_mild: An aerial view looks down on ocean water meeting a rugged rocky coastline, while the waves carry slightly less white foam.
+  prompt_target: An aerial view looks down on ocean water meeting a rugged rocky coastline.
+  prompt_positive_mild: An aerial view looks down on ocean water meeting a rugged rocky coastline, while the waves carry slightly more white foam.
+  prompt_positive: An aerial view looks down on ocean water meeting a rugged rocky coastline, while the waves carry much more white foam.
+  pattern_target: waves
+  edit_attribite: the waves carry much more white foam
+  edit_attribute: the waves carry much more white foam
+  edit_attribute_positive_mild: the waves carry slightly more white foam
+  edit_attribute_negative_mild: the waves carry slightly less white foam
+  edit_attribute_negative: the waves carry much less white foam
+  source_prompt_index: 2
+- source_video_id: S0015_short_0015
+  source_video: AnySlider-Bench/tv2v-priority-originals/water_waves_priority/S0015_short_0015.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/water_waves_priority/S0015_short_0015.mp4
+  source_video_sha256: b0a7c0ddf9da64005477013aec88c37415f3c631ea872dddb574e908bf3716e7
+  source_video_frames: 105
+  caption_source: representative_frame_at_0.5s
+  prompt_context: A top-down aerial view shows ocean water washing around dark rocks beside a small beach.
+  prompt_negative: A top-down aerial view shows ocean water washing around dark rocks beside a small beach, while the waves carry much less white foam.
+  prompt_negative_mild: A top-down aerial view shows ocean water washing around dark rocks beside a small beach, while the waves carry slightly less white foam.
+  prompt_target: A top-down aerial view shows ocean water washing around dark rocks beside a small beach.
+  prompt_positive_mild: A top-down aerial view shows ocean water washing around dark rocks beside a small beach, while the waves carry slightly more white foam.
+  prompt_positive: A top-down aerial view shows ocean water washing around dark rocks beside a small beach, while the waves carry much more white foam.
+  pattern_target: waves
+  edit_attribite: the waves carry much more white foam
+  edit_attribute: the waves carry much more white foam
+  edit_attribute_positive_mild: the waves carry slightly more white foam
+  edit_attribute_negative_mild: the waves carry slightly less white foam
+  edit_attribute_negative: the waves carry much less white foam
+  source_prompt_index: 3
+- source_video_id: S0074_short_0074
+  source_video: AnySlider-Bench/tv2v-priority-originals/water_waves_priority/S0074_short_0074.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/water_waves_priority/S0074_short_0074.mp4
+  source_video_sha256: 0412744e06ace9866b20964810a6e3bc79bd8da84070f1ab6b6ad07e011af5ab
+  source_video_frames: 39
+  caption_source: representative_frame_at_0.5s
+  prompt_context: Sunlight reflects across a sheltered coastal bay framed by cliffs and scattered rocks.
+  prompt_negative: Sunlight reflects across a sheltered coastal bay framed by cliffs and scattered rocks, while the waves carry much less white foam.
+  prompt_negative_mild: Sunlight reflects across a sheltered coastal bay framed by cliffs and scattered rocks, while the waves carry slightly less white foam.
+  prompt_target: Sunlight reflects across a sheltered coastal bay framed by cliffs and scattered rocks.
+  prompt_positive_mild: Sunlight reflects across a sheltered coastal bay framed by cliffs and scattered rocks, while the waves carry slightly more white foam.
+  prompt_positive: Sunlight reflects across a sheltered coastal bay framed by cliffs and scattered rocks, while the waves carry much more white foam.
+  pattern_target: waves
+  edit_attribite: the waves carry much more white foam
+  edit_attribute: the waves carry much more white foam
+  edit_attribute_positive_mild: the waves carry slightly more white foam
+  edit_attribute_negative_mild: the waves carry slightly less white foam
+  edit_attribute_negative: the waves carry much less white foam
+  source_prompt_index: 4
+prefixes:
+- ''

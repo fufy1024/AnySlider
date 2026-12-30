@@ -1,0 +1,115 @@
+# Generated from TokenDial public evaluation prompts and guidance.
+# Every prompt triple preserves the full scene context and changes only the guidance phrase.
+tag: train-attribute/generation/bubble/larger
+source: evaluation/guidance/bubble/larger.json
+source_prompt_file: evaluation/prompts/bubble.txt
+category: bubble
+attribute_name: larger
+attributes:
+- large bubbles
+- very large bubbles
+- big bubbles
+- huge bubbles
+negative_attributes:
+- small bubbles
+- very small bubbles
+- tiny bubbles
+- micro bubbles
+construction: eight_public_scenes_with_verbatim_guidance_attributes
+prompts:
+- prompt_target: Bubbles rising in clear water, small spheres drifting upward, 4K
+  prompt_positive: 'Bubbles rising in clear water, small spheres drifting upward, 4K. The scene clearly exhibits the attribute: large bubbles.'
+  prompt_negative: 'Bubbles rising in clear water, small spheres drifting upward, 4K. The scene clearly exhibits the attribute: small bubbles.'
+  pattern_target: bubble
+  edit_attribite: large bubbles
+  edit_attribute: large bubbles
+  edit_attribute_negative: small bubbles
+  source_prompt_index: 0
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Close-up bubbles floating up through a glass tank, smooth reflections and soft highlights, macro HD
+  prompt_positive: 'Close-up bubbles floating up through a glass tank, smooth reflections and soft highlights, macro HD. The scene clearly exhibits
+    the attribute: very large bubbles.'
+  prompt_negative: 'Close-up bubbles floating up through a glass tank, smooth reflections and soft highlights, macro HD. The scene clearly exhibits
+    the attribute: very small bubbles.'
+  pattern_target: bubble
+  edit_attribite: very large bubbles
+  edit_attribute: very large bubbles
+  edit_attribute_negative: very small bubbles
+  source_prompt_index: 1
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Bubbles streaming upward in water, continuous rise and gentle movement, seamless 4K loop
+  prompt_positive: 'Bubbles streaming upward in water, continuous rise and gentle movement, seamless 4K loop. The scene clearly exhibits the attribute:
+    big bubbles.'
+  prompt_negative: 'Bubbles streaming upward in water, continuous rise and gentle movement, seamless 4K loop. The scene clearly exhibits the attribute:
+    tiny bubbles.'
+  pattern_target: bubble
+  edit_attribite: big bubbles
+  edit_attribute: big bubbles
+  edit_attribute_negative: tiny bubbles
+  source_prompt_index: 2
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Slow-motion bubbles rising past the camera, clear water background, cinematic 4K
+  prompt_positive: 'Slow-motion bubbles rising past the camera, clear water background, cinematic 4K. The scene clearly exhibits the attribute:
+    huge bubbles.'
+  prompt_negative: 'Slow-motion bubbles rising past the camera, clear water background, cinematic 4K. The scene clearly exhibits the attribute:
+    micro bubbles.'
+  pattern_target: bubble
+  edit_attribite: huge bubbles
+  edit_attribute: huge bubbles
+  edit_attribute_negative: micro bubbles
+  source_prompt_index: 3
+  source_positive_index: 3
+  source_negative_index: 3
+- prompt_target: Bubbles drifting upward in a still water scene, soft focus and shallow depth of field, HD
+  prompt_positive: 'Bubbles drifting upward in a still water scene, soft focus and shallow depth of field, HD. The scene clearly exhibits the
+    attribute: large bubbles.'
+  prompt_negative: 'Bubbles drifting upward in a still water scene, soft focus and shallow depth of field, HD. The scene clearly exhibits the
+    attribute: small bubbles.'
+  pattern_target: bubble
+  edit_attribite: large bubbles
+  edit_attribute: large bubbles
+  edit_attribute_negative: small bubbles
+  source_prompt_index: 4
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Bubbles rising in front of a dark background underwater, isolated look, 4K
+  prompt_positive: 'Bubbles rising in front of a dark background underwater, isolated look, 4K. The scene clearly exhibits the attribute: very
+    large bubbles.'
+  prompt_negative: 'Bubbles rising in front of a dark background underwater, isolated look, 4K. The scene clearly exhibits the attribute: very
+    small bubbles.'
+  pattern_target: bubble
+  edit_attribite: very large bubbles
+  edit_attribute: very large bubbles
+  edit_attribute_negative: very small bubbles
+  source_prompt_index: 5
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Bubbles moving upward through water with light rays, clean and simple underwater shot, HD
+  prompt_positive: 'Bubbles moving upward through water with light rays, clean and simple underwater shot, HD. The scene clearly exhibits the
+    attribute: big bubbles.'
+  prompt_negative: 'Bubbles moving upward through water with light rays, clean and simple underwater shot, HD. The scene clearly exhibits the
+    attribute: tiny bubbles.'
+  pattern_target: bubble
+  edit_attribite: big bubbles
+  edit_attribute: big bubbles
+  edit_attribute_negative: tiny bubbles
+  source_prompt_index: 6
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Bubbles rising in a calm water column, steady motion and clear view, cinematic HD
+  prompt_positive: 'Bubbles rising in a calm water column, steady motion and clear view, cinematic HD. The scene clearly exhibits the attribute:
+    huge bubbles.'
+  prompt_negative: 'Bubbles rising in a calm water column, steady motion and clear view, cinematic HD. The scene clearly exhibits the attribute:
+    micro bubbles.'
+  pattern_target: bubble
+  edit_attribite: huge bubbles
+  edit_attribute: huge bubbles
+  edit_attribute_negative: micro bubbles
+  source_prompt_index: 7
+  source_positive_index: 3
+  source_negative_index: 3
+prefixes:
+- ''

@@ -10,7 +10,7 @@ import yaml
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SOURCE = REPO_ROOT / "attribute_control" / "multi-best-tokendial-edit-1218"
+DEFAULT_SOURCE = REPO_ROOT / "attribute_control" / "train-attribute"
 DEFAULT_OUTPUT = REPO_ROOT / "configs" / "cases" / "attribute_generation.yaml"
 
 
@@ -52,7 +52,6 @@ def build_cases(source_dir: Path) -> list[dict]:
                     "concept": category,
                     "attribute_name": attribute_name,
                     "source_config": str(config_path.relative_to(REPO_ROOT)),
-                    "source_prompt_file": config.get("source_prompt_file"),
                     "source_prompt_index": prompt.get("source_prompt_index", prompt_index - 1),
                     "neutral": neutral,
                     "positive": positive,

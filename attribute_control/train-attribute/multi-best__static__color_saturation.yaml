@@ -1,0 +1,29 @@
+# Consolidated generation config: static__color_saturation.yaml
+tag: train-attribute/generation/static/color_saturation
+source: Free_Sliders/configs/showcase_attributes/static__color_saturation.yaml
+category: static
+attributes:
+- vivid and highly saturated
+prompts:
+- prompt_target: A row of coastal houses has naturally saturated colors beside a calm blue harbor, with clear daylight and
+    balanced framing.
+  prompt_positive: A row of coastal houses has vivid and highly saturated colors beside a calm blue harbor, with clear daylight
+    and balanced framing.
+  prompt_negative: A row of coastal houses has muted and desaturated colors beside a calm blue harbor, with clear daylight
+    and balanced framing.
+  pattern_target: coastal houses
+  edit_attribite: vivid and highly saturated
+  edit_attribute: vivid and highly saturated
+  edit_attribute_negative: muted and desaturated
+- prompt_target: A tropical parrot has naturally saturated colors while perched on a pale branch, with soft green foliage
+    and a clean background.
+  prompt_positive: A tropical parrot has vivid and highly saturated colors while perched on a pale branch, with soft green
+    foliage and a clean background.
+  prompt_negative: A tropical parrot has muted and desaturated colors while perched on a pale branch, with soft green foliage
+    and a clean background.
+  pattern_target: tropical parrot
+  edit_attribite: vivid and highly saturated
+  edit_attribute: vivid and highly saturated
+  edit_attribute_negative: muted and desaturated
+prefixes:
+- ''

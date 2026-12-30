@@ -40,8 +40,6 @@ def build(root: Path) -> list[dict]:
                 "tag": f"attribute_eval__{concept}__{attribute}__p{index:02d}",
                 "concept": concept,
                 "attribute_name": attribute,
-                "source_guidance": str(source),
-                "source_prompt_file": str(prompt_file),
                 "source_prompt_index": index - 1,
                 "neutral": prompt,
                 "positive": append_phrase(prompt, positive[0]),

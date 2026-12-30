@@ -1,0 +1,27 @@
+# Consolidated generation config: dynamic__river_flow_speed.yaml
+tag: train-attribute/generation/dynamic/river_flow_speed
+source: Free_Sliders/configs/showcase_attributes/dynamic__river_flow_speed.yaml
+category: dynamic
+attributes:
+- rushing rapidly with powerful currents
+prompts:
+- prompt_target: A clear river is flowing steadily between smooth gray rocks, under soft daylight, clean composition.
+  prompt_positive: A clear river is rushing rapidly with powerful currents between smooth gray rocks, under soft daylight,
+    clean composition.
+  prompt_negative: A clear river is barely moving between smooth gray rocks, under soft daylight, clean composition.
+  pattern_target: clear river
+  edit_attribite: rushing rapidly with powerful currents
+  edit_attribute: rushing rapidly with powerful currents
+  edit_attribute_negative: barely moving
+- prompt_target: A mountain river is flowing steadily through a steep forested valley, with wet boulders, drifting mist, and
+    cool dawn light, richly detailed yet clean frame.
+  prompt_positive: A mountain river is rushing rapidly with powerful currents through a steep forested valley, with wet boulders,
+    drifting mist, and cool dawn light, richly detailed yet clean frame.
+  prompt_negative: A mountain river is barely moving through a steep forested valley, with wet boulders, drifting mist, and
+    cool dawn light, richly detailed yet clean frame.
+  pattern_target: mountain river
+  edit_attribite: rushing rapidly with powerful currents
+  edit_attribute: rushing rapidly with powerful currents
+  edit_attribute_negative: barely moving
+prefixes:
+- ''

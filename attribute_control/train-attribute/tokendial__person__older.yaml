@@ -1,0 +1,111 @@
+# Generated from TokenDial public evaluation prompts and guidance.
+# Every prompt triple preserves the full scene context and changes only the guidance phrase.
+tag: train-attribute/generation/person/older
+source: evaluation/guidance/person/older.json
+source_prompt_file: evaluation/prompts/person.txt
+category: person
+attribute_name: older
+attributes:
+- older person
+- very old person
+- elderly person
+- senior person
+- aged person
+negative_attributes:
+- younger person
+- very young person
+- young person
+- teenager
+construction: eight_public_scenes_with_verbatim_guidance_attributes
+prompts:
+- prompt_target: A traveler on a mountain path turns to smile at the camera, a vast valley behind them.
+  prompt_positive: 'A traveler on a mountain path turns to smile at the camera, a vast valley behind them. The scene clearly exhibits the attribute:
+    older person.'
+  prompt_negative: 'A traveler on a mountain path turns to smile at the camera, a vast valley behind them. The scene clearly exhibits the attribute:
+    younger person.'
+  pattern_target: person
+  edit_attribite: older person
+  edit_attribute: older person
+  edit_attribute_negative: younger person
+  source_prompt_index: 0
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: A child in a yellow raincoat looks up, reaching for a red balloon.
+  prompt_positive: 'A child in a yellow raincoat looks up, reaching for a red balloon. The scene clearly exhibits the attribute: very old person.'
+  prompt_negative: 'A child in a yellow raincoat looks up, reaching for a red balloon. The scene clearly exhibits the attribute: very young person.'
+  pattern_target: person
+  edit_attribite: very old person
+  edit_attribute: very old person
+  edit_attribute_negative: very young person
+  source_prompt_index: 1
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: A street musician sings into a vintage microphone, eyes closed.
+  prompt_positive: 'A street musician sings into a vintage microphone, eyes closed. The scene clearly exhibits the attribute: elderly person.'
+  prompt_negative: 'A street musician sings into a vintage microphone, eyes closed. The scene clearly exhibits the attribute: young person.'
+  pattern_target: person
+  edit_attribite: elderly person
+  edit_attribute: elderly person
+  edit_attribute_negative: young person
+  source_prompt_index: 2
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: A writer at a desk looks up from their typewriter with a flash of inspiration.
+  prompt_positive: 'A writer at a desk looks up from their typewriter with a flash of inspiration. The scene clearly exhibits the attribute: senior
+    person.'
+  prompt_negative: 'A writer at a desk looks up from their typewriter with a flash of inspiration. The scene clearly exhibits the attribute: teenager.'
+  pattern_target: person
+  edit_attribite: senior person
+  edit_attribute: senior person
+  edit_attribute_negative: teenager
+  source_prompt_index: 3
+  source_positive_index: 3
+  source_negative_index: 3
+- prompt_target: A chef tastes a sauce from a spoon with a look of concentration.
+  prompt_positive: 'A chef tastes a sauce from a spoon with a look of concentration. The scene clearly exhibits the attribute: aged person.'
+  prompt_negative: 'A chef tastes a sauce from a spoon with a look of concentration. The scene clearly exhibits the attribute: younger person.'
+  pattern_target: person
+  edit_attribite: aged person
+  edit_attribute: aged person
+  edit_attribute_negative: younger person
+  source_prompt_index: 4
+  source_positive_index: 4
+  source_negative_index: 0
+- prompt_target: A couple, face to face, share a laugh while dancing at a vibrant street festival.
+  prompt_positive: 'A couple, face to face, share a laugh while dancing at a vibrant street festival. The scene clearly exhibits the attribute:
+    older person.'
+  prompt_negative: 'A couple, face to face, share a laugh while dancing at a vibrant street festival. The scene clearly exhibits the attribute:
+    very young person.'
+  pattern_target: person
+  edit_attribite: older person
+  edit_attribute: older person
+  edit_attribute_negative: very young person
+  source_prompt_index: 5
+  source_positive_index: 0
+  source_negative_index: 1
+- prompt_target: A scientist holds a glowing beaker up to the light, their face illuminated by its glow.
+  prompt_positive: 'A scientist holds a glowing beaker up to the light, their face illuminated by its glow. The scene clearly exhibits the attribute:
+    very old person.'
+  prompt_negative: 'A scientist holds a glowing beaker up to the light, their face illuminated by its glow. The scene clearly exhibits the attribute:
+    young person.'
+  pattern_target: person
+  edit_attribite: very old person
+  edit_attribute: very old person
+  edit_attribute_negative: young person
+  source_prompt_index: 6
+  source_positive_index: 1
+  source_negative_index: 2
+- prompt_target: A man with a thoughtful expression walks towards the camera on a rainy night street.
+  prompt_positive: 'A man with a thoughtful expression walks towards the camera on a rainy night street. The scene clearly exhibits the attribute:
+    elderly person.'
+  prompt_negative: 'A man with a thoughtful expression walks towards the camera on a rainy night street. The scene clearly exhibits the attribute:
+    teenager.'
+  pattern_target: person
+  edit_attribite: elderly person
+  edit_attribute: elderly person
+  edit_attribute_negative: teenager
+  source_prompt_index: 7
+  source_positive_index: 2
+  source_negative_index: 3
+prefixes:
+- ''

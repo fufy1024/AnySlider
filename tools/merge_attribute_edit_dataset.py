@@ -26,7 +26,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--dataset-root",
         type=Path,
-        default=Path("attribute_control/multi-best-tokendial-edit-1218"),
+        default=Path("attribute_control/train-attribute"),
     )
     parser.add_argument(
         "--wan-generated-root",
@@ -39,7 +39,7 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=Path(
             "models/train_attribute_lora_multi-1216/"
-            "wan21-t2v-1.3b-multi-edit-benchmark-1208-gen25-original75/"
+            "wan21-t2v-1.3b-train-attribute-gen25-original75/"
             "generated_source_videos"
         ),
     )

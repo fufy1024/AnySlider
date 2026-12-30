@@ -1,0 +1,29 @@
+# Consolidated generation config: abstract__realism.yaml
+tag: train-attribute/generation/abstract/realism
+source: Free_Sliders/configs/showcase_attributes/abstract__realism.yaml
+category: abstract
+attributes:
+- a highly photorealistic cinematic image
+prompts:
+- prompt_target: A warm forest cabin beside a narrow stream, with pine trees and morning mist, rendered as a polished semi-realistic
+    digital artwork, balanced framing.
+  prompt_positive: A warm forest cabin beside a narrow stream, with pine trees and morning mist, rendered as a highly photorealistic
+    cinematic image, balanced framing.
+  prompt_negative: A warm forest cabin beside a narrow stream, with pine trees and morning mist, rendered as a flat stylized
+    illustration, balanced framing.
+  pattern_target: forest cabin
+  edit_attribite: a highly photorealistic cinematic image
+  edit_attribute: a highly photorealistic cinematic image
+  edit_attribute_negative: a flat stylized illustration
+- prompt_target: A white lighthouse on dramatic coastal cliffs, with seabirds, layered storm clouds, and foaming water, rendered
+    as a polished semi-realistic digital artwork, detailed wide composition.
+  prompt_positive: A white lighthouse on dramatic coastal cliffs, with seabirds, layered storm clouds, and foaming water,
+    rendered as a highly photorealistic cinematic image, detailed wide composition.
+  prompt_negative: A white lighthouse on dramatic coastal cliffs, with seabirds, layered storm clouds, and foaming water,
+    rendered as a flat stylized illustration, detailed wide composition.
+  pattern_target: white lighthouse
+  edit_attribite: a highly photorealistic cinematic image
+  edit_attribute: a highly photorealistic cinematic image
+  edit_attribute_negative: a flat stylized illustration
+prefixes:
+- ''

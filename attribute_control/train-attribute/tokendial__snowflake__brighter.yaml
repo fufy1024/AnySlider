@@ -1,0 +1,106 @@
+# Generated from TokenDial public evaluation prompts and guidance.
+# Every prompt triple preserves the full scene context and changes only the guidance phrase.
+tag: train-attribute/generation/snowflake/brighter
+source: evaluation/guidance/snowflake/brighter.json
+source_prompt_file: evaluation/prompts/snowflake.txt
+category: snowflake
+attribute_name: brighter
+attributes:
+- bright snowflakes
+- very bright snowflakes
+- snowflakes with bright color
+- snowflakes with high brightness
+negative_attributes:
+- dim snowflakes
+- very dim snowflakes
+- snowflakes with dark color
+- snowflakes with low brightness
+construction: eight_public_scenes_with_verbatim_guidance_attributes
+prompts:
+- prompt_target: Winter snow, falling snow isolated on black background in 4K
+  prompt_positive: 'Winter snow, falling snow isolated on black background in 4K. The scene clearly exhibits the attribute: bright snowflakes.'
+  prompt_negative: 'Winter snow, falling snow isolated on black background in 4K. The scene clearly exhibits the attribute: dim snowflakes.'
+  pattern_target: snowflake
+  edit_attribite: bright snowflakes
+  edit_attribute: bright snowflakes
+  edit_attribute_negative: dim snowflakes
+  source_prompt_index: 0
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Falling real snowflakes from left to right, shot on black background
+  prompt_positive: 'Falling real snowflakes from left to right, shot on black background. The scene clearly exhibits the attribute: very bright
+    snowflakes.'
+  prompt_negative: 'Falling real snowflakes from left to right, shot on black background. The scene clearly exhibits the attribute: very dim snowflakes.'
+  pattern_target: snowflake
+  edit_attribite: very bright snowflakes
+  edit_attribute: very bright snowflakes
+  edit_attribute_negative: very dim snowflakes
+  source_prompt_index: 1
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Snow particles blowing on the wind across the frame on a black background
+  prompt_positive: 'Snow particles blowing on the wind across the frame on a black background. The scene clearly exhibits the attribute: snowflakes
+    with bright color.'
+  prompt_negative: 'Snow particles blowing on the wind across the frame on a black background. The scene clearly exhibits the attribute: snowflakes
+    with dark color.'
+  pattern_target: snowflake
+  edit_attribite: snowflakes with bright color
+  edit_attribute: snowflakes with bright color
+  edit_attribute_negative: snowflakes with dark color
+  source_prompt_index: 2
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Falling snow, seamless loop, isolated on black, HD
+  prompt_positive: 'Falling snow, seamless loop, isolated on black, HD. The scene clearly exhibits the attribute: snowflakes with high brightness.'
+  prompt_negative: 'Falling snow, seamless loop, isolated on black, HD. The scene clearly exhibits the attribute: snowflakes with low brightness.'
+  pattern_target: snowflake
+  edit_attribite: snowflakes with high brightness
+  edit_attribute: snowflakes with high brightness
+  edit_attribute_negative: snowflakes with low brightness
+  source_prompt_index: 3
+  source_positive_index: 3
+  source_negative_index: 3
+- prompt_target: Close-up of large, detailed snowflakes falling, shot on a black background
+  prompt_positive: 'Close-up of large, detailed snowflakes falling, shot on a black background. The scene clearly exhibits the attribute: bright
+    snowflakes.'
+  prompt_negative: 'Close-up of large, detailed snowflakes falling, shot on a black background. The scene clearly exhibits the attribute: dim
+    snowflakes.'
+  pattern_target: snowflake
+  edit_attribite: bright snowflakes
+  edit_attribute: bright snowflakes
+  edit_attribute_negative: dim snowflakes
+  source_prompt_index: 4
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Snowflakes drifting down vertically on a black background
+  prompt_positive: 'Snowflakes drifting down vertically on a black background. The scene clearly exhibits the attribute: very bright snowflakes.'
+  prompt_negative: 'Snowflakes drifting down vertically on a black background. The scene clearly exhibits the attribute: very dim snowflakes.'
+  pattern_target: snowflake
+  edit_attribite: very bright snowflakes
+  edit_attribute: very bright snowflakes
+  edit_attribute_negative: very dim snowflakes
+  source_prompt_index: 5
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Realistic falling snow effect on a black background
+  prompt_positive: 'Realistic falling snow effect on a black background. The scene clearly exhibits the attribute: snowflakes with bright color.'
+  prompt_negative: 'Realistic falling snow effect on a black background. The scene clearly exhibits the attribute: snowflakes with dark color.'
+  pattern_target: snowflake
+  edit_attribite: snowflakes with bright color
+  edit_attribute: snowflakes with bright color
+  edit_attribute_negative: snowflakes with dark color
+  source_prompt_index: 6
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Swirling snow particles against a solid black background
+  prompt_positive: 'Swirling snow particles against a solid black background. The scene clearly exhibits the attribute: snowflakes with high brightness.'
+  prompt_negative: 'Swirling snow particles against a solid black background. The scene clearly exhibits the attribute: snowflakes with low brightness.'
+  pattern_target: snowflake
+  edit_attribite: snowflakes with high brightness
+  edit_attribute: snowflakes with high brightness
+  edit_attribute_negative: snowflakes with low brightness
+  source_prompt_index: 7
+  source_positive_index: 3
+  source_negative_index: 3
+prefixes:
+- ''

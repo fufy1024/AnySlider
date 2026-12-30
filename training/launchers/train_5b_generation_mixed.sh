@@ -4,7 +4,7 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 model_base="${WAN22_MODEL_BASE:-${WAN_MODEL_ROOT:-/mnt/bn/fufengy-lf/huggingface_models/Wan2.2-TI2V-5B}}"
 output_name="${1:-wan22-ti2v-5b-attribute-generation-mixed}"
-attribute_configs="${ATTRIBUTE_CONFIGS_PATTERN:-${repo_root}/attribute_control/multi-best-attribute-edit/*.yaml}"
+attribute_configs="${ATTRIBUTE_CONFIGS_PATTERN:-${repo_root}/attribute_control/train-attribute/*.yaml}"
 tokenizer_path="${TOKENIZER_PATH:-${model_base}/google/umt5-xxl}"
 t5_path="${T5_PATH:-${model_base}/models_t5_umt5-xxl-enc-bf16.pth.3}"
 vae_path="${VAE_PATH:-${model_base}/Wan2.2_VAE.pth}"

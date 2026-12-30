@@ -1,0 +1,19 @@
+# Consolidated generation config: dynamic__butterfly_wing_speed.yaml
+tag: train-attribute/generation/dynamic/butterfly_wing_speed
+source: Free_Sliders/configs/showcase_attributes/dynamic__butterfly_wing_speed.yaml
+category: dynamic
+attributes:
+- flapping its wings extremely fast
+prompts:
+- prompt_target: A red-and-black butterfly is flapping its wings at a steady pace over a lavender garden, with shallow depth
+    of field and gentle morning light, stable close-up.
+  prompt_positive: A red-and-black butterfly is flapping its wings extremely fast over a lavender garden, with shallow depth
+    of field and gentle morning light, stable close-up.
+  prompt_negative: A red-and-black butterfly is holding its wings almost still over a lavender garden, with shallow depth
+    of field and gentle morning light, stable close-up.
+  pattern_target: red-and-black butterfly
+  edit_attribite: flapping its wings extremely fast
+  edit_attribute: flapping its wings extremely fast
+  edit_attribute_negative: holding its wings almost still
+prefixes:
+- ''

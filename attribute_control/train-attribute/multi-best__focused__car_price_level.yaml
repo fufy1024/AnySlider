@@ -1,0 +1,28 @@
+tag: train-attribute/generation/focused/car_price_level
+source: user-requested realistic solid-color and price augmentation
+category: focused_augmentation
+attributes:
+- expensive luxury vehicle
+prompts:
+- prompt_target: A solid black mid-range sedan with standard trim is parked in a clean studio, stable three-quarter view.
+  prompt_positive: A solid black expensive luxury car with premium sedan proportions, refined chrome trim, and high-end detailing
+    is parked in a clean studio, stable three-quarter view.
+  prompt_negative: A solid black inexpensive economy compact car with basic proportions, simple trim, and minimal detailing
+    is parked in a clean studio, stable three-quarter view.
+  pattern_target: solid black car
+  target_span: solid black car
+  edit_attribite: expensive luxury car
+  edit_attribute: expensive luxury car
+  edit_attribute_negative: inexpensive economy car
+- prompt_target: A solid silver mid-range SUV with standard trim is parked on a clean driveway, stable side view.
+  prompt_positive: A solid silver expensive luxury SUV with premium proportions, refined trim, and high-end detailing is parked
+    on a clean driveway, stable side view.
+  prompt_negative: A solid silver inexpensive entry-level compact SUV with basic proportions, simple trim, and minimal detailing
+    is parked on a clean driveway, stable side view.
+  pattern_target: solid silver SUV
+  target_span: solid silver SUV
+  edit_attribite: expensive luxury SUV
+  edit_attribute: expensive luxury SUV
+  edit_attribute_negative: inexpensive entry-level SUV
+prefixes:
+- ''

@@ -1,0 +1,29 @@
+# Consolidated generation config: abstract__fantasy_degree.yaml
+tag: train-attribute/generation/abstract/fantasy_degree
+source: Free_Sliders/configs/showcase_attributes/abstract__fantasy_degree.yaml
+category: abstract
+attributes:
+- magical and fantastical
+prompts:
+- prompt_target: A forest cottage beside blue flowers and mossy rocks; the scene appears subtly surreal, with soft mist and
+    balanced morning light.
+  prompt_positive: A forest cottage beside blue flowers and mossy rocks; the scene appears magical and fantastical, with soft
+    mist and balanced morning light.
+  prompt_negative: A forest cottage beside blue flowers and mossy rocks; the scene appears ordinary and realistic, with soft
+    mist and balanced morning light.
+  pattern_target: forest cottage
+  edit_attribite: magical and fantastical
+  edit_attribute: magical and fantastical
+  edit_attribute_negative: ordinary and realistic
+- prompt_target: A mountain castle rises above waterfalls and layered cloud, with distant birds and golden dawn light; the
+    scene appears subtly surreal, grand but orderly composition.
+  prompt_positive: A mountain castle rises above waterfalls and layered cloud, with distant birds and golden dawn light; the
+    scene appears magical and fantastical, grand but orderly composition.
+  prompt_negative: A mountain castle rises above waterfalls and layered cloud, with distant birds and golden dawn light; the
+    scene appears ordinary and realistic, grand but orderly composition.
+  pattern_target: mountain castle
+  edit_attribite: magical and fantastical
+  edit_attribute: magical and fantastical
+  edit_attribute_negative: ordinary and realistic
+prefixes:
+- ''

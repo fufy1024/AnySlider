@@ -1,0 +1,109 @@
+# Generated from TokenDial public evaluation prompts and guidance.
+# Every prompt triple preserves the full scene context and changes only the guidance phrase.
+tag: train-attribute/generation/speed/faster
+source: evaluation/guidance/speed/faster.json
+source_prompt_file: evaluation/prompts/speed.txt
+category: speed
+attribute_name: faster
+attributes:
+- faster speed
+- very fast speed
+- fast speed
+negative_attributes:
+- slower speed
+- very slow speed
+- slow speed
+construction: eight_public_scenes_with_verbatim_guidance_attributes
+prompts:
+- prompt_target: A couple, face to face, share a laugh while dancing on isolated background.
+  prompt_positive: 'A couple, face to face, share a laugh while dancing on isolated background. The scene clearly exhibits the attribute: faster
+    speed.'
+  prompt_negative: 'A couple, face to face, share a laugh while dancing on isolated background. The scene clearly exhibits the attribute: slower
+    speed.'
+  pattern_target: speed
+  edit_attribite: faster speed
+  edit_attribute: faster speed
+  edit_attribute_negative: slower speed
+  source_prompt_index: 0
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: A car moving through a forest road with light filtering through the leaves.
+  prompt_positive: 'A car moving through a forest road with light filtering through the leaves. The scene clearly exhibits the attribute: very
+    fast speed.'
+  prompt_negative: 'A car moving through a forest road with light filtering through the leaves. The scene clearly exhibits the attribute: very
+    slow speed.'
+  pattern_target: speed
+  edit_attribite: very fast speed
+  edit_attribute: very fast speed
+  edit_attribute_negative: very slow speed
+  source_prompt_index: 1
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: A candle flame flickering and stretching in slow motion.
+  prompt_positive: 'A candle flame flickering and stretching in slow motion. The scene clearly exhibits the attribute: fast speed.'
+  prompt_negative: 'A candle flame flickering and stretching in slow motion. The scene clearly exhibits the attribute: slow speed.'
+  pattern_target: speed
+  edit_attribite: fast speed
+  edit_attribute: fast speed
+  edit_attribute_negative: slow speed
+  source_prompt_index: 2
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Coffee swirling inside a cup as cream is added, in smooth slow motion.
+  prompt_positive: 'Coffee swirling inside a cup as cream is added, in smooth slow motion. The scene clearly exhibits the attribute: faster speed.'
+  prompt_negative: 'Coffee swirling inside a cup as cream is added, in smooth slow motion. The scene clearly exhibits the attribute: slower speed.'
+  pattern_target: speed
+  edit_attribite: faster speed
+  edit_attribute: faster speed
+  edit_attribute_negative: slower speed
+  source_prompt_index: 3
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Dramatic plume of white smoke erupting from chimney, turbulent roiling clouds stretching across cold winter air, 4K capture
+  prompt_positive: 'Dramatic plume of white smoke erupting from chimney, turbulent roiling clouds stretching across cold winter air, 4K capture.
+    The scene clearly exhibits the attribute: very fast speed.'
+  prompt_negative: 'Dramatic plume of white smoke erupting from chimney, turbulent roiling clouds stretching across cold winter air, 4K capture.
+    The scene clearly exhibits the attribute: very slow speed.'
+  pattern_target: speed
+  edit_attribite: very fast speed
+  edit_attribute: very fast speed
+  edit_attribute_negative: very slow speed
+  source_prompt_index: 4
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: A writer at a desk looks up from their typewriter with a flash of inspiration on isolated background.
+  prompt_positive: 'A writer at a desk looks up from their typewriter with a flash of inspiration on isolated background. The scene clearly exhibits
+    the attribute: fast speed.'
+  prompt_negative: 'A writer at a desk looks up from their typewriter with a flash of inspiration on isolated background. The scene clearly exhibits
+    the attribute: slow speed.'
+  pattern_target: speed
+  edit_attribite: fast speed
+  edit_attribute: fast speed
+  edit_attribute_negative: slow speed
+  source_prompt_index: 5
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: A car moving past a field of tall golden grass under a clear sky.
+  prompt_positive: 'A car moving past a field of tall golden grass under a clear sky. The scene clearly exhibits the attribute: faster speed.'
+  prompt_negative: 'A car moving past a field of tall golden grass under a clear sky. The scene clearly exhibits the attribute: slower speed.'
+  pattern_target: speed
+  edit_attribite: faster speed
+  edit_attribute: faster speed
+  edit_attribute_negative: slower speed
+  source_prompt_index: 6
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Colored ink swirling in clear water, branching plumes and soft gradients, 4K
+  prompt_positive: 'Colored ink swirling in clear water, branching plumes and soft gradients, 4K. The scene clearly exhibits the attribute: very
+    fast speed.'
+  prompt_negative: 'Colored ink swirling in clear water, branching plumes and soft gradients, 4K. The scene clearly exhibits the attribute: very
+    slow speed.'
+  pattern_target: speed
+  edit_attribite: very fast speed
+  edit_attribute: very fast speed
+  edit_attribute_negative: very slow speed
+  source_prompt_index: 7
+  source_positive_index: 1
+  source_negative_index: 1
+prefixes:
+- ''

@@ -1,0 +1,117 @@
+# Generated from TokenDial public evaluation prompts and guidance.
+# Every prompt triple preserves the full scene context and changes only the guidance phrase.
+tag: train-attribute/generation/water_splash/more_droplet
+source: evaluation/guidance/water_splash/more_droplet.json
+source_prompt_file: evaluation/prompts/water_splash.txt
+category: water_splash
+attribute_name: more_droplet
+attributes:
+- water splashes with more droplets
+- many water droplets
+- a lot of splash droplets
+- very dense water droplets
+- extremely dense water droplets
+negative_attributes:
+- water splashes with no droplets
+- very few water droplets
+- very sparse water droplets
+construction: eight_public_scenes_with_verbatim_guidance_attributes
+prompts:
+- prompt_target: Water splashes on a dark background, droplets bursting outward, 4K
+  prompt_positive: 'Water splashes on a dark background, droplets bursting outward, 4K. The scene clearly exhibits the attribute: water splashes
+    with more droplets.'
+  prompt_negative: 'Water splashes on a dark background, droplets bursting outward, 4K. The scene clearly exhibits the attribute: water splashes
+    with no droplets.'
+  pattern_target: water splash
+  edit_attribite: water splashes with more droplets
+  edit_attribute: water splashes with more droplets
+  edit_attribute_negative: water splashes with no droplets
+  source_prompt_index: 0
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Close-up water splashes hitting a surface, droplets and ripples in slow motion, macro HD
+  prompt_positive: 'Close-up water splashes hitting a surface, droplets and ripples in slow motion, macro HD. The scene clearly exhibits the attribute:
+    many water droplets.'
+  prompt_negative: 'Close-up water splashes hitting a surface, droplets and ripples in slow motion, macro HD. The scene clearly exhibits the attribute:
+    very few water droplets.'
+  pattern_target: water splash
+  edit_attribite: many water droplets
+  edit_attribute: many water droplets
+  edit_attribute_negative: very few water droplets
+  source_prompt_index: 1
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Water splashes rising from a pool surface, droplets arcing through the air, cinematic 4K
+  prompt_positive: 'Water splashes rising from a pool surface, droplets arcing through the air, cinematic 4K. The scene clearly exhibits the attribute:
+    a lot of splash droplets.'
+  prompt_negative: 'Water splashes rising from a pool surface, droplets arcing through the air, cinematic 4K. The scene clearly exhibits the attribute:
+    very sparse water droplets.'
+  pattern_target: water splash
+  edit_attribite: a lot of splash droplets
+  edit_attribute: a lot of splash droplets
+  edit_attribute_negative: very sparse water droplets
+  source_prompt_index: 2
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Slow-motion water splashes with suspended droplets, clean studio shot, HD
+  prompt_positive: 'Slow-motion water splashes with suspended droplets, clean studio shot, HD. The scene clearly exhibits the attribute: very
+    dense water droplets.'
+  prompt_negative: 'Slow-motion water splashes with suspended droplets, clean studio shot, HD. The scene clearly exhibits the attribute: water
+    splashes with no droplets.'
+  pattern_target: water splash
+  edit_attribite: very dense water droplets
+  edit_attribute: very dense water droplets
+  edit_attribute_negative: water splashes with no droplets
+  source_prompt_index: 3
+  source_positive_index: 3
+  source_negative_index: 0
+- prompt_target: Water splashes against black background, droplets scattering and falling, seamless 4K loop
+  prompt_positive: 'Water splashes against black background, droplets scattering and falling, seamless 4K loop. The scene clearly exhibits the
+    attribute: extremely dense water droplets.'
+  prompt_negative: 'Water splashes against black background, droplets scattering and falling, seamless 4K loop. The scene clearly exhibits the
+    attribute: very few water droplets.'
+  pattern_target: water splash
+  edit_attribite: extremely dense water droplets
+  edit_attribute: extremely dense water droplets
+  edit_attribute_negative: very few water droplets
+  source_prompt_index: 4
+  source_positive_index: 4
+  source_negative_index: 1
+- prompt_target: Water splashes from a falling drop into clear water, crown splash shape, 4K
+  prompt_positive: 'Water splashes from a falling drop into clear water, crown splash shape, 4K. The scene clearly exhibits the attribute: water
+    splashes with more droplets.'
+  prompt_negative: 'Water splashes from a falling drop into clear water, crown splash shape, 4K. The scene clearly exhibits the attribute: very
+    sparse water droplets.'
+  pattern_target: water splash
+  edit_attribite: water splashes with more droplets
+  edit_attribute: water splashes with more droplets
+  edit_attribute_negative: very sparse water droplets
+  source_prompt_index: 5
+  source_positive_index: 0
+  source_negative_index: 2
+- prompt_target: Water splashes colliding streams, droplets breaking apart midair, cinematic HD
+  prompt_positive: 'Water splashes colliding streams, droplets breaking apart midair, cinematic HD. The scene clearly exhibits the attribute:
+    many water droplets.'
+  prompt_negative: 'Water splashes colliding streams, droplets breaking apart midair, cinematic HD. The scene clearly exhibits the attribute:
+    water splashes with no droplets.'
+  pattern_target: water splash
+  edit_attribite: many water droplets
+  edit_attribute: many water droplets
+  edit_attribute_negative: water splashes with no droplets
+  source_prompt_index: 6
+  source_positive_index: 1
+  source_negative_index: 0
+- prompt_target: Water splashes across the frame, droplets and mist drifting, 4K capture
+  prompt_positive: 'Water splashes across the frame, droplets and mist drifting, 4K capture. The scene clearly exhibits the attribute: a lot of
+    splash droplets.'
+  prompt_negative: 'Water splashes across the frame, droplets and mist drifting, 4K capture. The scene clearly exhibits the attribute: very few
+    water droplets.'
+  pattern_target: water splash
+  edit_attribite: a lot of splash droplets
+  edit_attribute: a lot of splash droplets
+  edit_attribute_negative: very few water droplets
+  source_prompt_index: 7
+  source_positive_index: 2
+  source_negative_index: 1
+prefixes:
+- ''

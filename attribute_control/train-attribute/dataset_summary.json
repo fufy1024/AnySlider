@@ -1,0 +1,31 @@
+{
+  "dataset": "train-attribute",
+  "sources": {
+    "generation": {
+      "attribute_configs": 87,
+      "prompt_cases": 506,
+      "original_source_video_cases": 0,
+      "source_video_policy": "generate_with_wan"
+    },
+    "editing": {
+      "attribute_configs": 40,
+      "prompt_cases": 260,
+      "original_source_video_cases": 260,
+      "source_video_policy": "retain_original_and_reuse_wan_cache"
+    }
+  },
+  "totals": {
+    "attribute_configs": 127,
+    "prompt_cases": 766,
+    "original_source_video_cases": 260,
+    "wan_generated_source_video_cases_needed": 506
+  },
+  "wan_generation": {
+    "model": "Wan2.1-T2V-1.3B",
+    "height": 480,
+    "width": 832,
+    "num_frames": 41,
+    "num_inference_steps": 50,
+    "note": "Training loaders may resize these clips for other Wan backbones."
+  }
+}

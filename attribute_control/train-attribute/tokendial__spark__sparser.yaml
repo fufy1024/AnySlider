@@ -1,0 +1,115 @@
+# Generated from TokenDial public evaluation prompts and guidance.
+# Every prompt triple preserves the full scene context and changes only the guidance phrase.
+tag: train-attribute/generation/spark/sparser
+source: evaluation/guidance/spark/sparser.json
+source_prompt_file: evaluation/prompts/spark.txt
+category: spark
+attribute_name: sparser
+attributes:
+- very sparse sparks
+- only a few sparks
+- rare sparks
+negative_attributes:
+- very dense sparks
+- a lot of sparks flying
+- a dense shower of sparks
+construction: eight_public_scenes_with_verbatim_guidance_attributes
+prompts:
+- prompt_target: Sparks flying through the air against a black background, small bright particles drifting, 4K
+  prompt_positive: 'Sparks flying through the air against a black background, small bright particles drifting, 4K. The scene clearly exhibits
+    the attribute: very sparse sparks.'
+  prompt_negative: 'Sparks flying through the air against a black background, small bright particles drifting, 4K. The scene clearly exhibits
+    the attribute: very dense sparks.'
+  pattern_target: spark
+  edit_attribite: very sparse sparks
+  edit_attribute: very sparse sparks
+  edit_attribute_negative: very dense sparks
+  source_prompt_index: 0
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Sparks scattering outward from a single point, particles spreading and fading, seamless HD loop
+  prompt_positive: 'Sparks scattering outward from a single point, particles spreading and fading, seamless HD loop. The scene clearly exhibits
+    the attribute: only a few sparks.'
+  prompt_negative: 'Sparks scattering outward from a single point, particles spreading and fading, seamless HD loop. The scene clearly exhibits
+    the attribute: a lot of sparks flying.'
+  pattern_target: spark
+  edit_attribite: only a few sparks
+  edit_attribute: only a few sparks
+  edit_attribute_negative: a lot of sparks flying
+  source_prompt_index: 1
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Slow-motion sparks shower, bright particles moving across the frame, cinematic 4K
+  prompt_positive: 'Slow-motion sparks shower, bright particles moving across the frame, cinematic 4K. The scene clearly exhibits the attribute:
+    rare sparks.'
+  prompt_negative: 'Slow-motion sparks shower, bright particles moving across the frame, cinematic 4K. The scene clearly exhibits the attribute:
+    a dense shower of sparks.'
+  pattern_target: spark
+  edit_attribite: rare sparks
+  edit_attribute: rare sparks
+  edit_attribute_negative: a dense shower of sparks
+  source_prompt_index: 2
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Close-up sparks streaks and tiny particles in midair, isolated on black, macro HD
+  prompt_positive: 'Close-up sparks streaks and tiny particles in midair, isolated on black, macro HD. The scene clearly exhibits the attribute:
+    very sparse sparks.'
+  prompt_negative: 'Close-up sparks streaks and tiny particles in midair, isolated on black, macro HD. The scene clearly exhibits the attribute:
+    very dense sparks.'
+  pattern_target: spark
+  edit_attribite: very sparse sparks
+  edit_attribute: very sparse sparks
+  edit_attribute_negative: very dense sparks
+  source_prompt_index: 3
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Sparks drifting upward and sideways in a dark scene, floating particles and faint trails, 4K
+  prompt_positive: 'Sparks drifting upward and sideways in a dark scene, floating particles and faint trails, 4K. The scene clearly exhibits the
+    attribute: only a few sparks.'
+  prompt_negative: 'Sparks drifting upward and sideways in a dark scene, floating particles and faint trails, 4K. The scene clearly exhibits the
+    attribute: a lot of sparks flying.'
+  pattern_target: spark
+  edit_attribite: only a few sparks
+  edit_attribute: only a few sparks
+  edit_attribute_negative: a lot of sparks flying
+  source_prompt_index: 4
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Sparks moving across the frame under studio lighting, isolated background, HD
+  prompt_positive: 'Sparks moving across the frame under studio lighting, isolated background, HD. The scene clearly exhibits the attribute: rare
+    sparks.'
+  prompt_negative: 'Sparks moving across the frame under studio lighting, isolated background, HD. The scene clearly exhibits the attribute: a
+    dense shower of sparks.'
+  pattern_target: spark
+  edit_attribite: rare sparks
+  edit_attribute: rare sparks
+  edit_attribute_negative: a dense shower of sparks
+  source_prompt_index: 5
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Sparks burst and then settle into drifting particles, clean dark backdrop, cinematic HD
+  prompt_positive: 'Sparks burst and then settle into drifting particles, clean dark backdrop, cinematic HD. The scene clearly exhibits the attribute:
+    very sparse sparks.'
+  prompt_negative: 'Sparks burst and then settle into drifting particles, clean dark backdrop, cinematic HD. The scene clearly exhibits the attribute:
+    very dense sparks.'
+  pattern_target: spark
+  edit_attribite: very sparse sparks
+  edit_attribute: very sparse sparks
+  edit_attribute_negative: very dense sparks
+  source_prompt_index: 6
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Sparks shower in front of a dark background, particles crossing the frame, 4K capture
+  prompt_positive: 'Sparks shower in front of a dark background, particles crossing the frame, 4K capture. The scene clearly exhibits the attribute:
+    only a few sparks.'
+  prompt_negative: 'Sparks shower in front of a dark background, particles crossing the frame, 4K capture. The scene clearly exhibits the attribute:
+    a lot of sparks flying.'
+  pattern_target: spark
+  edit_attribite: only a few sparks
+  edit_attribute: only a few sparks
+  edit_attribute_negative: a lot of sparks flying
+  source_prompt_index: 7
+  source_positive_index: 1
+  source_negative_index: 1
+prefixes:
+- ''

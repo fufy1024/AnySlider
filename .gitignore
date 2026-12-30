@@ -3,6 +3,7 @@ AnySlider-Bench/
 anyslider/
 
 # Local model checkpoints and downloaded weights.
+.models/
 models/
 *.safetensors
 *.ckpt

@@ -1,0 +1,16 @@
+# Consolidated generation config: dynamic__flame_intensity.yaml
+tag: train-attribute/generation/dynamic/flame_intensity
+source: Free_Sliders/configs/showcase_attributes/dynamic__flame_intensity.yaml
+category: dynamic
+attributes:
+- large roaring flames surge upward
+prompts:
+- prompt_target: A black iron fireplace glows as medium steady flames burn in a simple cabin, uncluttered composition.
+  prompt_positive: A black iron fireplace glows as large roaring flames surge upward in a simple cabin, uncluttered composition.
+  prompt_negative: A black iron fireplace glows as tiny low flames flicker softly in a simple cabin, uncluttered composition.
+  pattern_target: black iron fireplace
+  edit_attribite: large roaring flames surge upward
+  edit_attribute: large roaring flames surge upward
+  edit_attribute_negative: tiny low flames flicker softly
+prefixes:
+- ''

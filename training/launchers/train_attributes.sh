@@ -22,7 +22,7 @@ if (( nproc_per_node > 1 )); then
   launch_args+=(--multi_gpu)
 fi
 
-attribute_configs="${ATTRIBUTE_CONFIGS_PATTERN:-${repo_root}/attribute_control/multi-tokendial-1201/*.yaml}"
+attribute_configs="${ATTRIBUTE_CONFIGS_PATTERN:-${repo_root}/attribute_control/train-attribute/*.yaml}"
 height="${HEIGHT:-480}"
 width="${WIDTH:-832}"
 num_frames="${NUM_FRAMES:-41}"
@@ -129,7 +129,7 @@ accelerate launch "${launch_args[@]}" \
   training/core/train_gen_edit.py \
   --variant "${variant}" \
   --attribute_configs "${attribute_configs}" \
-  --dataset_base_path data/example_video_dataset \
+  --dataset_base_path "${DATASET_BASE_PATH:-${repo_root}/attribute_control/train-attribute}" \
   --height "${height}" \
   --width "${width}" \
   --num_frames "${num_frames}" \

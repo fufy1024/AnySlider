@@ -1,0 +1,49 @@
+tag: train-attribute/generation/focused/water_waviness
+source: user-requested focused augmentation
+category: focused_augmentation
+attributes:
+- violently churning water with towering waves
+prompts:
+- prompt_target: A large white sailboat occupies most of the foreground and center frame on gently rippling water, close cinematic
+    view.
+  prompt_positive: A large white sailboat occupies most of the foreground and center frame on violently churning water with
+    towering waves, close cinematic view.
+  prompt_negative: A large white sailboat occupies most of the foreground and center frame on perfectly calm glassy water,
+    close cinematic view.
+  pattern_target: large white sailboat
+  target_span: large white sailboat
+  edit_attribite: violently churning water with towering waves
+  edit_attribute: violently churning water with towering waves
+  edit_attribute_negative: perfectly calm glassy water
+- prompt_target: A detailed wooden sailboat fills most of the frame, its hull and sails clearly visible above gently rippling
+    coastal water.
+  prompt_positive: A detailed wooden sailboat fills most of the frame, its hull and sails clearly visible above violently churning
+    water with towering waves along the coast.
+  prompt_negative: A detailed wooden sailboat fills most of the frame, its hull and sails clearly visible above perfectly
+    calm glassy coastal water.
+  pattern_target: large wooden sailboat
+  target_span: large wooden sailboat
+  edit_attribite: violently churning water with towering waves
+  edit_attribute: violently churning water with towering waves
+  edit_attribute_negative: perfectly calm glassy water
+- prompt_target: A tall white lighthouse dominates the foreground above gently rippling coastal water, stable wide composition.
+  prompt_positive: A tall white lighthouse dominates the foreground above violently churning water with towering waves along the
+    coast, stable wide composition.
+  prompt_negative: A tall white lighthouse dominates the foreground above perfectly calm glassy coastal water, stable wide
+    composition.
+  pattern_target: white lighthouse
+  target_span: white lighthouse
+  edit_attribite: violently churning water with towering waves
+  edit_attribute: violently churning water with towering waves
+  edit_attribute_negative: perfectly calm glassy water
+- prompt_target: A stone lighthouse occupies the central frame beside gently rippling sea water under restrained daylight.
+  prompt_positive: A stone lighthouse occupies the central frame beside violently churning water with towering waves under restrained
+    daylight.
+  prompt_negative: A stone lighthouse occupies the central frame beside perfectly calm glassy sea water under restrained daylight.
+  pattern_target: stone lighthouse
+  target_span: stone lighthouse
+  edit_attribite: violently churning water with towering waves
+  edit_attribute: violently churning water with towering waves
+  edit_attribute_negative: perfectly calm glassy water
+prefixes:
+- ''

@@ -1,0 +1,16 @@
+# Consolidated generation config: static__body_build.yaml
+tag: train-attribute/generation/static/body_build
+source: Free_Sliders/configs/showcase_attributes/static__body_build.yaml
+category: static
+attributes:
+- round and chubby
+prompts:
+- prompt_target: A average-bodied orange cat sits on a white cushion, clean studio background.
+  prompt_positive: A round and chubby orange cat sits on a white cushion, clean studio background.
+  prompt_negative: A slim-bodied orange cat sits on a white cushion, clean studio background.
+  pattern_target: orange cat
+  edit_attribite: round and chubby
+  edit_attribute: round and chubby
+  edit_attribute_negative: slim-bodied
+prefixes:
+- ''

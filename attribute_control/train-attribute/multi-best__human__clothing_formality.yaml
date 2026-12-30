@@ -1,0 +1,24 @@
+# Consolidated generation config: human__clothing_formality.yaml
+tag: train-attribute/generation/human/clothing_formality
+source: Free_Sliders/configs/showcase_attributes/human__clothing_formality.yaml
+category: human
+attributes:
+- highly formal tailored clothing
+prompts:
+- prompt_target: An adult person wears smart-casual clothing against a clean light-gray studio background, full-body portrait.
+  prompt_positive: An adult person wears highly formal tailored clothing against a clean light-gray studio background, full-body
+    portrait.
+  prompt_negative: An adult person wears relaxed casual clothing against a clean light-gray studio background, full-body portrait.
+  pattern_target: adult person
+  edit_attribite: highly formal tailored clothing
+  edit_attribute: highly formal tailored clothing
+  edit_attribute_negative: relaxed casual clothing
+- prompt_target: An adult woman wears smart-casual clothing beside a plain blue wall, balanced fashion photograph.
+  prompt_positive: An adult woman wears highly formal tailored clothing beside a plain blue wall, balanced fashion photograph.
+  prompt_negative: An adult woman wears relaxed casual clothing beside a plain blue wall, balanced fashion photograph.
+  pattern_target: adult woman
+  edit_attribite: highly formal tailored clothing
+  edit_attribute: highly formal tailored clothing
+  edit_attribute_negative: relaxed casual clothing
+prefixes:
+- ''

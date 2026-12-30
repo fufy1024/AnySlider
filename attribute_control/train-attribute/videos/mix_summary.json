@@ -1,0 +1,14 @@
+{
+  "dataset_root": "attribute_control/train-attribute",
+  "prompt_cases": 766,
+  "source_kind_counts": {
+    "generated": 766,
+    "original": 260
+  },
+  "generated_source_less_cases": 506,
+  "manifest": "attribute_control/train-attribute/videos/manifest.jsonl",
+  "wan_generated_root": "attribute_control/train-attribute/videos/generated_wan21",
+  "edit_generated_root": "models/<run-name>/generated_source_videos",
+  "reused_edit_generated_cases": 260,
+  "edit_original_cases": 260
+}

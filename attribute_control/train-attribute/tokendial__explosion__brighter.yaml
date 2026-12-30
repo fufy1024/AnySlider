@@ -1,0 +1,117 @@
+# Generated from TokenDial public evaluation prompts and guidance.
+# Every prompt triple preserves the full scene context and changes only the guidance phrase.
+tag: train-attribute/generation/explosion/brighter
+source: evaluation/guidance/explosion/brighter.json
+source_prompt_file: evaluation/prompts/fire_explosion.txt
+category: explosion
+attribute_name: brighter
+attributes:
+- bright fireball explosion
+- very bright fireball explosion
+- fireball explosion with high brightness
+- intense bright fireball
+negative_attributes:
+- dim fireball explosion
+- very dim fireball explosion
+- fireball explosion with low brightness
+- weak dim fireball
+construction: eight_public_scenes_with_verbatim_guidance_attributes
+prompts:
+- prompt_target: Fire explosion erupting in open space, bright blast and expanding flames, 4K
+  prompt_positive: 'Fire explosion erupting in open space, bright blast and expanding flames, 4K. The scene clearly exhibits the attribute: bright
+    fireball explosion.'
+  prompt_negative: 'Fire explosion erupting in open space, bright blast and expanding flames, 4K. The scene clearly exhibits the attribute: dim
+    fireball explosion.'
+  pattern_target: explosion
+  edit_attribite: bright fireball explosion
+  edit_attribute: bright fireball explosion
+  edit_attribute_negative: dim fireball explosion
+  source_prompt_index: 0
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Fire explosion burst against a dark background, expanding fireball and fading glow, HD
+  prompt_positive: 'Fire explosion burst against a dark background, expanding fireball and fading glow, HD. The scene clearly exhibits the attribute:
+    very bright fireball explosion.'
+  prompt_negative: 'Fire explosion burst against a dark background, expanding fireball and fading glow, HD. The scene clearly exhibits the attribute:
+    very dim fireball explosion.'
+  pattern_target: explosion
+  edit_attribite: very bright fireball explosion
+  edit_attribute: very bright fireball explosion
+  edit_attribute_negative: very dim fireball explosion
+  source_prompt_index: 1
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Slow-motion fire explosion bloom, expanding flame front and heat haze, cinematic 4K
+  prompt_positive: 'Slow-motion fire explosion bloom, expanding flame front and heat haze, cinematic 4K. The scene clearly exhibits the attribute:
+    fireball explosion with high brightness.'
+  prompt_negative: 'Slow-motion fire explosion bloom, expanding flame front and heat haze, cinematic 4K. The scene clearly exhibits the attribute:
+    fireball explosion with low brightness.'
+  pattern_target: explosion
+  edit_attribite: fireball explosion with high brightness
+  edit_attribute: fireball explosion with high brightness
+  edit_attribute_negative: fireball explosion with low brightness
+  source_prompt_index: 2
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Fire explosion ignition and expansion, bright core and outward flames, seamless HD loop
+  prompt_positive: 'Fire explosion ignition and expansion, bright core and outward flames, seamless HD loop. The scene clearly exhibits the attribute:
+    intense bright fireball.'
+  prompt_negative: 'Fire explosion ignition and expansion, bright core and outward flames, seamless HD loop. The scene clearly exhibits the attribute:
+    weak dim fireball.'
+  pattern_target: explosion
+  edit_attribite: intense bright fireball
+  edit_attribute: intense bright fireball
+  edit_attribute_negative: weak dim fireball
+  source_prompt_index: 3
+  source_positive_index: 3
+  source_negative_index: 3
+- prompt_target: Fire explosion in a controlled setting, flame ball forming then dissipating, 4K capture
+  prompt_positive: 'Fire explosion in a controlled setting, flame ball forming then dissipating, 4K capture. The scene clearly exhibits the attribute:
+    bright fireball explosion.'
+  prompt_negative: 'Fire explosion in a controlled setting, flame ball forming then dissipating, 4K capture. The scene clearly exhibits the attribute:
+    dim fireball explosion.'
+  pattern_target: explosion
+  edit_attribite: bright fireball explosion
+  edit_attribute: bright fireball explosion
+  edit_attribute_negative: dim fireball explosion
+  source_prompt_index: 4
+  source_positive_index: 0
+  source_negative_index: 0
+- prompt_target: Close-up fire explosion fireball, detailed flame textures and glowing edges, HD
+  prompt_positive: 'Close-up fire explosion fireball, detailed flame textures and glowing edges, HD. The scene clearly exhibits the attribute:
+    very bright fireball explosion.'
+  prompt_negative: 'Close-up fire explosion fireball, detailed flame textures and glowing edges, HD. The scene clearly exhibits the attribute:
+    very dim fireball explosion.'
+  pattern_target: explosion
+  edit_attribite: very bright fireball explosion
+  edit_attribute: very bright fireball explosion
+  edit_attribute_negative: very dim fireball explosion
+  source_prompt_index: 5
+  source_positive_index: 1
+  source_negative_index: 1
+- prompt_target: Fire explosion blast with rising flames and drifting smoke, dark backdrop, cinematic 4K
+  prompt_positive: 'Fire explosion blast with rising flames and drifting smoke, dark backdrop, cinematic 4K. The scene clearly exhibits the attribute:
+    fireball explosion with high brightness.'
+  prompt_negative: 'Fire explosion blast with rising flames and drifting smoke, dark backdrop, cinematic 4K. The scene clearly exhibits the attribute:
+    fireball explosion with low brightness.'
+  pattern_target: explosion
+  edit_attribite: fireball explosion with high brightness
+  edit_attribute: fireball explosion with high brightness
+  edit_attribute_negative: fireball explosion with low brightness
+  source_prompt_index: 6
+  source_positive_index: 2
+  source_negative_index: 2
+- prompt_target: Fire explosion expanding outward and fading, isolated on black background, HD
+  prompt_positive: 'Fire explosion expanding outward and fading, isolated on black background, HD. The scene clearly exhibits the attribute: intense
+    bright fireball.'
+  prompt_negative: 'Fire explosion expanding outward and fading, isolated on black background, HD. The scene clearly exhibits the attribute: weak
+    dim fireball.'
+  pattern_target: explosion
+  edit_attribite: intense bright fireball
+  edit_attribute: intense bright fireball
+  edit_attribute_negative: weak dim fireball
+  source_prompt_index: 7
+  source_positive_index: 3
+  source_negative_index: 3
+prefixes:
+- ''

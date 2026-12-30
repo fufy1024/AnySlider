@@ -28,7 +28,7 @@ python evaluation/evaluate.py \
   --cases configs/cases/attribute_generation.yaml \
   --resource-root evaluation/resources \
   --out-dir evaluation_results/generation \
-  --model-scales 0 1 2 3 4
+  --model-scales -4 -2 0 2 4
 ```
 
 Expected layout is the output of `inference/generate.py`, containing
@@ -37,14 +37,31 @@ Expected layout is the output of `inference/generate.py`, containing
 
 ### AnySlider-Bench edit benchmark
 
-`AnySlider-Bench/` is the real-video editing benchmark shipped with this
-repository. The current `attribute_control/multi-edit-benchmark-1208/` configs
+`AnySlider-Bench/` is the separately maintained real-video editing benchmark,
+available from the [ffy2000/AnySlider-bench Hugging Face Dataset](https://huggingface.co/datasets/ffy2000/AnySlider-bench).
+Download it to the default repository-local location, or choose another path
+with `ANYSLIDER_BENCH_ROOT`:
+
+```bash
+export ANYSLIDER_ROOT="${ANYSLIDER_ROOT:-$(pwd)}"
+export ANYSLIDER_BENCH_ROOT="${ANYSLIDER_BENCH_ROOT:-$ANYSLIDER_ROOT/AnySlider-Bench}"
+hf download ffy2000/AnySlider-bench \
+  --repo-type dataset \
+  --local-dir "$ANYSLIDER_BENCH_ROOT"
+```
+
+Pass the same directory to inference with `--benchmark_root` when it is not
+the default path. The current `attribute_control/train-attribute/` configs
 expand its 40 attributes and 40 source videos into 200 cases. Run
 `inference/edit.py --source_mode benchmark` first; it writes one
 `case_manifest.json` per case and records a normalized copy of the source video.
 
 ```bash
-EDIT_VIDEO_ROOT="$PWD/results/attribute_edit/wan22-ti2v-5b-multi-edit-benchmark-1208-gen25-original75/epoch-100/token_level_flowedit"
+# Replace <checkpoint-file> with the checkpoint produced by the training command.
+export EDIT_TRAIN_OUTPUT_ROOT="${EDIT_TRAIN_OUTPUT_ROOT:-$PWD/models/train_attribute_lora_multi-1216}"
+export EDIT_TRAIN_RUN_NAME="${EDIT_TRAIN_RUN_NAME:-wan22-ti2v-5b-train-attribute}"
+export CHECKPOINT="${CHECKPOINT:-$EDIT_TRAIN_OUTPUT_ROOT/$EDIT_TRAIN_RUN_NAME/<checkpoint-file>.safetensors}"
+export EDIT_VIDEO_ROOT="$PWD/results/attribute_edit/$(basename "$(dirname "$CHECKPOINT")")/$(basename "$CHECKPOINT" .safetensors)/token_level_flowedit"
 python evaluation/evaluate.py \
   --type edit \
   --video-root "$EDIT_VIDEO_ROOT" \
@@ -53,7 +70,7 @@ python evaluation/evaluate.py \
   --reference-mode source \
   --guidance-mode manifest \
   --quality-prompt edit \
-  --model-scales -4 -2 0 1 2 3 4 \
+  --model-scales -4 -2 0 2 4 \
   --skip-viclip
 ```
 

@@ -1,0 +1,118 @@
+tag: train-attribute/edit/person/more_frequent_blinking
+source: AnySlider-Bench/instructions.md
+category: person
+attribute_name: more_frequent_blinking
+attribute_label: More frequent blinking
+attributes:
+- the featured person blinks much more often
+mild_positive_attributes:
+- the featured person blinks slightly more often
+mild_negative_attributes:
+- the featured person blinks slightly less often
+negative_attributes:
+- the featured person blinks much less often
+intensities:
+- -4
+- -2
+- 0
+- 2
+- 4
+construction: real_video_cross_product_with_five_level_descriptive_prompts
+prompts:
+- source_video_id: C01_01_ive_short_0326
+  source_video: AnySlider-Bench/tv2v-priority-originals/adult_people_priority/C01_01_ive_short_0326.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/adult_people_priority/C01_01_ive_short_0326.mp4
+  source_video_sha256: c5fd09f571bae4a5024ae4cbe90e523682dfdac0365d04cc3eefd9136e785cc4
+  source_video_frames: 63
+  caption_source: representative_frame_at_0.5s
+  prompt_context: A bespectacled man is shown in close-up indoors against a softly blurred background.
+  prompt_negative: A bespectacled man is shown in close-up indoors against a softly blurred background, while the featured person blinks much less often.
+  prompt_negative_mild: A bespectacled man is shown in close-up indoors against a softly blurred background, while the featured person blinks slightly less often.
+  prompt_target: A bespectacled man is shown in close-up indoors against a softly blurred background.
+  prompt_positive_mild: A bespectacled man is shown in close-up indoors against a softly blurred background, while the featured person blinks slightly more often.
+  prompt_positive: A bespectacled man is shown in close-up indoors against a softly blurred background, while the featured person blinks much more often.
+  pattern_target: person
+  edit_attribite: the featured person blinks much more often
+  edit_attribute: the featured person blinks much more often
+  edit_attribute_positive_mild: the featured person blinks slightly more often
+  edit_attribute_negative_mild: the featured person blinks slightly less often
+  edit_attribute_negative: the featured person blinks much less often
+  source_prompt_index: 0
+- source_video_id: C02_01_ive_short_0309
+  source_video: AnySlider-Bench/tv2v-priority-originals/adult_people_priority/C02_01_ive_short_0309.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/adult_people_priority/C02_01_ive_short_0309.mp4
+  source_video_sha256: 3a966fc6606a7e0b81c214b616e58616836b3b525c0fc048681d86f85344f6bd
+  source_video_frames: 60
+  caption_source: representative_frame_at_0.5s
+  prompt_context: A woman in a white top faces another person indoors near a glass doorway.
+  prompt_negative: A woman in a white top faces another person indoors near a glass doorway, while the featured person blinks much less often.
+  prompt_negative_mild: A woman in a white top faces another person indoors near a glass doorway, while the featured person blinks slightly less often.
+  prompt_target: A woman in a white top faces another person indoors near a glass doorway.
+  prompt_positive_mild: A woman in a white top faces another person indoors near a glass doorway, while the featured person blinks slightly more often.
+  prompt_positive: A woman in a white top faces another person indoors near a glass doorway, while the featured person blinks much more often.
+  pattern_target: person
+  edit_attribite: the featured person blinks much more often
+  edit_attribute: the featured person blinks much more often
+  edit_attribute_positive_mild: the featured person blinks slightly more often
+  edit_attribute_negative_mild: the featured person blinks slightly less often
+  edit_attribute_negative: the featured person blinks much less often
+  source_prompt_index: 1
+- source_video_id: C02_02_ive_short_0085
+  source_video: AnySlider-Bench/tv2v-priority-originals/adult_people_priority/C02_02_ive_short_0085.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/adult_people_priority/C02_02_ive_short_0085.mp4
+  source_video_sha256: 6aa6efcc486a1d0c3af5d416c5c0ec658f4e17bdf619c3cbdb3ea67ae4f014ac
+  source_video_frames: 69
+  caption_source: representative_frame_at_0.5s
+  prompt_context: A woman holding a white cup turns toward someone inside a bright modern room.
+  prompt_negative: A woman holding a white cup turns toward someone inside a bright modern room, while the featured person blinks much less often.
+  prompt_negative_mild: A woman holding a white cup turns toward someone inside a bright modern room, while the featured person blinks slightly less often.
+  prompt_target: A woman holding a white cup turns toward someone inside a bright modern room.
+  prompt_positive_mild: A woman holding a white cup turns toward someone inside a bright modern room, while the featured person blinks slightly more often.
+  prompt_positive: A woman holding a white cup turns toward someone inside a bright modern room, while the featured person blinks much more often.
+  pattern_target: person
+  edit_attribite: the featured person blinks much more often
+  edit_attribute: the featured person blinks much more often
+  edit_attribute_positive_mild: the featured person blinks slightly more often
+  edit_attribute_negative_mild: the featured person blinks slightly less often
+  edit_attribute_negative: the featured person blinks much less often
+  source_prompt_index: 2
+- source_video_id: person_E203_bearded_man_with_glasses
+  source_video: AnySlider-Bench/tv2v-priority-originals/adult_people_priority/person_E203_bearded_man_with_glasses.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/adult_people_priority/person_E203_bearded_man_with_glasses.mp4
+  source_video_sha256: 917af2c1ff7c225fbb1717f41a1d55c2673ae23fcb60291a94ed96fc831c4dde
+  source_video_frames: 276
+  caption_source: representative_frame_at_0.5s
+  prompt_context: A bespectacled man in a dark jacket speaks on a phone indoors near green plants.
+  prompt_negative: A bespectacled man in a dark jacket speaks on a phone indoors near green plants, while the featured person blinks much less often.
+  prompt_negative_mild: A bespectacled man in a dark jacket speaks on a phone indoors near green plants, while the featured person blinks slightly less often.
+  prompt_target: A bespectacled man in a dark jacket speaks on a phone indoors near green plants.
+  prompt_positive_mild: A bespectacled man in a dark jacket speaks on a phone indoors near green plants, while the featured person blinks slightly more often.
+  prompt_positive: A bespectacled man in a dark jacket speaks on a phone indoors near green plants, while the featured person blinks much more often.
+  pattern_target: person
+  edit_attribite: the featured person blinks much more often
+  edit_attribute: the featured person blinks much more often
+  edit_attribute_positive_mild: the featured person blinks slightly more often
+  edit_attribute_negative_mild: the featured person blinks slightly less often
+  edit_attribute_negative: the featured person blinks much less often
+  source_prompt_index: 3
+- source_video_id: person_E606_long_haired_woman_under_tree_shade
+  source_video: AnySlider-Bench/tv2v-priority-originals/adult_people_priority/person_E606_long_haired_woman_under_tree_shade.mp4
+  video_path: AnySlider-Bench/tv2v-priority-originals/adult_people_priority/person_E606_long_haired_woman_under_tree_shade.mp4
+  source_video_sha256: daa4468a7698a8c5901bdd919bafc9c707e1e9d58fd248c1f40a0107ce1d1287
+  source_video_frames: 161
+  caption_source: representative_frame_at_0.5s
+  prompt_context: A woman in a white dress faces the camera beneath leafy trees outdoors.
+  prompt_negative: A woman in a white dress faces the camera beneath leafy trees outdoors, while the featured person blinks much less often.
+  prompt_negative_mild: A woman in a white dress faces the camera beneath leafy trees outdoors, while the featured person blinks slightly less often.
+  prompt_target: A woman in a white dress faces the camera beneath leafy trees outdoors.
+  prompt_positive_mild: A woman in a white dress faces the camera beneath leafy trees outdoors, while the featured person blinks slightly more often.
+  prompt_positive: A woman in a white dress faces the camera beneath leafy trees outdoors, while the featured person blinks much more often.
+  pattern_target: person
+  edit_attribite: the featured person blinks much more often
+  edit_attribute: the featured person blinks much more often
+  edit_attribute_positive_mild: the featured person blinks slightly more often
+  edit_attribute_negative_mild: the featured person blinks slightly less often
+  edit_attribute_negative: the featured person blinks much less often
+  source_prompt_index: 4
+prefixes:
+- ''

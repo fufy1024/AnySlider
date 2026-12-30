@@ -4,11 +4,11 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 model_base="${WAN22_MODEL_BASE:-${WAN_MODEL_ROOT:-/mnt/bn/fufengy-lf/huggingface_models/Wan2.2-TI2V-5B}}"
 output_name="${1:-wan22-ti2v-5b-attribute-edit-mixed}"
-attribute_configs="${ATTRIBUTE_CONFIGS_PATTERN:-${repo_root}/attribute_control/multi-best-attribute-edit/*.yaml}"
+attribute_configs="${ATTRIBUTE_CONFIGS_PATTERN:-${repo_root}/attribute_control/train-attribute/*.yaml}"
 tokenizer_path="${TOKENIZER_PATH:-${model_base}/google/umt5-xxl}"
 t5_path="${T5_PATH:-${model_base}/models_t5_umt5-xxl-enc-bf16.pth.3}"
 vae_path="${VAE_PATH:-${model_base}/Wan2.2_VAE.pth}"
-edit_video_root="${EDIT_VIDEO_ROOT:-${repo_root}/attribute_control/multi-best-attribute-edit/videos}"
+edit_video_root="${EDIT_VIDEO_ROOT:-${repo_root}/models/train_attribute_lora_multi-1216/${output_name}/edit_source_videos}"
 
 model_paths_json="[
   [
@@ -51,7 +51,7 @@ export EDIT_VIDEO_FRACTION="${EDIT_VIDEO_FRACTION:-0.75}"
 export EDIT_VIDEO_GENERATED_FRACTION="${EDIT_VIDEO_GENERATED_FRACTION:-0.25}"
 export EDIT_VIDEO_MIX_MODE="${EDIT_VIDEO_MIX_MODE:-balanced_available}"
 export EDIT_VIDEO_ROOT="${edit_video_root}"
-export REUSE_EDIT_VIDEO_ROOT="${REUSE_EDIT_VIDEO_ROOT:-1}"
+export REUSE_EDIT_VIDEO_ROOT="${REUSE_EDIT_VIDEO_ROOT:-0}"
 export USE_GRADIENT_CHECKPOINTING_OFFLOAD="${USE_GRADIENT_CHECKPOINTING_OFFLOAD:-1}"
 
 exec env -u LD_LIBRARY_PATH -u LD_PRELOAD bash "${repo_root}/training/launchers/train_attributes.sh" "${output_name}"
